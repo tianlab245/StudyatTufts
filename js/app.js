@@ -27,6 +27,27 @@
     for (var k in done) if (done[k] && k.indexOf(prefix) === 0) n++;
     return Math.min(n, total);
   }
+  /* formula lookup: a ref is 'group' or 'group/item' */
+  function slug(t) {
+    return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  function gid(g) { return g.id || slug(g.title); }
+  function iid(it) { return it.id || slug(it.name); }
+  function formulaRefs(id, refs) {
+    var F = (S.formulas || {})[id], out = [];
+    if (!F || !refs) return out;
+    refs.forEach(function (r) {
+      var bits = r.split('/');
+      var g = F.groups.filter(function (x) { return gid(x) === bits[0]; })[0];
+      if (!g) return;
+      var items = bits[1] ? g.items.filter(function (it) { return iid(it) === bits[1]; }) : g.items;
+      items.forEach(function (it) {
+        if (!out.some(function (o) { return o.it === it; })) out.push({ g: g, it: it });
+      });
+    });
+    return out;
+  }
+  function formulaHref(id, o) { return '#/' + id + '/concepts/' + gid(o.g) + '/' + iid(o.it); }
   function subjectTotal(s) { return s.topics.reduce(function (n, t) { return n + countProblems(t); }, 0); }
 
   function renderMath(el) {
@@ -133,7 +154,7 @@
       var s = S[id];
       var n = subjectTotal(s);
       var desc = id === 'physics'
-        ? 'Rotation, torque, rolling, angular momentum, work and energy. ' + n + ' problems.'
+        ? 'Rotation, torque, rolling, angular momentum, work and energy, plus forces. ' + n + ' problems.'
         : 'Integration through power series, with polar and parametric. ' + n + ' problems.';
       return '<a class="subject-link ' + (id === 'math' ? 'math-c' : 'phys-c') + '" href="#/' + id + '"><h2>' + esc(s.name) + '</h2><p>' + esc(desc) + '</p></a>';
     }).join('');
@@ -165,7 +186,7 @@
       '<div class="note-box" style="margin-top:2rem">' + s.notOnExam + '</div>';
   }
 
-  function problemHTML(p, key, n) {
+  function problemHTML(p, key, n, sid, x) {
     var isDone = !!done[key];
     var src = p.gen
       ? '<span class="p-src gen">New practice' + (p.like ? ', like ' + esc(p.like) : '') + '</span>'
@@ -174,15 +195,28 @@
     var note = p.note ? '<p class="p-note">' + p.note + '</p>' : '';
     var by = p.gen ? 'Worked solution' : (p.solBy === 'mine' ? 'Worked solution (written for this site, no official one given)' : 'Worked solution');
     var id = 'p-' + key.replace(/[^a-z0-9]/gi, '-');
+    var fs = formulaRefs(sid, p.formulas || (x && x.formulas));
+    var fpanel = fs.length ? '<div class="p-forms" id="' + id + '-f" hidden>' +
+      '<p class="p-forms-head">Formulas for this problem. Tap a name to see it on the key concepts page.</p>' +
+      fs.map(function (o) {
+        return '<div class="pf"><a class="pf-name" data-from="' + id + '" href="' + formulaHref(sid, o) + '">' + esc(o.it.name) + '</a>' +
+          '<div class="pf-eq">\\[' + o.it.f + '\\]</div>' +
+          '<div class="pf-what">' + (o.it.what || '') + (o.it.when ? ' <span class="pf-when"><b>Works when:</b> ' + o.it.when + '</span>' : '') + '</div></div>';
+      }).join('') + '</div>' : '';
+    var fbtn = fs.length ? '<button class="btn btn-quiet" type="button" aria-expanded="false" aria-controls="' + id + '-f" data-toggle="' + id + '-f">Show formulas</button>' : '';
+    var used = fs.length ? '<p class="p-used">Formulas used: ' + fs.map(function (o) {
+      return '<a data-from="' + id + '" href="' + formulaHref(sid, o) + '">' + esc(o.it.name) + '</a>';
+    }).join(', ') + '</p>' : '';
     return '<article class="problem' + (isDone ? ' done' : '') + '" id="' + id + '" aria-label="Problem ' + n + '">' +
       '<div class="p-meta">' + src +
       '<label class="p-done"><input type="checkbox" data-done="' + esc(key) + '"' + (isDone ? ' checked' : '') + '> Done</label></div>' +
       note + '<div class="p-q">' + p.q + choices + '</div>' +
       '<div class="p-actions">' +
       '<button class="btn" type="button" aria-expanded="false" aria-controls="' + id + '-a" data-toggle="' + id + '-a">Show answer</button>' +
-      '<button class="btn" type="button" aria-expanded="false" aria-controls="' + id + '-s" data-toggle="' + id + '-s">Show solution</button></div>' +
+      '<button class="btn" type="button" aria-expanded="false" aria-controls="' + id + '-s" data-toggle="' + id + '-s">Show solution</button>' + fbtn + '</div>' +
+      fpanel +
       '<div class="p-ans" id="' + id + '-a" hidden><strong>Answer</strong>' + p.ans + '</div>' +
-      '<div class="p-sol" id="' + id + '-s" hidden><div class="by">' + by + '</div>' + p.sol + '</div>' +
+      '<div class="p-sol" id="' + id + '-s" hidden><div class="by">' + by + '</div>' + p.sol + used + '</div>' +
       '</article>';
   }
 
@@ -201,7 +235,7 @@
       return list.map(function (p) {
         var i = x.problems.indexOf(p);
         n++;
-        return problemHTML(p, base + i, n);
+        return problemHTML(p, base + i, n, id, x);
       }).join('');
     }
     var nav = '<ul class="sub-nav">' + t.subs.map(function (y) {
@@ -241,7 +275,7 @@
       '<ol class="toc">' + list + '</ol>';
   }
 
-  function conceptsPage(id) {
+  function conceptsPage(id, g0, i0) {
     var s = subj(id), F = (S.formulas || {})[id] || { concepts: [], groups: [] };
     setSubject(id); setNav(id);
     document.title = 'Key concepts | ' + s.name + ' | Finals pad';
@@ -253,12 +287,19 @@
       return '<section class="model" aria-labelledby="m-' + i + '"><h3 id="m-' + i + '">' + esc(m.title) + '</h3>' +
         '<p class="model-intro">' + m.intro + '</p><div class="model-slot" data-model="' + i + '"></div></section>';
     }).join('');
+    var back = null;
+    try { back = JSON.parse(sessionStorage.getItem('fp-return') || 'null'); } catch (e) {}
     var groups = F.groups.map(function (g) {
-      return '<section class="sheet-group"><h3>' + esc(g.title) + '</h3>' + g.items.map(function (it) {
-        return '<div class="formula"><div class="fname">' + esc(it.name) + '</div><div class="fbody">' +
-          '<div class="feq">\\[' + it.f + '\\]</div>' +
+      var G = gid(g);
+      return '<section class="sheet-group" id="g-' + G + '" tabindex="-1"><h3>' + esc(g.title) + '</h3>' +
+        '<div class="formula fhead" aria-hidden="true"><span>Name</span><span>Formula</span><span>What it means, and when it works</span></div>' +
+        g.items.map(function (it) {
+        var I = iid(it), hit = (G === g0 && I === i0);
+        return '<div class="formula' + (hit ? ' hit' : '') + '" id="f-' + G + '-' + I + '" tabindex="-1"><div class="fname">' + esc(it.name) + '</div>' +
+          '<div class="feq">\\[' + it.f + '\\]</div><div class="fexp">' +
           (it.what ? '<p class="fwhat">' + it.what + '</p>' : '') +
           (it.when ? '<p class="fwhen"><span>Works when</span>' + it.when + '</p>' : '') +
+          (hit && back && back.hash ? '<p class="fback"><a href="' + esc(back.hash) + '">Back to the problem</a></p>' : '') +
           '</div></div>';
       }).join('') + '</section>';
     }).join('');
@@ -315,11 +356,24 @@
     else if (parts[0] === 'about') aboutPage();
     else if (SUBJECTS.indexOf(parts[0]) >= 0 && S[parts[0]]) {
       if (parts.length === 1) subjectPage(parts[0]);
-      else if (parts[1] === 'concepts') conceptsPage(parts[0]);
+      else if (parts[1] === 'concepts') conceptsPage(parts[0], parts[2], parts[3]);
       else if (parts.length === 2) topicPage(parts[0], parts[1]);
       else subPage(parts[0], parts[1], parts[2]);
     } else notFound();
     renderMath(main);
+    var target = null;
+    if (parts[1] === 'concepts' && parts[2]) {
+      target = document.getElementById(parts[3] ? 'f-' + parts[2] + '-' + parts[3] : 'g-' + parts[2]);
+    } else if (parts.length === 3) {
+      try {
+        var ret = JSON.parse(sessionStorage.getItem('fp-return') || 'null');
+        if (ret && ret.hash === location.hash) {
+          target = document.getElementById(ret.pid);
+          sessionStorage.removeItem('fp-return');
+        }
+      } catch (e) {}
+    }
+    if (target) { if (target.scrollIntoView) target.scrollIntoView({ block: 'center' }); target.focus({ preventScroll: true }); return; }
     window.scrollTo(0, 0);
     if (document.activeElement && document.activeElement !== document.body && !main.contains(document.activeElement)) main.focus({ preventScroll: true });
     if (parts.length && !timer) { /* no countdown on other pages */ }
@@ -333,9 +387,13 @@
       var open = target.hidden;
       target.hidden = !open;
       b.setAttribute('aria-expanded', String(open));
-      var isAns = /-a$/.test(b.getAttribute('data-toggle'));
-      b.textContent = (open ? 'Hide ' : 'Show ') + (isAns ? 'answer' : 'solution');
+      var kind = b.getAttribute('data-toggle').slice(-2);
+      b.textContent = (open ? 'Hide ' : 'Show ') + ({ '-a': 'answer', '-s': 'solution', '-f': 'formulas' })[kind];
       return;
+    }
+    var from = e.target.closest('a[data-from]');
+    if (from) {
+      try { sessionStorage.setItem('fp-return', JSON.stringify({ hash: location.hash, pid: from.getAttribute('data-from') })); } catch (err) {}
     }
     var a = e.target.closest('a[href="#sheet"]');
     if (a) {

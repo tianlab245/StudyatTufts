@@ -201,20 +201,49 @@ p { margin: 0 0 1em; }
 /* Formula sheet */
 .sheet-group { max-width: 56rem; margin-top: 1.75rem; }
 .sheet-group h3 { border-bottom: 2px solid var(--ink); padding-bottom: .3rem; }
-.formula { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: .25rem 1.25rem; padding: .85rem 0; border-bottom: 1px solid var(--rule); }
+.formula { display: grid; grid-template-columns: 10.5rem minmax(0, 1.1fr) minmax(0, 1fr); gap: .35rem 1.25rem; align-items: start; padding: .85rem .5rem; border-bottom: 1px solid var(--rule); scroll-margin-top: 5rem; }
+.formula.fhead { padding: .4rem .5rem .3rem; border-bottom: 1px solid var(--ink); font-family: var(--sans); font-size: .8rem; color: var(--graphite); }
 .formula .fname { font-family: var(--sans); font-weight: 700; font-size: .95rem; }
-.formula .fbody { min-width: 0; }
-.formula .feq { overflow-x: auto; }
-.formula .fwhat { margin: .3rem 0 0; font-size: .98rem; }
+.formula .feq { overflow-x: auto; overflow-y: hidden; min-width: 0; }
+.formula .feq .katex-display { margin: .1rem 0; text-align: left; }
+.formula .feq .katex-display > .katex { text-align: left; }
+.formula .fexp { min-width: 0; }
+.formula .fwhat { margin: 0; font-size: .98rem; }
 .formula .fwhen { margin: .35rem 0 0; font-size: .95rem; }
 .formula .fwhen span { font-family: var(--sans); font-weight: 700; font-size: .85rem; background: var(--mark); color: var(--mark-ink); padding: .05rem .4rem; margin-right: .4rem; }
+.formula.hit { background: var(--surface); box-shadow: inset 4px 0 0 var(--accent); animation: hitfade 2.4s ease-out 1; }
+.formula:focus { outline: none; }
+.formula:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sheet-group:focus { outline: none; }
+.fback { margin: .5rem 0 0; font-family: var(--sans); font-size: .9rem; font-weight: 700; }
+@keyframes hitfade { from { background: var(--mark); } to { background: var(--surface); } }
+.btn-quiet { border-style: dashed; }
+.p-forms { margin-top: .9rem; border: 1px solid var(--rule); background: var(--surface); padding: .3rem .8rem .5rem; }
+.p-forms-head { font-family: var(--sans); font-size: .85rem; color: var(--graphite); margin: .35rem 0 .2rem; }
+.pf { display: grid; grid-template-columns: 9rem minmax(0, 1.1fr) minmax(0, 1fr); gap: .3rem 1rem; align-items: start; padding: .5rem 0; border-top: 1px solid var(--rule); }
+.pf:first-of-type { border-top: 0; }
+.pf-name { font-family: var(--sans); font-weight: 700; font-size: .92rem; color: var(--accent); }
+.pf-eq { overflow-x: auto; overflow-y: hidden; min-width: 0; }
+.pf-eq .katex-display { margin: 0; text-align: left; }
+.pf-eq .katex-display > .katex { text-align: left; font-size: 1.02em; }
+.pf-what { font-size: .93rem; min-width: 0; }
+.pf-when { display: block; margin-top: .25rem; color: var(--graphite); }
+.pf-when b { font-family: var(--sans); font-size: .82rem; color: var(--ink); }
+.p-used { margin: 1rem 0 0; padding-top: .6rem; border-top: 1px dotted var(--rule); font-family: var(--sans); font-size: .88rem; color: var(--graphite); }
+.p-forms[hidden] { display: none; }
 .sheet-tools { font-family: var(--sans); margin: 1rem 0; display: flex; gap: .75rem; flex-wrap: wrap; }
 
+@media (max-width: 1000px) {
+  .formula, .pf { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .formula .fname, .pf .pf-name { grid-column: 1 / -1; }
+  .formula.fhead { display: none; }
+}
 @media (max-width: 760px) {
   .exams, .subject-links { grid-template-columns: 1fr; }
   .exam + .exam { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
   .model-body { grid-template-columns: 1fr; }
-  .formula { grid-template-columns: 1fr; }
+  .formula, .pf { grid-template-columns: 1fr; gap: .2rem; }
+  .formula.fhead { display: none; }
   .mainnav { order: 3; flex-basis: 100%; }
   .toc > li { padding-left: 2.25rem; }
   body { font-size: 1rem; }

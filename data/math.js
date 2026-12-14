@@ -23,7 +23,7 @@ STUDY.math = {
 { id: 'integration', name: 'Integration techniques',
   blurb: 'u-substitution, FTC, integration by parts, trig integrals.',
   subs: [
-  { id: 'usub', name: 'u-substitution', problems: [
+  { id: 'usub', name: 'u-substitution', formulas: ['integ/u-substitution', 'integ/ftc-part-2'], problems: [
     { src: TL, q: R`Evaluate \(\displaystyle\int x\sin(x^2)\,dx\).`,
       ans: R`\(-\tfrac12\cos(x^2)+C\)`,
       sol: R`<p>Let \(u=x^2\), so \(du=2x\,dx\) and \(x\,dx=\tfrac12du\).</p>
@@ -77,7 +77,7 @@ STUDY.math = {
       sol: R`<p>\(u=x^2+1\), \(du=2x\,dx\); limits \(u=1\) to \(u=2\).</p>
 \[\tfrac12\int_1^2u^5\,du=\tfrac12\cdot\frac{u^6}{6}\Big|_1^2=\frac{64-1}{12}=\frac{63}{12}=\frac{21}{4}.\]` },
   ]},
-  { id: 'ftc', name: 'Fundamental theorem and integral rules', problems: [
+  { id: 'ftc', name: 'Fundamental theorem and integral rules', formulas: ['integ/ftc-part-1', 'integ/ftc-part-2', 'integ/odd-function-trick'], problems: [
     { src: F25 + ', 1(e)', q: R`If \(f(x)\) is continuous and \(f(b)>0\), then \(\displaystyle\int_0^x f(t)\,dt\) is`,
       choices: [R`positive at \(x=b\).`, R`increasing at \(x=b\).`, R`not necessarily positive or increasing at \(x=b\).`],
       ans: R`Increasing at \(x=b\).`,
@@ -113,7 +113,7 @@ STUDY.math = {
       sol: R`<p>Let \(F(u)=\int_1^u e^{t^2}dt\), so \(F'(u)=e^{u^2}\) by FTC 1. We want \(\frac{d}{dx}F(x^2)\).</p>
 <p>Chain rule: \(F'(x^2)\cdot 2x=e^{(x^2)^2}\cdot2x=2x\,e^{x^4}\).</p>` },
   ]},
-  { id: 'parts', name: 'Integration by parts', problems: [
+  { id: 'parts', name: 'Integration by parts', formulas: ['integ/integration-by-parts'], problems: [
     { src: TL, q: R`Evaluate each:
 <ol type="a"><li>\(\int x\sin x\,dx\)</li><li>\(\int x^2\sin x\,dx\)</li><li>\(\int e^x\sin x\,dx\)</li><li>\(\int\ln x\,dx\)</li><li>\(\int x^3\sin(x^2)\,dx\)</li></ol>`,
       ans: R`(a) \(-x\cos x+\sin x+C\) (b) \(-x^2\cos x+2x\sin x+2\cos x+C\) (c) \(\tfrac12e^x(\sin x-\cos x)+C\) (d) \(x\ln x-x+C\) (e) \(-\tfrac12x^2\cos(x^2)+\tfrac12\sin(x^2)+C\)`,
@@ -154,7 +154,7 @@ STUDY.math = {
       sol: R`<p>Call it \(I\). \(u=\cos x\), \(dv=e^xdx\): \(I=e^x\cos x+\int e^x\sin x\,dx\). Again with \(u=\sin x\): \(\int e^x\sin x\,dx=e^x\sin x-I\).</p>
 <p>So \(2I=e^x(\cos x+\sin x)\) and \(I=\tfrac12e^x(\sin x+\cos x)+C\).</p>` },
   ]},
-  { id: 'trig', name: 'Trig integrals', problems: [
+  { id: 'trig', name: 'Trig integrals', formulas: ['trig'], problems: [
     { src: TL, q: R`Evaluate each:
 <ol type="a"><li>\(\int\tan x\,dx\)</li><li>\(\int\sin^3x\cos^6x\,dx\)</li><li>\(\int\tan^3x\sec^5x\,dx\)</li><li>\(\int\tan^2x\,dx\)</li><li>\(\int\sin^2x\cos^4x\,dx\)</li></ol>`,
       ans: R`(a) \(-\ln|\cos x|+C=\ln|\sec x|+C\) (b) \(\tfrac19\cos^9x-\tfrac17\cos^7x+C\) (c) \(\tfrac17\sec^7x-\tfrac15\sec^5x+C\) (d) \(\tan x-x+C\) (e) \(\tfrac{x}{16}-\tfrac{\sin4x}{64}+\tfrac{\sin^32x}{48}+C\)`,
@@ -207,7 +207,7 @@ STUDY.math = {
 { id: 'improper', name: 'Improper integrals and limits',
   blurb: "Infinite limits, vertical asymptotes, L'Hôpital.",
   subs: [
-  { id: 'improper', name: 'Improper integrals', problems: [
+  { id: 'improper', name: 'Improper integrals', formulas: ['improper/infinite-bound', 'improper/asymptote', 'improper/p-integrals'], problems: [
     { src: TL, q: R`Decide whether each converges, and find the value if it does.
 <ol type="a"><li>\(\int_0^1\ln x\,dx\)</li><li>\(\int_{-1}^{1}\frac{1}{x^2}\,dx\)</li><li>\(\int_0^\infty 2^{-x}\,dx\)</li><li>\(\int_{-\infty}^0 e^x\,dx\)</li></ol>`,
       ans: R`(a) \(-1\) (b) diverges (c) \(\frac{1}{\ln2}\) (d) \(1\)`,
@@ -259,7 +259,7 @@ STUDY.math = {
       sol: R`<p><b>(a)</b> \(\lim_{a\to0^+}\big[2\sqrt x\big]_a^1=2\).</p><p><b>(b)</b> \(\lim_{b\to\infty}\big[2\sqrt x\big]_1^b=\infty\).</p>
 <p>The rule of thumb: \(\int\frac{dx}{x^p}\) near 0 converges when \(p\lt 1\); out to \(\infty\) it converges when \(p>1\).</p>` },
   ]},
-  { id: 'lhopital', name: "Limits and L'Hôpital", problems: [
+  { id: 'lhopital', name: "Limits and L'Hôpital", formulas: ['improper/lhopital'], problems: [
     { src: TL, q: R`Find each limit:
 <ol type="a"><li>\(\lim_{x\to0}\frac{\sin x}{x}\)</li><li>\(\lim_{x\to\infty}x\sin\frac1x\)</li><li>\(\lim_{x\to0^+}x^x\)</li><li>\(\lim_{x\to\infty}\left(1+\frac ax\right)^x\)</li></ol>`,
       ans: R`(a) 1 (b) 1 (c) 1 (d) \(e^a\)`,
@@ -283,7 +283,7 @@ STUDY.math = {
 { id: 'volumes', name: 'Volumes',
   blurb: 'Disks and washers, shells, known cross-sections.',
   subs: [
-  { id: 'washers', name: 'Disks and washers', problems: [
+  { id: 'washers', name: 'Disks and washers', formulas: ['volumes/disk-washer'], problems: [
     { src: TL, q: R`Find the volume when the region bounded by \(y=\sqrt x\), \(y=0\) and \(x=3\) is rotated about the \(x\)-axis.`,
       ans: R`\(\dfrac{9\pi}{2}\)`,
       sol: R`<p>Slices perpendicular to the \(x\)-axis are disks of radius \(\sqrt x\).</p>
@@ -347,7 +347,7 @@ STUDY.math = {
 <ul><li>Outer radius: \(2-x^2\)</li><li>Inner radius: \(2-x\)</li></ul>
 \[\pi\int_0^1\left[(2-x^2)^2-(2-x)^2\right]dx=\pi\int_0^1\left(x^4-5x^2+4x\right)dx=\pi\left(\tfrac15-\tfrac53+2\right)=\frac{8\pi}{15}.\]` },
   ]},
-  { id: 'shells', name: 'Shells and vertical axes', problems: [
+  { id: 'shells', name: 'Shells and vertical axes', formulas: ['volumes/shells'], problems: [
     { src: TL, q: R`The region bounded by \(y=x^2\), \(y=9x^2\) and \(y=4\) (in the first quadrant) is rotated about \(x=6\). Find the volume.`,
       ans: R`\(\dfrac{320\pi}{9}\)`,
       sol: R`<p>Use horizontal washers (slices in \(y\)). Solve for \(x\): \(y=9x^2\Rightarrow x=\frac{\sqrt y}{3}\) (left edge), \(y=x^2\Rightarrow x=\sqrt y\) (right edge).</p>
@@ -384,7 +384,7 @@ STUDY.math = {
       sol: R`<p>Shells: radius \(x+1\), height \(x-x^2\).</p>
 \[2\pi\int_0^1(x+1)(x-x^2)\,dx=2\pi\int_0^1(x-x^3)\,dx=2\pi\cdot\tfrac14=\frac\pi2.\]` },
   ]},
-  { id: 'cross', name: 'Known cross-sections', problems: [
+  { id: 'cross', name: 'Known cross-sections', formulas: ['volumes/known-cross-sections'], problems: [
     { src: TL, q: R`Find the volume of a pyramid with a square base of side \(B\) and height \(H\).`,
       ans: R`\(\tfrac13B^2H\)`,
       sol: R`<p>Measure \(y\) down from the tip. At depth \(y\) the cross-section is a square whose side grows linearly from 0 to \(B\): side \(=\frac{B}{H}y\).</p>
@@ -407,7 +407,7 @@ STUDY.math = {
 { id: 'applications', name: 'Mass and work',
   blurb: 'Variable density, and pumping liquid out of a tank.',
   subs: [
-  { id: 'mass', name: 'Mass with variable density', problems: [
+  { id: 'mass', name: 'Mass with variable density', formulas: ['volumes/mass'], problems: [
     { src: TL, q: R`Let \(R\) be the region in the first quadrant bounded by \(y=e^x\) and \(x=\ln5\). Find the mass of the shape obtained when \(R\) is rotated about the \(x\)-axis with density function \(\rho(x)=x^2\).`,
       ans: R`\(\dfrac{\pi}{2}\left(25\ln^25-25\ln5+12\right)\)`,
       sol: R`<p>Slices perpendicular to the \(x\)-axis are disks of radius \(e^x\). Density depends only on \(x\), so each thin disk has constant density:</p>
@@ -448,7 +448,7 @@ STUDY.math = {
 \[m=\pi\int_0^1\frac1x\left(x^2-x^4\right)dx=\pi\int_0^1\left(x-x^3\right)dx=\pi\left(\tfrac12-\tfrac14\right)=\frac\pi4.\]
 <p>(No trouble at \(x=0\): \(\frac{x^2-x^4}{x}\) is just \(x-x^3\).)</p>` },
   ]},
-  { id: 'work', name: 'Work pumping liquid', problems: [
+  { id: 'work', name: 'Work pumping liquid', formulas: ['volumes/pumping-work'], problems: [
     { src: PP + ', 9', note: 'The pyramid is taken to stand point-up (base on the ground), like a normal pyramid.',
       q: R`Find the work required to lift liquid of density \(\rho\) out of a right square-based pyramid tank with height \(H\) and base \(B\), to a height \(k\) above the tank. Use \(g\) for gravity.`,
       ans: R`\(\dfrac{\rho gB^2H(3H+4k)}{12}\)`,
@@ -500,7 +500,7 @@ STUDY.math = {
 { id: 'arclength', name: 'Arc length',
   blurb: 'Length of a graph, and arc length as a function.',
   subs: [
-  { id: 'graphs', name: 'Arc length of a graph', problems: [
+  { id: 'graphs', name: 'Arc length of a graph', formulas: ['arc/arc-length-of-a-graph'], problems: [
     { src: TL, q: R`Find the arc length on the given interval:
 <ol type="a"><li>\(f(x)=(x+1)^{3/2}\) from \(-1\) to \(1\)</li><li>\(f(x)=\frac{e^x+e^{-x}}2\) from 0 to \(\ln2\)</li><li>\(f(x)=\sqrt{1-x^2}\) from \(-1\) to 1</li></ol>`,
       ans: R`(a) \(\frac{22\sqrt{22}-8}{27}\) (b) \(\frac34\) (c) \(\pi\)`,
@@ -540,7 +540,7 @@ STUDY.math = {
       sol: R`<p>\(y'=x-\frac1{4x}\). Then \(1+y'^2=x^2+\frac12+\frac1{16x^2}=\left(x+\frac1{4x}\right)^2\).</p>
 \[L=\int_1^2\left(x+\frac1{4x}\right)dx=\frac32+\frac{\ln2}4.\]` },
   ]},
-  { id: 'arcfn', name: 'Arc length functions and Taylor', problems: [
+  { id: 'arcfn', name: 'Arc length functions and Taylor', formulas: ['arc/arc-length-function', 'power/taylor-polynomial', 'power/know-these-series'], problems: [
     { src: PP + ', 1', note: 'Part (c) uses the Taylor remainder theorem, which the lecturer says you can skip.',
       q: R`Let \(f(x)=\frac23x^{3/2}\), \(x\ge0\).<br>(a) Write the arc length of \(f\) from 0 to \(z\) as a function \(s(z)\).<br>(b) Find the third-degree Taylor polynomial for \(s(z)\) at 0 and use it to estimate the arc length from 0 to 1. (Hint: FTC 1.)`,
       ans: R`(a) \(s(z)=\int_0^z\sqrt{1+x}\,dx\) (b) \(p_3=z+\frac{z^2}4-\frac{z^3}{24}\), estimate \(\frac{29}{24}\approx1.208\)`,
@@ -588,7 +588,7 @@ STUDY.math = {
 { id: 'parametric', name: 'Parametric curves',
   blurb: 'Sketching, eliminating t, building parametrizations, tangent slopes.',
   subs: [
-  { id: 'sketch', name: 'Sketching and eliminating t', problems: [
+  { id: 'sketch', name: 'Sketching and eliminating t', formulas: ['arc/segment-and-circle', 'arc/parametric-slope'], problems: [
     { src: TL, q: R`Graph these parametric curves (think about different intervals of \(t\)):
 <ol><li>\(x=a\cos(kt),\ y=a\sin(kt)\)</li><li>\(x=t\cos(2\pi t),\ y=t\sin(2\pi t)\)</li><li>\(x=1+\cos(2\pi t),\ y=-2+\sin(2\pi t)\)</li><li>\(x=t,\ y=t^2\)</li><li>\(x=t^2,\ y=t\)</li><li>\(x=t^3,\ y=t^2\)</li></ol>`,
       ans: R`Circle; spiral; shifted circle; upward parabola; sideways parabola; a cusp curve \(y=x^{2/3}\)`,
@@ -624,7 +624,7 @@ STUDY.math = {
       ans: R`\(\dfrac{x^2}{9}+\dfrac{y^2}{4}=1\), an ellipse traced counterclockwise`,
       sol: R`<p>\(\cos t=\frac x3\), \(\sin t=\frac y2\), and \(\cos^2t+\sin^2t=1\) gives \(\frac{x^2}9+\frac{y^2}4=1\): an ellipse, 3 wide each side and 2 tall each side, starting at \((3,0)\) and going counterclockwise once.</p>` },
   ]},
-  { id: 'build', name: 'Building parametrizations', problems: [
+  { id: 'build', name: 'Building parametrizations', formulas: ['arc/segment-and-circle'], problems: [
     { src: TL, q: R`Give a parametrization for the line segment between \((1,2)\) and \((3,10)\). State the interval for \(t\).`,
       ans: R`\(x=1+2t,\ y=2+8t\), \(0\le t\le1\)`,
       sol: R`<p>Start + \(t\)·(end − start): \((1,2)+t\big((3,10)-(1,2)\big)=(1+2t,\ 2+8t)\) for \(0\le t\le1\).</p>` },
@@ -643,7 +643,7 @@ STUDY.math = {
       sol: R`<p>The rightmost point is \((5,-1)\). The usual \((\cos,\sin)\) goes counterclockwise; flipping the sign of \(\sin\) makes it clockwise. One lap in 2 units means the angle is \(\pi t\).</p>
 \[x=2+3\cos(\pi t),\qquad y=-1-3\sin(\pi t).\]` },
   ]},
-  { id: 'tangent', name: 'Tangent lines', problems: [
+  { id: 'tangent', name: 'Tangent lines', formulas: ['arc/parametric-slope', 'arc/parametric-arc-length'], problems: [
     { src: TL, q: R`Find the slope of the tangent line to \(x(t)=\frac1t,\ y(t)=t^2\) at the point \(\left(\frac12,4\right)\).`,
       ans: R`\(-16\)`,
       sol: R`<p>The point is at \(t=2\). \(\frac{dy}{dx}=\frac{dy/dt}{dx/dt}=\frac{2t}{-1/t^2}=-2t^3\). At \(t=2\): \(-16\).</p>` },
@@ -668,7 +668,7 @@ STUDY.math = {
 { id: 'polar', name: 'Polar coordinates',
   blurb: 'Converting, sketching circles, cardioids and roses, and polar area.',
   subs: [
-  { id: 'graphs', name: 'Graphs and conversion', problems: [
+  { id: 'graphs', name: 'Graphs and conversion', formulas: ['arc/polar-to-cartesian', 'arc/standard-polar-curves'], problems: [
     { src: PP + ', 22', q: R`Write a polar equation for:
 <ol type="a"><li>the circle centered at \((a,0)\) of radius \(a\)</li><li>the circle centered at \((0,a)\) of radius \(a\)</li><li>a cardioid (there are two types)</li><li>a 3-petal rose</li><li>a 12-petal rose</li></ol>`,
       ans: R`(a) \(r=2a\cos\theta\) (b) \(r=2a\sin\theta\) (c) \(r=a(1\pm\cos\theta)\) or \(r=a(1\pm\sin\theta)\) (d) \(r=\cos3\theta\) (e) \(r=\cos6\theta\)`,
@@ -702,7 +702,7 @@ STUDY.math = {
       sol: R`<p><b>(a)</b> Multiply by \(r\): \(x^2+y^2=4y\Rightarrow x^2+(y-2)^2=4\), a circle of radius 2 centered at \((0,2)\).</p>
 <p><b>(b)</b> \(r^2=6r\cos\theta\Rightarrow r=6\cos\theta\).</p>` },
   ]},
-  { id: 'area', name: 'Polar area', problems: [
+  { id: 'area', name: 'Polar area', formulas: ['arc/polar-area', 'arc/standard-polar-curves'], problems: [
     { src: TL, q: R`Find the area:
 <ol><li>inside the 4-leaf rose \(r=2\cos(2\theta)\)</li><li>inside both \(r=1\) and \(r=1+\cos\theta\)</li><li>inside \(r=1+\cos\theta\) and outside \(r=1\)</li></ol>`,
       ans: R`(1) \(2\pi\) (2) \(\frac{5\pi}4-2\) (3) \(\frac\pi4+2\)`,
@@ -765,7 +765,7 @@ STUDY.math = {
 { id: 'series', name: 'Sequences and series',
   blurb: 'Limits of sequences, telescoping and geometric series, convergence tests.',
   subs: [
-  { id: 'sequences', name: 'Sequences', problems: [
+  { id: 'sequences', name: 'Sequences', formulas: ['series/monotone-convergence', 'improper/lhopital'], problems: [
     { gen: true, like: 'Topics list (sequences)', q: R`Decide whether each sequence converges, and find the limit if it does.
 <ol type="a"><li>\(a_n=\dfrac{3n^2+1}{2n^2-n}\)</li><li>\(a_n=\left(1+\dfrac2n\right)^n\)</li><li>\(a_n=\dfrac{(-1)^nn}{n+1}\)</li></ol>`,
       ans: R`(a) \(\frac32\) (b) \(e^2\) (c) diverges`,
@@ -773,7 +773,7 @@ STUDY.math = {
 <p><b>(b)</b> Use the function \(f(x)=(1+\frac2x)^x\); this is topics list L'Hôpital problem 4 with \(a=2\), so the limit is \(e^2\).</p>
 <p><b>(c)</b> \(\frac n{n+1}\to1\), so the terms get close to \(+1\) for even \(n\) and \(-1\) for odd \(n\). They can't settle on one value, so it diverges.</p>` },
   ]},
-  { id: 'telescoping', name: 'Telescoping and geometric series', problems: [
+  { id: 'telescoping', name: 'Telescoping and geometric series', formulas: ['series/geometric-series'], problems: [
     { src: TL, note: 'The scan of (3) is hard to read; it is worked here as \(\frac{2}{k^2-2k}\), which telescopes cleanly.',
       q: R`Handle these telescoping series:
 <ol><li>\(\displaystyle\sum_{k=1}^\infty\left(\frac1{3^k}-\frac1{3^{k+1}}\right)\)</li><li>\(\displaystyle\sum_{k=1}^\infty\ln\frac{k+1}{k+3}\)</li><li>\(\displaystyle\sum_{k=3}^\infty\frac2{k^2-2k}\)</li></ol>`,
@@ -795,7 +795,7 @@ STUDY.math = {
       ans: R`\(\dfrac23\)`,
       sol: R`<p>Geometric with first term \(\frac25\) and ratio \(\frac25\) (\(|r|\lt 1\), so it converges): \(\frac{\text{first}}{1-r}=\frac{2/5}{3/5}=\frac23\).</p>` },
   ]},
-  { id: 'tests', name: 'Convergence tests', problems: [
+  { id: 'tests', name: 'Convergence tests', formulas: ['series'], problems: [
     { src: S23 + ', 3(a)', note: 'Rebuilt from a hard-to-read scan; the idea is the same.',
       q: R`Does \(\displaystyle\sum_{k=2}^\infty\frac{1}{k\ln k}\) converge?`,
       ans: R`Diverges (integral test)`,
@@ -820,7 +820,7 @@ STUDY.math = {
 { id: 'power', name: 'Power series and Taylor',
   blurb: 'Intervals of convergence, building series from known ones, Taylor polynomials.',
   subs: [
-  { id: 'interval', name: 'Interval of convergence', problems: [
+  { id: 'interval', name: 'Interval of convergence', formulas: ['power/radius-of-convergence', 'series/p-series', 'series/alternating-series-test'], problems: [
     { src: TL, q: R`Find the interval of convergence.
 <ol><li>\(\displaystyle\sum_{k=0}^\infty\frac{x^k}{k!}\)</li><li>\(\displaystyle\sum_{k=0}^\infty k!\,x^k\)</li><li>\(\displaystyle\sum_{k=0}^\infty\frac{(-1)^k(x-2)^k}{4^k}\)</li><li>\(\displaystyle\sum_{k=1}^\infty\frac{(x-2)^k}{\sqrt k}\)</li></ol>`,
       ans: R`(1) all \(x\) (2) only \(x=0\) (3) \((-2,6)\) (4) \([1,3)\)`,
@@ -839,7 +839,7 @@ STUDY.math = {
       ans: R`\((-2,2)\)`,
       sol: R`<p>Ratio: \(\frac{|x|}2\cdot\frac{k+1}k\to\frac{|x|}2\), so \(|x|\lt 2\). At \(x=\pm2\) the terms are \(\pm k\), which don't go to 0. Interval \((-2,2)\).</p>` },
   ]},
-  { id: 'representations', name: 'Building power series', problems: [
+  { id: 'representations', name: 'Building power series', formulas: ['power/building-from-geometric'], problems: [
     { src: TL, q: R`Find power series for these, with the interval of convergence:
 <ol><li>\(\dfrac{x^2}{2+x^2}\)</li><li>\(\ln(1-x^2)\)</li></ol>`,
       ans: R`(1) \(\displaystyle\sum_{n=0}^\infty\frac{(-1)^nx^{2n+2}}{2^{n+1}}\), \(|x|\lt \sqrt2\) (2) \(\displaystyle-\sum_{n=1}^\infty\frac{x^{2n}}n\), \(|x|\lt 1\) (the ends \(\pm1\) also diverge)`,
@@ -852,7 +852,7 @@ STUDY.math = {
       sol: R`\[\frac{x}{4+x^2}=\frac x4\cdot\frac1{1+\frac{x^2}4}=\frac x4\sum_{n=0}^\infty\left(-\frac{x^2}4\right)^n=\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{4^{n+1}}.\]
 <p>Need \(\frac{x^2}4\lt 1\): \(|x|\lt 2\).</p>` },
   ]},
-  { id: 'taylor', name: 'Taylor polynomials', problems: [
+  { id: 'taylor', name: 'Taylor polynomials', formulas: ['power/taylor-polynomial', 'power/know-these-series'], problems: [
     { src: TL, q: R`Give the Taylor polynomials:
 <ol><li>\(e^x\) at 0, degree \(n\)</li><li>\(\ln x\) at 1, degree \(n\)</li><li>\(\sin x\) at 0, degree 5 and degree 6</li></ol>`,
       ans: R`(1) \(\sum_{k=0}^n\frac{x^k}{k!}\) (2) \(\sum_{k=1}^n\frac{(-1)^{k+1}(x-1)^k}{k}\) (3) both are \(x-\frac{x^3}6+\frac{x^5}{120}\)`,
