@@ -231,7 +231,7 @@ STUDY.math = {
     { src: F25 + ', 1(c)', note: 'The answer choices were garbled in the scan and are rebuilt here.',
       q: R`Let \(f\) and \(g\) be positive, decreasing, continuous functions on \([1,\infty)\) with \(f(x)\ge g(x)\) and \(\lim_{x\to\infty}f(x)=0=\lim_{x\to\infty}g(x)\). Which statement is true?`,
       choices: [R`If \(\int_1^\infty f(x)\,dx=\infty\), then \(\int_1^\infty g(x)\,dx=\infty\) as well.`, R`If \(\int_1^\infty g(x)\,dx=\infty\), then \(\int_1^\infty f(x)\,dx=\infty\) as well.`, R`\(\int_1^\infty f\,dx\) and \(\int_1^\infty g\,dx\) either both converge or both diverge.`, R`\(\int_1^\infty(f(x)-g(x))\,dx\) must converge.`],
-      ans: R`If \(\int_1^\infty g=\infty\), then \(\int_1^\infty f=\infty\).`,
+      correct: 1, ans: R`If \(\int_1^\infty g=\infty\), then \(\int_1^\infty f=\infty\).`,
       sol: R`<p>Comparison test: the bigger function \(f\) has at least as much area as \(g\). If the smaller one is already infinite, the bigger one is too.</p>
 <p>The others fail: \(f=\frac1x\), \(g=\frac1{x^2}\) breaks the first and third, and \(f=\frac2x,\ g=\frac1x\) breaks the last.</p>` },
     { src: S22 + ', 3', note: 'Rebuilt from a blurry scan of the exam.',

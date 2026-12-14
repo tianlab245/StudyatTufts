@@ -13,6 +13,8 @@
   --mark-ink: #1E2A2F;
   --surface: #F6F8F2;
   --focus: #C2410C;
+  --ok: #2F7A3E;
+  --no: #B4432F;
   --serif: 'Literata', Georgia, 'Times New Roman', serif;
   --sans: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
   --measure: 70ch;
@@ -31,6 +33,8 @@
   --mark-ink: #F4EDC2;
   --surface: #242E2B;
   --focus: #F59E62;
+  --ok: #7CCB8C;
+  --no: #F08F7A;
 }
 body[data-subject="physics"] { --accent: var(--phys); }
 body[data-subject="math"] { --accent: var(--math); }
@@ -163,6 +167,31 @@ p { margin: 0 0 1em; }
 .choices { list-style: none; padding: 0; margin: .75rem 0 0; counter-reset: ch; }
 .choices li { counter-increment: ch; padding: .3rem 0 .3rem 2rem; position: relative; }
 .choices li::before { content: counter(ch, upper-alpha); position: absolute; left: 0; top: .3rem; font-family: var(--sans); font-weight: 700; color: var(--graphite); width: 1.4rem; text-align: center; border: 1px solid var(--rule); border-radius: 3px; line-height: 1.4rem; font-size: .8rem; }
+.choices.mc li { padding: 0; margin: .35rem 0; }
+.choices.mc li::before { content: none; }
+.ch { display: flex; gap: .7rem; align-items: baseline; width: 100%; text-align: left; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; padding: .45rem .7rem; cursor: pointer; }
+.ch:hover { border-color: var(--ink); }
+.ch:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.ch-l { flex: none; font-family: var(--sans); font-weight: 700; font-size: .8rem; width: 1.5rem; line-height: 1.5rem; text-align: center; border: 1px solid var(--rule); border-radius: 3px; color: var(--graphite); }
+.ch-t { min-width: 0; }
+.choices.mc li.wrong .ch { border-color: var(--no); color: var(--graphite); }
+.choices.mc li.wrong .ch-l { background: var(--no); border-color: var(--no); color: var(--paper); }
+.choices.mc li.wrong .ch-t { text-decoration: line-through; text-decoration-color: var(--no); }
+.choices.mc li.right .ch { border-color: var(--ok); border-width: 2px; padding: calc(.45rem - 1px) calc(.7rem - 1px); }
+.choices.mc li.right .ch-l { background: var(--ok); border-color: var(--ok); color: var(--paper); }
+.choices.mc.solved .ch { cursor: default; }
+.choices.mc.solved li:not(.right):not(.wrong) .ch { opacity: .65; }
+.mc-fb { margin-top: .6rem; border-left: 4px solid var(--graphite); background: var(--paper); padding: .6rem .9rem; animation: drop .22s ease-out 1; transform-origin: top; }
+.mc-fb.ok { border-left-color: var(--ok); }
+.mc-fb.no { border-left-color: var(--no); }
+.mc-fb.shown { border-left-color: var(--ok); }
+.mc-fb[hidden] { display: none; }
+.mc-head { margin: 0; font-family: var(--sans); font-weight: 700; font-size: 1rem; }
+.mc-fb.ok .mc-head { color: var(--ok); }
+.mc-fb.no .mc-head { color: var(--no); }
+.mc-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
+.mc-actions:empty { display: none; }
+@keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 .p-actions { display: flex; gap: .6rem; margin-top: 1rem; flex-wrap: wrap; }
 .btn { font-family: var(--sans); font-size: .92rem; font-weight: 700; background: transparent; color: var(--ink); border: 1px solid var(--ink); padding: .4rem .9rem; cursor: pointer; border-radius: 2px; }
 .btn:hover { background: var(--ink); color: var(--paper); }
@@ -201,49 +230,44 @@ p { margin: 0 0 1em; }
 /* Formula sheet */
 .sheet-group { max-width: 56rem; margin-top: 1.75rem; }
 .sheet-group h3 { border-bottom: 2px solid var(--ink); padding-bottom: .3rem; }
-.formula { display: grid; grid-template-columns: 10.5rem minmax(0, 1.1fr) minmax(0, 1fr); gap: .35rem 1.25rem; align-items: start; padding: .85rem .5rem; border-bottom: 1px solid var(--rule); scroll-margin-top: 5rem; }
-.formula.fhead { padding: .4rem .5rem .3rem; border-bottom: 1px solid var(--ink); font-family: var(--sans); font-size: .8rem; color: var(--graphite); }
-.formula .fname { font-family: var(--sans); font-weight: 700; font-size: .95rem; }
-.formula .feq { overflow-x: auto; overflow-y: hidden; min-width: 0; }
-.formula .feq .katex-display { margin: .1rem 0; text-align: left; }
-.formula .feq .katex-display > .katex { text-align: left; }
+.formula { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem 2rem; align-items: start; padding: 1rem .75rem; border-bottom: 1px solid var(--rule); scroll-margin-top: 5rem; }
+.formula .fl { min-width: 0; }
+.formula .fname { font-family: var(--sans); font-weight: 700; font-size: .95rem; margin-bottom: .15rem; }
+.formula .feq { min-width: 0; }
+.eq-line { min-width: 0; }
+.eq-line .katex-display { margin: .2rem 0; text-align: left; }
+.eq-line .katex-display > .katex { text-align: left; }
 .formula .fexp { min-width: 0; }
 .formula .fwhat { margin: 0; font-size: .98rem; }
-.formula .fwhen { margin: .35rem 0 0; font-size: .95rem; }
-.formula .fwhen span { font-family: var(--sans); font-weight: 700; font-size: .85rem; background: var(--mark); color: var(--mark-ink); padding: .05rem .4rem; margin-right: .4rem; }
+.formula .fwhen { margin: .55rem 0 0; font-size: .95rem; }
+.when-l { display: block; font-family: var(--sans); font-weight: 700; font-size: .78rem; color: var(--graphite); margin-bottom: .1rem; }
 .formula.hit { background: var(--surface); box-shadow: inset 4px 0 0 var(--accent); animation: hitfade 2.4s ease-out 1; }
 .formula:focus { outline: none; }
 .formula:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .sheet-group:focus { outline: none; }
 .fback { margin: .5rem 0 0; font-family: var(--sans); font-size: .9rem; font-weight: 700; }
-@keyframes hitfade { from { background: var(--mark); } to { background: var(--surface); } }
+@keyframes hitfade { from { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); } to { background: var(--surface); } }
 .btn-quiet { border-style: dashed; }
 .p-forms { margin-top: .9rem; border: 1px solid var(--rule); background: var(--surface); padding: .3rem .8rem .5rem; }
 .p-forms-head { font-family: var(--sans); font-size: .85rem; color: var(--graphite); margin: .35rem 0 .2rem; }
-.pf { display: grid; grid-template-columns: 9rem minmax(0, 1.1fr) minmax(0, 1fr); gap: .3rem 1rem; align-items: start; padding: .5rem 0; border-top: 1px solid var(--rule); }
+.pf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .3rem 1.5rem; align-items: start; padding: .6rem 0; border-top: 1px solid var(--rule); }
+.pf-l { min-width: 0; }
 .pf:first-of-type { border-top: 0; }
 .pf-name { font-family: var(--sans); font-weight: 700; font-size: .92rem; color: var(--accent); }
-.pf-eq { overflow-x: auto; overflow-y: hidden; min-width: 0; }
-.pf-eq .katex-display { margin: 0; text-align: left; }
-.pf-eq .katex-display > .katex { text-align: left; font-size: 1.02em; }
+.pf-eq { min-width: 0; }
 .pf-what { font-size: .93rem; min-width: 0; }
-.pf-when { display: block; margin-top: .25rem; color: var(--graphite); }
-.pf-when b { font-family: var(--sans); font-size: .82rem; color: var(--ink); }
+.pf-what p { margin: 0 0 .45rem; }
+.pf-when { color: var(--ink); }
 .p-used { margin: 1rem 0 0; padding-top: .6rem; border-top: 1px dotted var(--rule); font-family: var(--sans); font-size: .88rem; color: var(--graphite); }
 .p-forms[hidden] { display: none; }
 .sheet-tools { font-family: var(--sans); margin: 1rem 0; display: flex; gap: .75rem; flex-wrap: wrap; }
 
-@media (max-width: 1000px) {
-  .formula, .pf { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
-  .formula .fname, .pf .pf-name { grid-column: 1 / -1; }
-  .formula.fhead { display: none; }
-}
 @media (max-width: 760px) {
   .exams, .subject-links { grid-template-columns: 1fr; }
   .exam + .exam { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
   .model-body { grid-template-columns: 1fr; }
-  .formula, .pf { grid-template-columns: 1fr; gap: .2rem; }
-  .formula.fhead { display: none; }
+  .formula, .pf { grid-template-columns: 1fr; gap: .35rem; }
+  .formula { padding: .9rem .25rem; }
   .mainnav { order: 3; flex-basis: 100%; }
   .toc > li { padding-left: 2.25rem; }
   body { font-size: 1rem; }

@@ -127,7 +127,7 @@ math: {
     { name: 'Radius of convergence', f: R`\lim\left|\frac{a_{k+1}}{a_k}\right|\lt 1`, what: R`Ratio test gives the open interval.`, when: R`Always test both endpoints separately.` },
     { name: 'Building from geometric', f: R`\frac1{1-u}=\sum_{n=0}^\infty u^n`, what: R`Substitute, multiply by \(x^m\), differentiate or integrate.`, when: R`\(|u|\lt 1\). The radius stays the same when you integrate or differentiate.` },
     { name: 'Taylor polynomial', f: R`p_n(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k`, what: R`Best polynomial near \(a\).`, when: R`\(f\) has \(n\) derivatives at \(a\). Good near \(a\), worse far away.` },
-    { name: 'Know these series', f: R`e^x=\sum\frac{x^k}{k!},\ \sin x=\sum\frac{(-1)^kx^{2k+1}}{(2k+1)!},\ \cos x=\sum\frac{(-1)^kx^{2k}}{(2k)!}`, what: R`Plus \(\ln(1+x)=\sum_{k\ge1}\frac{(-1)^{k+1}x^k}{k}\).`, when: R`\(e^x,\sin,\cos\): all \(x\). \(\ln(1+x)\): \(-1\lt x\le1\).` },
+    { name: 'Know these series', f: R`e^x=\sum\frac{x^k}{k!},\qquad\sin x=\sum\frac{(-1)^kx^{2k+1}}{(2k+1)!},\qquad\cos x=\sum\frac{(-1)^kx^{2k}}{(2k)!}`, what: R`Plus \(\ln(1+x)=\sum_{k\ge1}\frac{(-1)^{k+1}x^k}{k}\).`, when: R`\(e^x,\sin,\cos\): all \(x\). \(\ln(1+x)\): \(-1\lt x\le1\).` },
   ]},
   ]
 }

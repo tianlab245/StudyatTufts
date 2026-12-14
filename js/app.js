@@ -48,6 +48,35 @@
     return out;
   }
   function formulaHref(id, o) { return '#/' + id + '/concepts/' + gid(o.g) + '/' + iid(o.it); }
+
+  var LETTERS = 'ABCDEFGHIJKL';
+  function eqLines(f) {
+    return String(f).replace(/\\quad\\text\{or\}\\quad/g, '\\qquad\\text{or }').split(/\s*[,;]?\s*\\qquad\s*|\s*[;,]\s*\\quad\s*|,\\ \\ /).filter(function (x) { return x.trim(); })
+      .map(function (x) { return '<div class="eq-line">\\[' + x + '\\]</div>'; }).join('');
+  }
+  function plainKey(t) {
+    return String(t).replace(/<[^>]+>/g, '').replace(/\\(text|mathrm)\{([^}]*)\}/g, '$2')
+      .replace(/\\[,;!: ]|\\q?quad/g, '').replace(/[\s$\\(){}\[\].,;:'"\u2019`]/g, '').toLowerCase().replace(/^about/, '');
+  }
+  function mcCorrect(p) {
+    if (typeof p.correct === 'number') return p.correct;
+    var a = plainKey(p.ans), hit = -1, n = 0;
+    p.choices.forEach(function (c, j) { if (plainKey(c) === a) { hit = j; n++; } });
+    return n === 1 ? hit : -1;
+  }
+  var ANCHOR = /^(not enough|none of|all of|it depends|can't|can be any)/i;
+  function mcOrder(p, key) {
+    var idx = p.choices.map(function (_, j) { return j; });
+    if (!p.gen) return idx;
+    var free = [], fixed = [];
+    idx.forEach(function (j) { (ANCHOR.test(p.choices[j].replace(/<[^>]+>/g, '').trim()) ? fixed : free).push(j); });
+    var h = 2166136261;
+    for (var i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
+    function rnd() { h = (h + 0x6D2B79F5) | 0; var t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+    for (var k = free.length - 1; k > 0; k--) { var r = Math.floor(rnd() * (k + 1)), tmp = free[k]; free[k] = free[r]; free[r] = tmp; }
+    return free.concat(fixed);
+  }
+
   function subjectTotal(s) { return s.topics.reduce(function (n, t) { return n + countProblems(t); }, 0); }
 
   function renderMath(el) {
@@ -191,17 +220,26 @@
     var src = p.gen
       ? '<span class="p-src gen">New practice' + (p.like ? ', like ' + esc(p.like) : '') + '</span>'
       : '<span class="p-src">' + esc(p.src || 'From the course') + '</span>';
-    var choices = p.choices ? '<ol class="choices">' + p.choices.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ol>' : '';
     var note = p.note ? '<p class="p-note">' + p.note + '</p>' : '';
     var by = p.gen ? 'Worked solution' : (p.solBy === 'mine' ? 'Worked solution (written for this site, no official one given)' : 'Worked solution');
     var id = 'p-' + key.replace(/[^a-z0-9]/gi, '-');
+    var choices = '';
+    if (p.choices) {
+      var ci = mcCorrect(p);
+      var ord = ci >= 0 ? mcOrder(p, key) : p.choices.map(function (_, j) { return j; });
+      choices = ci >= 0
+        ? '<ol class="choices mc" data-correct="' + ord.indexOf(ci) + '" aria-label="Pick an answer">' + ord.map(function (j, pos) {
+            return '<li><button type="button" class="ch" data-pos="' + pos + '"><span class="ch-l" aria-hidden="true">' + LETTERS[pos] + '</span><span class="ch-t">' + p.choices[j] + '</span></button></li>';
+          }).join('') + '</ol><div class="mc-fb" id="' + id + '-c" role="status" aria-live="polite" hidden></div>'
+        : '<ol class="choices">' + p.choices.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ol>';
+    }
     var fs = formulaRefs(sid, p.formulas || (x && x.formulas));
     var fpanel = fs.length ? '<div class="p-forms" id="' + id + '-f" hidden>' +
       '<p class="p-forms-head">Formulas for this problem. Tap a name to see it on the key concepts page.</p>' +
       fs.map(function (o) {
-        return '<div class="pf"><a class="pf-name" data-from="' + id + '" href="' + formulaHref(sid, o) + '">' + esc(o.it.name) + '</a>' +
-          '<div class="pf-eq">\\[' + o.it.f + '\\]</div>' +
-          '<div class="pf-what">' + (o.it.what || '') + (o.it.when ? ' <span class="pf-when"><b>Works when:</b> ' + o.it.when + '</span>' : '') + '</div></div>';
+        return '<div class="pf"><div class="pf-l"><a class="pf-name" data-from="' + id + '" href="' + formulaHref(sid, o) + '">' + esc(o.it.name) + '</a>' +
+          '<div class="pf-eq">' + eqLines(o.it.f) + '</div></div>' +
+          '<div class="pf-what">' + (o.it.what ? '<p>' + o.it.what + '</p>' : '') + (o.it.when ? '<p class="pf-when"><span class="when-l">Works when</span>' + o.it.when + '</p>' : '') + '</div></div>';
       }).join('') + '</div>' : '';
     var fbtn = fs.length ? '<button class="btn btn-quiet" type="button" aria-expanded="false" aria-controls="' + id + '-f" data-toggle="' + id + '-f">Show formulas</button>' : '';
     var used = fs.length ? '<p class="p-used">Formulas used: ' + fs.map(function (o) {
@@ -292,13 +330,12 @@
     var groups = F.groups.map(function (g) {
       var G = gid(g);
       return '<section class="sheet-group" id="g-' + G + '" tabindex="-1"><h3>' + esc(g.title) + '</h3>' +
-        '<div class="formula fhead" aria-hidden="true"><span>Name</span><span>Formula</span><span>What it means, and when it works</span></div>' +
         g.items.map(function (it) {
         var I = iid(it), hit = (G === g0 && I === i0);
-        return '<div class="formula' + (hit ? ' hit' : '') + '" id="f-' + G + '-' + I + '" tabindex="-1"><div class="fname">' + esc(it.name) + '</div>' +
-          '<div class="feq">\\[' + it.f + '\\]</div><div class="fexp">' +
+        return '<div class="formula' + (hit ? ' hit' : '') + '" id="f-' + G + '-' + I + '" tabindex="-1"><div class="fl"><div class="fname">' + esc(it.name) + '</div>' +
+          '<div class="feq">' + eqLines(it.f) + '</div></div><div class="fexp">' +
           (it.what ? '<p class="fwhat">' + it.what + '</p>' : '') +
-          (it.when ? '<p class="fwhen"><span>Works when</span>' + it.when + '</p>' : '') +
+          (it.when ? '<p class="fwhen"><span class="when-l">Works when</span>' + it.when + '</p>' : '') +
           (hit && back && back.hash ? '<p class="fback"><a href="' + esc(back.hash) + '">Back to the problem</a></p>' : '') +
           '</div></div>';
       }).join('') + '</section>';
@@ -380,7 +417,48 @@
   }
 
   /* ---------- events ---------- */
+  function mcPanel(fb, cls, head, pid, extra) {
+    fb.className = 'mc-fb ' + cls;
+    var sol = document.getElementById(pid + '-s');
+    fb.innerHTML = '<p class="mc-head">' + head + '</p>' + (extra || '') +
+      '<div class="mc-actions">' + (cls === 'no' ? '<button type="button" class="btn" data-reveal>Show the answer</button>' : '') +
+      (sol && cls !== 'no' ? '<button type="button" class="btn" data-open="' + pid + '-s"' + (sol.hidden ? '' : ' hidden') + '>Show solution</button>' : '') + '</div>';
+    fb.hidden = false;
+    renderMath(fb);
+  }
   main.addEventListener('click', function (e) {
+    var ch = e.target.closest('.choices.mc .ch');
+    if (ch) {
+      var ol = ch.closest('.choices'), art = ch.closest('.problem');
+      if (ol.classList.contains('solved')) return;
+      var pos = +ch.getAttribute('data-pos'), right = +ol.getAttribute('data-correct');
+      var fb = document.getElementById(art.id + '-c');
+      ch.setAttribute('aria-pressed', 'true');
+      if (pos === right) {
+        ch.parentNode.classList.add('right'); ol.classList.add('solved');
+        mcPanel(fb, 'ok', 'Correct, it\'s ' + LETTERS[pos] + '.', art.id);
+      } else {
+        ch.parentNode.classList.add('wrong');
+        mcPanel(fb, 'no', 'Not ' + LETTERS[pos] + '. Try another one.', art.id);
+      }
+      return;
+    }
+    var rv = e.target.closest('[data-reveal]');
+    if (rv) {
+      var fb2 = rv.closest('.mc-fb'), art2 = rv.closest('.problem'), ol2 = art2.querySelector('.choices.mc');
+      var r2 = +ol2.getAttribute('data-correct');
+      ol2.querySelectorAll('li')[r2].classList.add('right'); ol2.classList.add('solved');
+      mcPanel(fb2, 'shown', 'The answer is ' + LETTERS[r2] + '.', art2.id);
+      return;
+    }
+    var op = e.target.closest('[data-open]');
+    if (op) {
+      var tb = main.querySelector('[data-toggle="' + op.getAttribute('data-open') + '"]');
+      var tg = document.getElementById(op.getAttribute('data-open'));
+      if (tg && tg.hidden && tb) tb.click();
+      op.hidden = true;
+      return;
+    }
     var b = e.target.closest('[data-toggle]');
     if (b) {
       var target = document.getElementById(b.getAttribute('data-toggle'));

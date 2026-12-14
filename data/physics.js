@@ -46,7 +46,7 @@ STUDY.physics = {
 <p>Speed is \(v=r\omega\). Ben is twice as far out, so he covers twice the distance per turn: twice the speed.</p>` },
     { gen: true, like: 'the exam multiple choice', q: R`A wheel starts from rest and spins up with constant angular acceleration. In the first 2 seconds it turns 10 revolutions. How many revolutions does it turn in the <em>next</em> 2 seconds?`,
       choices: ['10', '20', '30', '40', 'Not enough information'],
-      ans: R`30 revolutions`,
+      correct: 2, ans: R`30 revolutions`,
       formulas: ['rotkin/constant-alpha'],
       sol: R`<p>From rest, \(\theta=\frac12\alpha t^2\), so the angle grows like \(t^2\). Doubling the time to 4 s gives four times the angle: 40 revolutions in total.</p>
 <p>The next 2 seconds are \(40-10=30\) revolutions. It's still speeding up, so it covers more in the later stretch.</p>` },
@@ -58,7 +58,7 @@ STUDY.physics = {
 <p>The total is the sum of the two, so it points in between. Same idea as the pendulum on Practice exam 1.</p>` },
     { gen: true, like: 'the exam multiple choice', q: R`A record player turns at 30 rpm. About what is its angular speed?`,
       choices: [R`\(\pi\) rad/s`, R`30 rad/s`, R`0.5 rad/s`, R`\(2\pi\) rad/s`, R`\(60\pi\) rad/s`],
-      ans: R`\(\pi\) rad/s (about 3.14 rad/s)`,
+      correct: 0, ans: R`\(\pi\) rad/s (about 3.14 rad/s)`,
       formulas: ['rotkin/revolutions-and-rpm'],
       sol: R`<p>30 revolutions per minute is half a revolution per second. One revolution is \(2\pi\) rad, so half of one is \(\pi\) rad. That gives \(\omega=\pi\) rad/s.</p>
 <p>0.5 is the right number in rev/s, not rad/s.</p>` },
@@ -85,13 +85,13 @@ STUDY.physics = {
 <p><b>(c)</b> (b) is right. (a) is the motion relative to the car, and the car itself moves forward at 60 mph. Backward 60 mph relative to the car plus forward 60 mph with the car gives 0. At the top, it's forward 60 mph relative to the car plus 60 mph with the car: 120 mph. The average over a turn is still 60 mph, the car's speed.</p>` },
     { gen: true, like: 'Practice exam 1, Q11', q: R`A bike wheel rolls without slipping at speed \(v\). Rank the speeds, measured from the ground, of four points on the wheel: the top of the tire (T), the hub at the center (C), the front edge level with the hub (F), and the point touching the ground (B).`,
       choices: ['T > F > C > B', 'T = F = C = B', 'T > C = F > B', 'C > T > F > B', 'T = B > F > C'],
-      ans: R`T > F > C > B (that is \(2v\), \(\sqrt2\,v\), \(v\), 0)`,
+      correct: 0, ans: R`T > F > C > B (that is \(2v\), \(\sqrt2\,v\), \(v\), 0)`,
       formulas: ['rotkin/rolling-without-slipping'],
       sol: R`<p>Every point moves with the hub at \(v\) forward, plus its spin around the hub at speed \(\omega R=v\), tangent to the rim.</p>
 <p>Top: spin is forward, so \(v+v=2v\). Bottom: spin is backward, \(v-v=0\). Front edge: spin is straight down, at right angles to \(v\), so \(\sqrt{v^2+v^2}=\sqrt2\,v\). Hub: just \(v\).</p>` },
     { gen: true, like: 'the exam multiple choice', q: R`A wheel of radius 0.5 m rolls without slipping, and its center moves 10 m. About how many times does it turn?`,
       choices: ['About 3.2', 'About 6.4', '10', '20', 'Not enough information'],
-      ans: R`About 3.2 turns`,
+      correct: 0, ans: R`About 3.2 turns`,
       formulas: ['rotkin/rolling-without-slipping', 'rotkin/arc-length-and-speed'],
       sol: R`<p>Rolling without slipping lays the rim down on the road, so one turn moves the center one circumference: \(2\pi(0.5)\approx3.14\) m.</p>
 <p>\(10/3.14\approx3.2\) turns. (In radians, \(\theta=\frac sR=20\) rad.)</p>` },
@@ -120,7 +120,7 @@ STUDY.physics = {
     { src: PE3 + ', Q7', q: R`A disk of radius 20 cm has beads of mass 10 g in it: four at radius 10 cm and four at radius 20 cm. It spins at 2 revolutions per second. Which quantities are greater for the outer set than the inner set?
 <ol type="I"><li>total kinetic energy</li><li>total momentum \(\sum m\vec v\)</li><li>total angular momentum</li><li>angular velocity \(\omega\)</li><li>linear speed \(v\)</li></ol>`,
       choices: ['All of them', 'I, II, III, V', 'I, II, V', 'I, III, V', 'III and IV', 'I and V', 'Only IV', 'Only V', 'None of them'],
-      ans: R`I, III and V`,
+      correct: 3, ans: R`I, III and V`,
       sol: R`<p>The whole disk turns together, so \(\omega\) is the same for every bead (IV is equal). The outer beads move on a bigger circle in the same time, so \(v=\omega r\) is bigger (V), and so is \(\frac12mv^2\) (I).</p>
 <p>Momentum: each bead's \(m\vec v\) is bigger, but the four point in different directions and add to zero for both sets (II is equal). Angular momentum: every bead turns the same way, so they add, and \(L=mvr\) is bigger for the outer set (III).</p>` },
     { gen: true, like: 'Problem set 9, Q6', q: R`A uniform rod has mass 1.2 kg and length 0.8 m. Find its moment of inertia about its center and about one end.`,
@@ -141,7 +141,7 @@ STUDY.physics = {
 <p>The hoop's mass is all at the rim, which is harder to spin up.</p>` },
     { gen: true, like: 'Problem set 9, Q6', q: R`A dumbbell is two 1 kg balls on the ends of a light 2 m rod. Compare its moment of inertia about the center of the rod with its moment of inertia about one ball (axes perpendicular to the rod; treat the balls as points).`,
       choices: ['About one ball is twice as big', 'About one ball is four times as big', 'They are the same', 'About the center is twice as big', 'About one ball is three times as big'],
-      ans: R`About one ball is twice as big: 4 kg·m² versus 2 kg·m²`,
+      correct: 0, ans: R`About one ball is twice as big: 4 kg·m² versus 2 kg·m²`,
       formulas: ['inertia/point-masses', 'inertia/parallel-axis-theorem'],
       sol: R`<p>About the center: \(2\times(1)(1)^2=2\) kg·m².</p>
 <p>About one ball: that ball is on the axis and adds nothing. The other is 2 m away: \((1)(2)^2=4\) kg·m². Parallel axis agrees: \(2+(2)(1)^2=4\).</p>` },
@@ -174,7 +174,7 @@ STUDY.physics = {
 <p>Fraction: \(\frac{3.6}{12.6}=\frac27\), which is \(\frac{C}{1+C}\) with \(C=\frac25\).</p>` },
     { gen: true, like: 'Practice exam 3, Q6', q: R`A solid disk and a hoop, same mass and radius, are released from rest at the top of the same ramp and roll without slipping to the bottom. At the bottom, which has more total kinetic energy?`,
       choices: ['The disk', 'The hoop', 'They have the same', 'It depends on the angle of the ramp', 'Not enough information'],
-      ans: R`They have the same total kinetic energy, \(Mgh\)`,
+      correct: 2, ans: R`They have the same total kinetic energy, \(Mgh\)`,
       formulas: ['rotenergy/rolling-kinetic-energy', 'rotenergy/rolling-down-a-ramp'],
       sol: R`<p>Both lose the same \(Mgh\) and rolling without slipping loses nothing to heat, so both arrive with \(Mgh\) of kinetic energy.</p>
 <p>What differs is the split. The hoop puts more into spinning, so less into moving: it arrives slower. The disk wins the race, but the total energy is a tie.</p>` },
@@ -402,7 +402,7 @@ STUDY.physics = {
 <p>\(K=\frac{L^2}{2I}\). Same \(L\), smaller \(I\): more energy. It comes from the work her arms do pulling inward.</p>` },
     { gen: true, like: 'Practice exam 3, Q5', q: R`A lump of clay is dropped straight down onto a spinning turntable and sticks near the edge. The turntable bearings are frictionless. Afterward,`,
       choices: [R`The turntable turns slower, and the total \(L\) of turntable plus clay is unchanged`, R`The turntable turns slower, and the total \(L\) decreases`, 'The turntable keeps the same speed', 'The turntable turns faster', 'The turntable stops'],
-      ans: R`It turns slower, and the total \(L\) is unchanged`,
+      correct: 0, ans: R`It turns slower, and the total \(L\) is unchanged`,
       formulas: ['angmom/conservation'],
       sol: R`<p>The clay falls straight down, so it brings no angular momentum about the axis, and nothing outside twists the system. \(L\) is conserved, \(I\) goes up, so \(\omega\) goes down.</p>
 <p>Kinetic energy is lost here, to the clay squishing and rubbing as it catches up.</p>` },
@@ -460,7 +460,7 @@ STUDY.physics = {
       sol: R`<p>Work–energy: \(W=\Delta K=0-\frac12(0.1)(20^2)=-20\) J. Negative, since your force points against the motion.</p>` },
     { src: PE2 + ', Q7', q: R`A block of mass \(m\) is attached to a spring of constant \(k\). The floor has friction coefficient \(\mu\). How far must you compress the spring so the block stops exactly where the spring is relaxed?`,
       choices: [R`\(\mu mg/4k\)`, R`\(\mu mg/2k\)`, R`\(\mu mg/k\)`, R`\(2\mu mg/k\)`, R`\(4\mu mg/k\)`],
-      ans: R`\(D=\dfrac{2\mu mg}{k}\)`,
+      correct: 3, ans: R`\(D=\dfrac{2\mu mg}{k}\)`,
       sol: R`<p>All the spring energy goes into friction over the distance \(D\): \(\frac12kD^2=\mu mgD\Rightarrow D=\frac{2\mu mg}k\).</p>` },
     { src: PE2 + ', Q10', q: R`A 3 kg mass starts 1 m above the floor and a 2 kg mass starts on the floor, joined by a light rope over a pulley.
 <ol type="a"><li>Describe what happens.</li><li>How fast is the 2 kg mass rising when the 3 kg one hits the ground?</li><li>Then the rope goes slack. How high does the 2 kg mass get?</li></ol>`,
@@ -506,7 +506,7 @@ STUDY.physics = {
 <p>It slows from \(v\) to 0, so \(\Delta K\lt0\) and \(W_{total}=\Delta K\lt0\). Same thing from forces: slowing on the way down means the acceleration is up, so \(T>Mg\).</p>` },
     { src: E2C + ', Q6', q: R`The work needed to speed an object up from 0 to 10 m/s`,
       choices: ['Is more than the work to speed it up from 10 to 20 m/s', 'Is less than the work to speed it up from 10 to 20 m/s', 'Is equal to the work to speed it up from 10 to 20 m/s', 'Can be any of these, depending on how long it takes', 'Can\'t be compared without the mass'],
-      ans: R`Is less than the work to go from 10 to 20 m/s`,
+      correct: 1, ans: R`Is less than the work to go from 10 to 20 m/s`,
       formulas: ['work/work-energy-theorem'],
       sol: R`<p>\(W=\Delta K\) and \(K\) goes as \(v^2\). From 0 to 10: \(\frac12m(100)\). From 10 to 20: \(\frac12m(400-100)=\frac12m(300)\), three times as much.</p>
 <p>The mass is the same in both, so you don't need it to compare.</p>` },
@@ -546,7 +546,7 @@ STUDY.physics = {
 <p><b>(c)</b> The loss is friction times the sliding distance relative to the cart: \(\mu mg\,d=20\Rightarrow10d=20\), \(d=2\) m.</p>` },
     { src: PE2 + ', Q8', q: R`Two cars drive toward the same intersection on perpendicular roads at constant 10 m/s and 20 m/s. At some moment both are 100 m from the intersection. What is the closest they get?`,
       choices: ['Less than 50 m', '50 m', 'Between 50 and 100 m', '100 m', 'More than 100 m'],
-      ans: R`Less than 50 m (about 44.7 m)`,
+      correct: 0, ans: R`Less than 50 m (about 44.7 m)`,
       sol: R`<p>Put one car at \((-100+10t,0)\) and the other at \((0,-100+20t)\). Distance squared:</p>
 \[d^2=(10t-100)^2+(20t-100)^2.\]
 <p>Set the derivative to zero: \(20(10t-100)+40(20t-100)=0\Rightarrow t=6\) s. Then \(d=\sqrt{40^2+20^2}\approx44.7\) m.</p>` },
@@ -576,7 +576,7 @@ STUDY.physics = {
 <p>The collision only involves forces between the carts, so the total stays 0 afterward. The light cart moving faster doesn't change this.</p>` },
     { src: E2C + ', Q7', q: R`A block slides right at speed \(V\) on a frictionless floor and hits a bigger block moving left at \(\frac V4\). Afterward both move at \(\frac V2\), in opposite directions. Is momentum conserved? Is mechanical energy conserved?`,
       choices: ['Neither is conserved', 'Momentum is not conserved, energy is', 'Both are conserved', 'Momentum is conserved, energy is not', 'Can\'t say without the ratio of the masses'],
-      ans: R`Momentum is conserved, mechanical energy is not`,
+      correct: 3, ans: R`Momentum is conserved, mechanical energy is not`,
       formulas: ['work/momentum-conservation'],
       sol: R`<p>No outside horizontal force during the collision, so momentum is conserved.</p>
 <p>They approach each other at \(V+\frac V4=\frac54V\) and separate at \(\frac V2+\frac V2=V\). In an elastic collision those would be equal. They separate slower, so some kinetic energy was lost.</p>` },
@@ -611,7 +611,7 @@ STUDY.physics = {
     { src: E2B + ', Q8', q: R`Case I: a cart of mass \(2M\) is pressed against a wall with a spring compressed between them, then released. Case II: two carts, each of mass \(M\), have an identical spring compressed the same amount between them, then are released. Compare the final speed of each cart in II with the cart in I.`,
       note: 'The choices were not in the exam doc, so these were written for this site.',
       choices: ['Each cart in II has the same speed as the cart in I', 'Each cart in II has half the speed', R`Each cart in II has \(\sqrt2\) times the speed`, 'Each cart in II has twice the speed', R`Each cart in II has \(\frac1{\sqrt2}\) times the speed`],
-      ans: R`The same speed`,
+      correct: 0, ans: R`The same speed`,
       formulas: ['work/potential-energies', 'work/momentum-conservation'],
       sol: R`<p>Same spring, same compression: the same energy \(E\) in both.</p>
 <p>I: \(\frac12(2M)v^2=E\). II: momentum says the carts move apart at equal speeds \(u\), so \(2\cdot\frac12Mu^2=E\). Both give \(Mv^2=E\): the same speed.</p>` },
@@ -624,7 +624,7 @@ STUDY.physics = {
   { id: 'motion', name: 'Velocity, acceleration and projectiles', formulas: ['forces/velocity-change', 'forces/kinematics', 'forces/projectiles'], problems: [
     { src: PE1 + ', Q2', q: R`You're hitting a bowling ball with a mallet. Compare the changes in velocity \(\Delta\vec v_1\) and \(\Delta\vec v_2\) in two cases. Case 1: the ball rolls at speed \(v\), 45° below the x-axis, and after the hit it moves at the same speed, 45° above the x-axis. Case 2: the ball rolls at speed \(v\) in the negative y direction, and the hit stops it.`,
       choices: ['They are equal.', 'Same size, different directions.', R`Same direction; \(\Delta v_1\) is larger.`, R`Same direction; \(\Delta v_2\) is larger.`, R`Different directions; \(\Delta v_1\) is larger.`, R`Different directions; \(\Delta v_2\) is larger.`],
-      ans: R`Same direction (both straight up, \(+y\)); \(\Delta v_1\) is larger.`,
+      correct: 2, ans: R`Same direction (both straight up, \(+y\)); \(\Delta v_1\) is larger.`,
       formulas: ['forces/velocity-change'],
       sol: R`<p>Use components. Case 1: \(v_x\) stays \(\frac{v}{\sqrt2}\), and \(v_y\) goes from \(-\frac{v}{\sqrt2}\) to \(+\frac{v}{\sqrt2}\). So \(\Delta\vec v_1=\sqrt2\,v\) in the \(+y\) direction.</p>
 <p>Case 2: from \(-v\) in y to 0, so \(\Delta\vec v_2=v\) in the \(+y\) direction. Both point up, and \(\sqrt2\,v>v\).</p>` },
@@ -733,7 +733,7 @@ STUDY.physics = {
 <p>Here the second mass does the hook's job. The scale feels exactly the same forces, so it reads 3 N, not 6 N.</p>` },
     { gen: true, like: 'Exam 1, set C, Q5', q: R`You stand on a bathroom scale in an elevator that is moving down and slowing to a stop. The scale reads`,
       choices: [R`More than your weight \(mg\)`, R`Exactly \(mg\)`, R`Less than \(mg\)`, 'Zero', 'Not enough information'],
-      ans: R`More than your weight`,
+      correct: 0, ans: R`More than your weight`,
       formulas: ['forces/second-law', 'forces/weight-normal'],
       sol: R`<p>Moving down and slowing means the acceleration points up. So the net force is up: the scale pushes up harder than gravity pulls down, and \(N>mg\).</p>
 <p>Direction of motion doesn't decide it; direction of acceleration does.</p>` },
@@ -866,7 +866,7 @@ STUDY.physics = {
       sol: R`<p>At the top, \(mg-N=\frac{mv^2}r\). The tires leave the road when \(N\) reaches 0: \(v=\sqrt{gr}=\sqrt{9.81(40)}\approx19.8\) m/s.</p>` },
     { gen: true, like: 'Exam 1, set B, Q9', q: R`A 1200 kg car rounds a flat curve of radius 50 m at 15 m/s. How much friction force does the road need to supply?`,
       choices: ['0 N', '360 N', '2700 N', '5400 N', '11,772 N'],
-      ans: R`5400 N (so \(\mu_s\) must be at least about 0.46)`,
+      correct: 3, ans: R`5400 N (so \(\mu_s\) must be at least about 0.46)`,
       formulas: ['forces/centripetal', 'forces/friction'],
       sol: R`<p>On a flat road, friction is the only sideways force, so it supplies all of \(\frac{mv^2}r=\frac{1200(225)}{50}=5400\) N, toward the center.</p>
 <p>The road can give at most \(\mu_s(1200)(9.81)\), so \(\mu_s\ge\frac{5400}{11772}\approx0.46\).</p>` },
