@@ -215,9 +215,10 @@ STUDY.physics = {
     { src: PS11 + ', Q4', solBy: 'mine', note: 'Part (c) uses the brick lying on its 20 cm × 5 cm face, so it is 10 cm tall and tips over a 5 cm wide base. The picture showing this was not in the text.',
       q: R`A 10 kg brick measures 20 × 10 × 5 cm and sits at the edge of a table.
 <ol type="a"><li>Standing on its end (20 cm tall), what is the smallest force that makes it start to rotate?</li><li>What is the minimum energy to tip it over?</li><li>Same questions with the brick on its long thin side.</li></ol>`,
-      ans: R`(a) \(\frac{mg}8\approx13\) N (b) \(\approx0.3\) J (c) \(\frac{mg}4\approx25\) N and \(\approx0.59\) J (with \(g=10\))`,
+      ans: R`(a) \(\frac{mg}8=12.5\) N, pushing horizontally at the top (b) \(\approx0.3\) J (c) \(\frac{mg}4\approx25\) N and \(\approx0.59\) J (with \(g=10\))`,
       sol: R`<p><b>(a)</b> It tips most easily over the edge of its narrowest side (5 cm). Push sideways at the top, 20 cm up. Torques about the tipping edge: the weight acts 2.5 cm from the edge.</p>
 \[F(0.20)=mg(0.025)\ \Rightarrow\ F=\frac{mg}{8}\approx12.5\text{ N}.\]
+<p>(Pushing at an angle, perpendicular to the line from the tipping edge to the top corner, gives a longer lever arm and an even smaller force, about 12 N.)</p>
 <p><b>(b)</b> It tips once the center of mass is right above the edge. The center is 10 cm up and 2.5 cm in, so it rises to \(\sqrt{0.1^2+0.025^2}=0.1031\) m:</p>
 \[E=mg\,\Delta h=100(0.0031)\approx0.31\text{ J}.\]
 <p><b>(c)</b> Now it is 10 cm tall with the same 5 cm base. \(F(0.10)=mg(0.025)\Rightarrow F=\frac{mg}4=25\) N. The center goes from 5 cm up to \(\sqrt{0.05^2+0.025^2}=0.0559\) m: \(E=100(0.0059)\approx0.59\) J.</p>

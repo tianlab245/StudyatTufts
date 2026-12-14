@@ -143,7 +143,7 @@ window.STUDY = window.STUDY || {};
     var ci = 0, th = PI / 2, t0 = 0;
     kit.select(m, 'Curve', curves.map(function (c) { return c.name; }), function (i) { ci = i; });
     var s0 = kit.slider(m, { label: 'Start angle θ₁', min: 0, max: 2 * PI, step: 0.01, value: 0, fmt: function (x) { return (x / PI).toFixed(2) + 'π'; } }, function (x) { t0 = x; if (th < t0) { th = t0; s1.set(th); } });
-    var s1 = kit.slider(m, { label: 'End angle θ₂', min: 0, max: 2 * PI, step: 0.01, value: th, fmt: function (x) { return (x / PI).toFixed(2) + 'π'; } }, function (x) { th = Math.max(x, t0); });
+    var s1 = kit.slider(m, { label: 'End angle θ₂', min: 0, max: 2 * PI, step: 0.01, value: th, fmt: function (x) { return (x / PI).toFixed(2) + 'π'; } }, function (x) { th = Math.max(x, t0); if (th !== x) s1.set(th); });
     var ro = kit.readout(m);
     m.draw = function () {
       var c = kit.colors(), ctx = m.ctx, R = curves[ci].r;
@@ -157,6 +157,7 @@ window.STUDY = window.STUDY || {};
       // swept area
       ctx.save(); ctx.fillStyle = c.mark; ctx.globalAlpha = 0.75; ctx.beginPath(); ctx.moveTo(v.X(0), v.Y(0));
       for (var t = t0; t <= th + 1e-9; t += 0.01) { var r = R(t); ctx.lineTo(v.X(r * Math.cos(t)), v.Y(r * Math.sin(t))); }
+      var re = R(th); ctx.lineTo(v.X(re * Math.cos(th)), v.Y(re * Math.sin(th)));
       ctx.closePath(); ctx.fill(); ctx.restore();
       // full curve
       ctx.save(); ctx.strokeStyle = c.accent; ctx.lineWidth = 2.2; ctx.beginPath();
@@ -170,7 +171,7 @@ window.STUDY = window.STUDY || {};
       var area = 0.5 * kit.simpson(function (t) { var q = R(t); return q * q; }, t0, th, 600);
       ro.innerHTML = 'At θ₂: r = <b>' + f3(rr) + '</b>' + (rr < 0 ? ' (negative, so the point is plotted on the opposite side)' : '') +
         '<br>(x, y) = (<b>' + f3(px) + '</b>, <b>' + f3(py) + '</b>)' +
-        '<br>Shaded area = ½∫ r² dθ = <b>' + f3(area, 4) + '</b>';
+        '<br>Area swept ½∫ r² dθ = <b>' + f3(area, 4) + '</b> (a region traced twice counts twice)';
     };
     m.draw();
   }
@@ -181,17 +182,17 @@ window.STUDY = window.STUDY || {};
     m.canvas.setAttribute('aria-label', 'Parametric curve with velocity vector');
     var P = [
       { name: 'x = t², y = t³ − 3t', x: function (t) { return t * t; }, y: function (t) { return t * t * t - 3 * t; },
-        dx: function (t) { return 2 * t; }, dy: function (t) { return 3 * t * t - 3; }, a: -2, b: 2, box: [-1, 5, -3, 3] },
+        dx: function (t) { return 2 * t; }, dy: function (t) { return 3 * t * t - 3; }, a: -2, b: 2, box: [-1, 5, -3, 4.2] },
       { name: 'Ellipse x = 3cos t, y = 2sin t', x: function (t) { return 3 * Math.cos(t); }, y: function (t) { return 2 * Math.sin(t); },
         dx: function (t) { return -3 * Math.sin(t); }, dy: function (t) { return 2 * Math.cos(t); }, a: 0, b: 2 * PI, box: [-4, 4, -3, 3] },
       { name: 'Cycloid x = t − sin t, y = 1 − cos t', x: function (t) { return t - Math.sin(t); }, y: function (t) { return 1 - Math.cos(t); },
         dx: function (t) { return 1 - Math.cos(t); }, dy: function (t) { return Math.sin(t); }, a: 0, b: 4 * PI, box: [-0.5, 13, -1, 3] },
-      { name: 'Projectile x = 20 + 4t, y = 4t − 4.905t²', x: function (t) { return 20 + 4 * t; }, y: function (t) { return 4 * t - 4.905 * t * t; },
-        dx: function () { return 4; }, dy: function (t) { return 4 - 9.81 * t; }, a: 0, b: 0.8155, box: [19, 24.5, -0.5, 1.5] }
+      { name: 'Projectile x = 4t, y = 4t − 4.905t²', x: function (t) { return 4 * t; }, y: function (t) { return 4 * t - 4.905 * t * t; },
+        dx: function () { return 4; }, dy: function (t) { return 4 - 9.81 * t; }, a: 0, b: 0.8155, box: [-0.5, 4, -0.5, 1.5] }
     ];
     var pi = 0, t = 0.5;
     var st;
-    kit.select(m, 'Curve', P.map(function (p) { return p.name; }), function (i) { pi = i; st.min = P[i].a; st.max = P[i].b; st.step = (P[i].b - P[i].a) / 400; t = (P[i].a + P[i].b) / 3; st.set(t); });
+    kit.select(m, 'Curve', P.map(function (p) { return p.name; }), function (i) { pi = i; st.min = P[i].a; st.max = P[i].b; st.step = (P[i].b - P[i].a) / 400; t = (P[i].a + P[i].b) / 3; st.set(t); t = +st.value; });
     st = kit.slider(m, { label: 'Parameter t', min: P[0].a, max: P[0].b, step: 0.01, value: t, fmt: function (x) { return x.toFixed(2); } }, function (x) { t = x; });
     var ro = kit.readout(m);
     m.draw = function () {
@@ -228,7 +229,7 @@ window.STUDY = window.STUDY || {};
     var F = [
       { name: 'y = √x on [0, 4]', f: Math.sqrt, a: 0, b: 4, exact: 8 * PI, ex: '8π' },
       { name: 'y = x² on [0, 1]', f: function (x) { return x * x; }, a: 0, b: 1, exact: PI / 5, ex: 'π/5' },
-      { name: 'y = sin x on [0, π]', f: Math.sin, a: 0, b: PI, exact: PI * PI / 2, ex: 'π²/2' },
+      { name: 'y = sin x on [0, π/2]', f: Math.sin, a: 0, b: PI / 2, exact: PI * PI / 4, ex: 'π²/4' },
       { name: 'y = 1/x on [1, 4]', f: function (x) { return 1 / x; }, a: 1, b: 4, exact: 3 * PI / 4, ex: '3π/4' }
     ];
     var fi = 0, n = 6;
@@ -243,9 +244,9 @@ window.STUDY = window.STUDY || {};
       kit.axes(m, v, c);
       var dx = (p.b - p.a) / n, vol = 0;
       for (var i = 0; i < n; i++) {
-        var xm = p.a + (i + 0.5) * dx, r = p.f(xm);
+        var xr = p.a + (i + 1) * dx, r = p.f(xr);
         vol += PI * r * r * dx;
-        var X0 = v.X(xm - dx / 2), X1 = v.X(xm + dx / 2), Yt = v.Y(r), Yb = v.Y(-r);
+        var X0 = v.X(xr - dx), X1 = v.X(xr), Yt = v.Y(r), Yb = v.Y(-r);
         ctx.save(); ctx.fillStyle = c.mark; ctx.globalAlpha = 0.7; ctx.fillRect(X0, Yt, X1 - X0, Yb - Yt);
         ctx.globalAlpha = 1; ctx.strokeStyle = c.graphite; ctx.lineWidth = 1; ctx.strokeRect(X0, Yt, X1 - X0, Yb - Yt);
         var rx = Math.max(2, Math.min(10, (X1 - X0) / 2));
@@ -260,7 +261,7 @@ window.STUDY = window.STUDY || {};
         ctx.stroke();
       });
       ctx.restore();
-      ro.innerHTML = 'Disk sum π Σ f(xᵢ)² Δx = <b>' + f3(vol, 4) + '</b>' +
+      ro.innerHTML = 'Disk sum π Σ f(xᵢ)² Δx (right endpoints) = <b>' + f3(vol, 4) + '</b>' +
         '<br>Exact π∫ f(x)² dx = ' + p.ex + ' = <b>' + f3(p.exact, 4) + '</b>' +
         '<br>Error: <b>' + f3(Math.abs(vol - p.exact), 4) + '</b>';
     };
@@ -315,7 +316,7 @@ window.STUDY = window.STUDY || {};
       }
       ro.innerHTML = '<span class="legend"><span><i class="sw" style="background:' + c.ink + '"></i>f(x)</span><span><i class="sw" style="background:' + c.accent + '"></i>Tₙ(x)</span></span>' +
         'f(' + x0.toFixed(2) + ') = <b>' + (isFinite(fx) ? f3(fx, 4) : 'undefined') + '</b>' +
-        '<br>T' + n + '(' + x0.toFixed(2) + ') = <b>' + (Math.abs(tx) > 1e6 ? 'huge' : f3(tx, 4)) + '</b>' +
+        '<br>T<sub>' + n + '</sub>(' + x0.toFixed(2) + ') = <b>' + (Math.abs(tx) > 1e6 ? 'huge' : f3(tx, 4)) + '</b>' +
         '<br>' + p.note + (p.ioc ? ' Shaded strip.' : '');
     };
     m.draw();
@@ -355,7 +356,7 @@ window.STUDY = window.STUDY || {};
         ctx.save(); ctx.strokeStyle = c.hot; ctx.setLineDash([6, 4]); ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.moveTo(v.X(0), v.Y(p.lim)); ctx.lineTo(v.X(N + 1), v.Y(p.lim)); ctx.stroke(); ctx.restore();
       }
-      ro.innerHTML = 'S' + N + ' = <b>' + f3(s, 5) + '</b><br>Next term aₙ₊₁ = <b>' + f3(p.a(N + 1), 5) + '</b>' +
+      ro.innerHTML = 'S<sub>' + N + '</sub> = <b>' + f3(s, 5) + '</b><br>Next term a<sub>N+1</sub> = <b>' + f3(p.a(N + 1), 5) + '</b>' +
         '<br>Limit: <b>' + p.limt + '</b><br>' + p.verdict;
     };
     m.draw();
@@ -363,9 +364,9 @@ window.STUDY = window.STUDY || {};
 
   STUDY.models = STUDY.models || {};
   STUDY.models.math = [
-    { title: 'Polar curves and the area they sweep', intro: 'Pick a curve and move the two angles. The shaded region is \\(\\tfrac12\\int_{\\theta_1}^{\\theta_2} r^2\\,d\\theta\\). Watch what happens when \\(r\\) goes negative: the point jumps to the opposite side of the origin, which is why loops get traced twice.', mount: polar },
-    { title: 'Parametric curves and their tangent', intro: 'The arrow is the velocity \\((dx/dt,\\,dy/dt)\\). Its slope is \\(dy/dx\\). Find where the tangent is horizontal (\\(dy/dt=0\\)) or vertical (\\(dx/dt=0\\)).', mount: param },
-    { title: 'Volume by disks', intro: 'Rotate the region about the \\(x\\)-axis and slice it into \\(n\\) disks of thickness \\(\\Delta x\\). As \\(n\\) grows, the sum \\(\\pi\\sum f(x_i)^2\\Delta x\\) turns into \\(\\pi\\int_a^b f(x)^2\\,dx\\).', mount: disks },
+    { title: 'Polar curves and the area they sweep', intro: 'Pick a curve and move the two angles. The shaded region is what the ray sweeps out, and \\(\\tfrac12\\int_{\\theta_1}^{\\theta_2} r^2\\,d\\theta\\) adds it up. A region swept twice is counted twice. Watch what happens when \\(r\\) goes negative: the point is plotted on the opposite side of the origin from the ray, which is how some loops get traced twice.', mount: polar },
+    { title: 'Parametric curves and their tangent', intro: 'The arrow is the velocity \\((dx/dt,\\,dy/dt)\\). Its slope is \\(dy/dx\\). Find where the tangent is horizontal (\\(dy/dt=0\\)) or vertical (\\(dx/dt=0\\)), as long as the other derivative isn\'t 0.', mount: param },
+    { title: 'Volume by disks', intro: 'Rotate the region about the \\(x\\)-axis and slice it into \\(n\\) disks of thickness \\(\\Delta x\\), each as tall as the curve at its right edge. As \\(n\\) grows, the sum \\(\\pi\\sum f(x_i)^2\\Delta x\\) turns into \\(\\pi\\int_a^b f(x)^2\\,dx\\).', mount: disks },
     { title: 'Taylor polynomials', intro: 'Raise the degree and watch \\(T_n\\) hug the function near 0. For \\(\\ln(1+x)\\) and \\(\\tfrac1{1-x}\\), no degree helps outside the shaded interval of convergence.', mount: taylor },
     { title: 'Partial sums of a series', intro: 'Each bar is a partial sum \\(S_N\\). A series converges when the bars settle onto a level. The harmonic series looks like it settles, but it never does.', mount: series }
   ];

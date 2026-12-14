@@ -44,7 +44,7 @@ window.STUDY = window.STUDY || {};
       ctx.fillStyle = c.rule; ctx.globalAlpha = 0.4; ctx.fill(); ctx.globalAlpha = 1; ctx.stroke();
       ctx.fillStyle = c.graphite; ctx.font = '12px "Atkinson Hyperlegible", sans-serif'; ctx.fillText('ramp at ' + ang + '°', rx - 90, ry - 4);
       ctx.restore();
-      var lx0 = 175, lx1 = m.W - 25, laneH = 54, top = 22;
+      var lx0 = 200, lx1 = m.W - 25, laneH = 54, top = 22;
       var lines = [];
       objs.forEach(function (o, i) {
         var a = G * Math.sin(th) / (1 + o.c);
@@ -65,13 +65,13 @@ window.STUDY = window.STUDY || {};
           if (o.shape === 'hoop') { ctx.lineWidth = 2.5; ctx.stroke(); }
           else if (o.shape === 'shell') { ctx.lineWidth = 5; ctx.stroke(); }
           else { ctx.globalAlpha = o.shape === 'sphere' ? 0.75 : 0.45; ctx.fill(); ctx.globalAlpha = 1; ctx.stroke(); }
-          var rot = s / 0.1;
+          var rot = (px - lx0 - r) / r;
           ctx.strokeStyle = c.ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(r * Math.cos(rot), r * Math.sin(rot)); ctx.stroke();
         }
         ctx.restore();
-        lines.push('<span>' + o.name + ': <b>' + Math.sqrt(2 * Lr / a).toFixed(2) + ' s</b>, ' + Math.round(100 / (1 + o.c)) + '% of KE in moving</span>');
+        lines.push('<span>' + o.name + ': <b>' + Math.sqrt(2 * Lr / a).toFixed(2) + ' s</b>, ' + Math.round(100 / (1 + o.c)) + '% of KE is translational (½Mv²)</span>');
       });
-      ro.innerHTML = 'Time to go ' + Lr + ' m down the ramp, with a = g sin θ/(1 + c):<br>' + lines.join('<br>');
+      ro.innerHTML = 'Time to go ' + Lr + ' m down the ramp, rolling without slipping, with a = g sin θ/(1 + c) (shown in slow motion):<br>' + lines.join('<br>');
     };
     m.draw();
   }
@@ -116,8 +116,8 @@ window.STUDY = window.STUDY || {};
       else { ctx.fillStyle = c.hot; ctx.beginPath(); ctx.arc(cx, cy + R, 4, 0, 2 * PI); ctx.fill(); }
       var bottom = 1 - w;
       ro.innerHTML = 'Center: <b>v</b><br>Top of rim: <b>' + (1 + w).toFixed(2) + 'v</b><br>Contact point: <b>' + bottom.toFixed(2) + 'v</b>' +
-        (Math.abs(bottom) < 0.01 ? '<br>Contact point is at rest, so v = ωR and the marked point traces a cycloid. Friction here is static.' :
-          '<br>Contact point slides, so v ≠ ωR and friction is kinetic. It points ' + (bottom > 0 ? 'backward' : 'forward') + ', against the sliding.');
+        (Math.abs(bottom) < 0.01 ? '<br>Contact point is at rest, so v = ωR and the marked point traces a cycloid. Any friction here is static, and on level ground at steady speed it is zero.' :
+          '<br>Contact point slides, so v ≠ ωR and friction is kinetic. It points ' + (bottom > 0 ? 'backward' : 'forward') + ', against the sliding. (This is a snapshot: kinetic friction would change v and ω until v = ωR.)');
     };
     m.draw();
   }
@@ -131,7 +131,7 @@ window.STUDY = window.STUDY || {};
     L = I() * 3; // start at 3 rad/s
     var loop = kit.loop(m, function (dt) { ang += (L / I()) * dt * 0.5; });
     kit.slider(m, { label: 'Bead distance r from axis (m)', min: 0.05, max: 0.5, step: 0.01, value: r, fmt: function (x) { return x.toFixed(2); } }, function (x) { r = x; });
-    kit.slider(m, { label: 'Bead mass m (kg)', min: 0.2, max: 3, step: 0.1, value: mb, fmt: function (x) { return x.toFixed(1); } }, function (x) { mb = x; });
+    kit.slider(m, { label: 'Bead mass m (kg)', min: 0.2, max: 3, step: 0.1, value: mb, fmt: function (x) { return x.toFixed(1); } }, function (x) { mb = x; L = I() * 3; });
     kit.button(m, 'Reset to ω = 3 rad/s', function () { L = I() * 3; m.draw(); });
     playButton(m, loop);
     var ro = kit.readout(m);
@@ -147,7 +147,7 @@ window.STUDY = window.STUDY || {};
       ctx.restore();
       ctx.fillStyle = c.hot; ctx.beginPath(); ctx.arc(cx, cy, 5, 0, 2 * PI); ctx.fill();
       var w = L / I(), K = 0.5 * I() * w * w;
-      ro.innerHTML = 'I = M L²/12 + 2 m r² = <b>' + f3(I(), 3) + '</b> kg·m²' +
+      ro.innerHTML = 'I = Mℓ²/12 + 2mr² (rod: M = 2 kg, ℓ = 1 m) = <b>' + f3(I(), 3) + '</b> kg·m²' +
         '<br>L = Iω = <b>' + f3(L, 3) + '</b> kg·m²/s (fixed: no outside torque)' +
         '<br>ω = L/I = <b>' + f3(w, 2) + '</b> rad/s' +
         '<br>K = L²/2I = <b>' + f3(K, 3) + '</b> J' +
@@ -173,7 +173,7 @@ window.STUDY = window.STUDY || {};
       for (var i = 0; i < 6; i++) { var a = i * PI / 3; ctx.lineTo(bx + 18 * Math.cos(a), by + 18 * Math.sin(a)); } ctx.closePath(); ctx.fill(); ctx.restore();
       var px = bx + r * sc * 1, py = by;
       ctx.fillStyle = c.hot; ctx.beginPath(); ctx.arc(px, py, 5, 0, 2 * PI); ctx.fill();
-      var fa = -phi * PI / 180, fl = F * 1.4;
+      var fa = -phi * PI / 180, fl = F * 1.4 * Math.min(1, 380 / (r * sc + 140));
       kit.arrow(ctx, px, py, px + fl * Math.cos(fa), py + fl * Math.sin(fa), c.accent, 3);
       // lever arm
       var arm = r * Math.sin(phi * PI / 180);
@@ -185,8 +185,8 @@ window.STUDY = window.STUDY || {};
       ctx.restore();
       var tau = r * F * Math.sin(phi * PI / 180);
       ro.innerHTML = 'τ = rF sin φ = <b>' + f3(tau, 2) + '</b> N·m' +
-        '<br>Lever arm r sin φ = <b>' + f3(Math.abs(arm), 3) + '</b> m (red line)' +
-        '<br>' + (phi === 0 || phi === 180 ? 'Pushing along the handle gives no torque at all.' : phi === 90 ? 'Perpendicular push: the most torque for this force.' : 'Only the part of F perpendicular to the handle turns the bolt.') +
+        '<br>Lever arm r sin φ = <b>' + f3(Math.abs(arm), 3) + '</b> m (orange line)' +
+        '<br>' + (phi === 0 || phi === 180 ? 'A force along the handle (push or pull) gives no torque at all.' : phi === 90 ? 'Perpendicular push: the most torque for this force.' : 'Only the part of F perpendicular to the handle turns the bolt.') +
         '<br>Direction: ' + (tau > 0.001 ? 'counterclockwise' : tau < -0.001 ? 'clockwise' : 'none');
     };
     m.draw();
@@ -202,12 +202,12 @@ window.STUDY = window.STUDY || {};
     function reset() { y = 0; loop.stop(); btn.done(); m.draw(); }
     loop = kit.loop(m, function (dt) {
       vel += acc() * dt * 0.25; y += vel * dt * 60;
-      if (Math.abs(y) > 110) { y = Math.sign(y) * 110; vel = 0; btn.done(); return false; }
+      if (Math.abs(y) > 90) { y = Math.sign(y) * 90; vel = 0; btn.done(); return false; }
     });
     kit.slider(m, { label: 'Left mass m₁ (kg)', min: 0.5, max: 5, step: 0.1, value: m1, fmt: function (x) { return x.toFixed(1); } }, function (x) { m1 = x; vel = 0; y = 0; });
     kit.slider(m, { label: 'Right mass m₂ (kg)', min: 0.5, max: 5, step: 0.1, value: m2, fmt: function (x) { return x.toFixed(1); } }, function (x) { m2 = x; vel = 0; y = 0; });
     kit.slider(m, { label: 'Pulley mass M, a disk (kg)', min: 0, max: 10, step: 0.5, value: Mp, fmt: function (x) { return x.toFixed(1); } }, function (x) { Mp = x; vel = 0; y = 0; });
-    var btn = playButton(m, loop, function () { if (Math.abs(y) >= 110) { y = 0; vel = 0; } });
+    var btn = playButton(m, loop, function () { if (Math.abs(y) >= 90) { y = 0; vel = 0; } });
     kit.button(m, 'Reset', function () { vel = 0; reset(); });
     var ro = kit.readout(m);
     m.draw = function () {
@@ -215,8 +215,8 @@ window.STUDY = window.STUDY || {};
       kit.clear(m);
       ctx.strokeStyle = c.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx - 60, 20); ctx.lineTo(cx + 60, 20); ctx.moveTo(cx, 20); ctx.lineTo(cx, cy); ctx.stroke();
       ctx.save(); ctx.fillStyle = c.rule; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * PI); ctx.fill(); ctx.strokeStyle = c.ink; ctx.stroke();
-      var rot = y / R; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + R * Math.cos(-rot), cy + R * Math.sin(-rot)); ctx.stroke(); ctx.restore();
-      var yL = 190 - y, yR = 190 + y;
+      var rot = y / R; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + R * Math.cos(rot), cy + R * Math.sin(rot)); ctx.stroke(); ctx.restore();
+      var yL = 215 - y, yR = 215 + y;
       ctx.strokeStyle = c.graphite; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx - R, cy); ctx.lineTo(cx - R, yL); ctx.moveTo(cx + R, cy); ctx.lineTo(cx + R, yR); ctx.stroke();
       function box(x, yy, mass) {
         var s = 18 + 6 * Math.sqrt(mass);
@@ -225,10 +225,10 @@ window.STUDY = window.STUDY || {};
       }
       box(cx - R, yL, m1); box(cx + R, yR, m2);
       var a = acc(), T1 = m1 * (G + a), T2 = m2 * (G - a);
-      ro.innerHTML = 'a = (m₂ − m₁)g / (m₁ + m₂ + M/2) = <b>' + f3(a, 2) + '</b> m/s²' +
+      ro.innerHTML = 'a = (m₂ − m₁)g / (m₁ + m₂ + M/2) = <b>' + f3(a, 2) + '</b> m/s² (positive = m₂ goes down)' +
         '<br>T₁ = m₁(g + a) = <b>' + f3(T1, 1) + '</b> N' +
         '<br>T₂ = m₂(g − a) = <b>' + f3(T2, 1) + '</b> N' +
-        '<br>' + (Mp > 0 ? 'The tensions differ because the net torque (T₂ − T₁)R is what spins the pulley.' : 'Massless pulley: the tensions are equal.');
+        '<br>' + (Mp > 0 && Math.abs(a) > 1e-9 ? 'The tensions differ because the net torque (T₂ − T₁)R = Iα spins the pulley up: T₂ − T₁ = Ma/2.' : Mp > 0 ? 'No acceleration, so no net torque is needed: T₁ = T₂.' : 'Massless pulley: the tensions are equal.');
     };
     m.draw();
   }
@@ -240,7 +240,7 @@ window.STUDY = window.STUDY || {};
     var ratio = 0.5, phi = 30, cfac = 0.5;
     kit.slider(m, { label: 'Hub radius r / outer radius R', min: 0.2, max: 0.9, step: 0.01, value: ratio, fmt: function (x) { return x.toFixed(2); } }, function (x) { ratio = x; });
     kit.slider(m, { label: 'Pull angle φ above horizontal', min: 0, max: 89, step: 1, value: phi, fmt: function (x) { return x + '°'; } }, function (x) { phi = x; });
-    kit.select(m, 'Spool shape (I = cMR²)', ['Disk, c = ½', 'Hoop-like, c = 1', 'Light rim, c = ¼'], function (i) { cfac = [0.5, 1, 0.25][i]; });
+    kit.select(m, 'Spool shape (I = cMR²)', ['Disk, c = ½', 'Hoop-like, c = 1', 'Heavy hub, light flanges, c = ¼'], function (i) { cfac = [0.5, 1, 0.25][i]; });
     var ro = kit.readout(m);
     m.draw = function () {
       var c = kit.colors(), ctx = m.ctx, yb = m.H - 40, R = 80, r = ratio * R, cx = m.W / 2 - 40, cy = yb - R;
@@ -275,7 +275,7 @@ window.STUDY = window.STUDY || {};
     { title: 'Rolling, skidding and spinning out', intro: 'Every point on the wheel moves at \\(\\vec v_{cm}+\\vec\\omega\\times\\vec r\\). Only when \\(v=\\omega R\\) is the contact point at rest. Drag the slider away from 1 to see the bottom slide.', mount: wheel },
     { title: 'Conservation of angular momentum', intro: 'No outside torque acts, so \\(L=I\\omega\\) stays fixed. Slide the beads and watch \\(\\omega\\) and \\(K\\) change while \\(L\\) does not.', mount: angmom },
     { title: 'Torque on a wrench', intro: '\\(\\tau=rF\\sin\\phi\\), which is force times the lever arm: the perpendicular distance from the axis to the line of the force.', mount: torque },
-    { title: 'Atwood machine with a heavy pulley', intro: 'A disk pulley acts like an extra \\(M/2\\) of inertia, and the two tensions are no longer equal.', mount: atwood },
-    { title: 'Which way does the spool roll?', intro: 'Take torques about the contact point with the floor. The string\'s pull has lever arm \\(R\\cos\\phi-r\\), which flips sign at \\(\\cos\\phi=r/R\\).', mount: spool }
+    { title: 'Atwood machine with a heavy pulley', intro: 'A disk pulley (\\(I=\\tfrac12MR^2\\)) adds \\(M/2\\) to the mass in the denominator: \\(a=\\dfrac{(m_2-m_1)g}{m_1+m_2+M/2}\\). The rope doesn\'t slip and the axle has no friction, so the pulley has to be spun up and the two tensions are no longer equal: \\((T_2-T_1)R=I\\alpha\\).', mount: atwood },
+    { title: 'Which way does the spool roll?', intro: 'The spool rolls without slipping. Take torques about the contact point with the floor. The string\'s pull has lever arm \\(R\\cos\\phi-r\\), which flips sign at \\(\\cos\\phi=r/R\\).', mount: spool }
   ];
 })();
