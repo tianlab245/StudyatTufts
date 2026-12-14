@@ -1,0 +1,378 @@
+/* Finals pad: hash router and renderers. Plain JS, no build step. */
+(function () {
+  'use strict';
+  var S = window.STUDY || {};
+  var main = document.getElementById('main');
+  var SUBJECTS = ['physics', 'math'];
+  var DONE_KEY = 'fp-done';
+
+  /* ---------- helpers ---------- */
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function subj(id) { return S[id]; }
+  function topicOf(s, tid) { return s.topics.filter(function (t) { return t.id === tid; })[0]; }
+  function subOf(t, sid) { return t.subs.filter(function (x) { return x.id === sid; })[0]; }
+  function countProblems(t) { return t.subs.reduce(function (n, x) { return n + x.problems.length; }, 0); }
+
+  function loadDone() {
+    try { return JSON.parse(localStorage.getItem(DONE_KEY)) || {}; } catch (e) { return {}; }
+  }
+  function saveDone(d) { try { localStorage.setItem(DONE_KEY, JSON.stringify(d)); } catch (e) {} }
+  var done = loadDone();
+  function doneCount(prefix, total) {
+    var n = 0;
+    for (var k in done) if (done[k] && k.indexOf(prefix) === 0) n++;
+    return Math.min(n, total);
+  }
+  function subjectTotal(s) { return s.topics.reduce(function (n, t) { return n + countProblems(t); }, 0); }
+
+  function renderMath(el) {
+    if (window.renderMathInElement) {
+      window.renderMathInElement(el, {
+        delimiters: [
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\(', right: '\\)', display: false }
+        ],
+        throwOnError: false
+      });
+    }
+  }
+
+  function setSubject(id) {
+    if (id) document.body.setAttribute('data-subject', id);
+    else document.body.removeAttribute('data-subject');
+  }
+
+  function setNav(key) {
+    var links = document.querySelectorAll('.mainnav a');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute('data-nav') === key) links[i].setAttribute('aria-current', 'page');
+      else links[i].removeAttribute('aria-current');
+    }
+  }
+
+  function crumbs(parts) {
+    var out = [];
+    parts.forEach(function (p, i) {
+      if (i) out.push('<span aria-hidden="true">/</span>');
+      out.push(p[1] ? '<a href="' + p[1] + '">' + esc(p[0]) + '</a>' : '<span>' + esc(p[0]) + '</span>');
+    });
+    return '<nav class="crumbs" aria-label="Breadcrumb">' + out.join('') + '</nav>';
+  }
+
+  /* ---------- countdown ---------- */
+  var timer = null;
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function examWhen(iso) {
+    var d = new Date(iso);
+    var day = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'America/New_York' });
+    var time = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' });
+    return day + ', ' + time + ' Eastern';
+  }
+  function countHTML(ms) {
+    if (ms <= 0) return '<p class="count-done">Exam time. Good luck.</p>';
+    var s = Math.floor(ms / 1000);
+    var d = Math.floor(s / 86400); s -= d * 86400;
+    var h = Math.floor(s / 3600); s -= h * 3600;
+    var m = Math.floor(s / 60); s -= m * 60;
+    function u(n, lab) { return '<div class="count-unit"><span class="count-num">' + n + '</span><span class="count-lab">' + lab + '</span></div>'; }
+    return u(d, d === 1 ? 'day' : 'days') + u(pad(h), 'hours') + u(pad(m), 'minutes') + u(pad(s), 'seconds');
+  }
+  function tick() {
+    var els = document.querySelectorAll('[data-count]');
+    if (!els.length) { clearInterval(timer); timer = null; return; }
+    var now = Date.now();
+    for (var i = 0; i < els.length; i++) {
+      var html = countHTML(new Date(els[i].getAttribute('data-count')).getTime() - now);
+      if (els[i].innerHTML !== html) els[i].innerHTML = html;
+    }
+  }
+
+  function rulerHTML() {
+    var DAY = 86400000;
+    var now = new Date();
+    var start = new Date(now.toLocaleDateString('en-CA', { timeZone: 'America/New_York' }) + 'T00:00:00-05:00');
+    var exams = SUBJECTS.map(function (id) { return { id: id, t: new Date(S[id].exam) }; });
+    var last = Math.max.apply(null, exams.map(function (e) { return e.t.getTime(); }));
+    var end = new Date(last + DAY);
+    if (end <= now) return '';
+    var span = end - start;
+    var pct = function (t) { return ((t - start) / span * 100).toFixed(2) + '%'; };
+    var html = '<div class="ruler" aria-hidden="true"><div class="ruler-title">Days to go, one tick per day</div><div class="ruler-track">';
+    for (var t = start.getTime(), i = 0; t <= end.getTime(); t += DAY, i++) {
+      var d = new Date(t);
+      var lab = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' });
+      var major = i === 0 || d.getUTCDay() === 1;
+      html += '<span class="tick' + (major ? ' major' : '') + '" style="left:' + pct(t) + '"></span>';
+      if (span / DAY <= 12 || major) html += '<span class="tick-lab" style="left:' + pct(t) + '">' + lab + '</span>';
+    }
+    html += '<span class="pin now" style="left:' + pct(now) + '">Now</span>';
+    exams.forEach(function (e) {
+      html += '<span class="pin ' + (e.id === 'math' ? 'math' : 'phys') + '" style="left:' + pct(e.t) + '">' + esc(S[e.id].name) + '</span>';
+    });
+    html += '</div><div class="ruler-foot"></div></div>';
+    return html;
+  }
+
+  /* ---------- pages ---------- */
+  function home() {
+    setSubject(null); setNav('');
+    document.title = 'Finals pad: Physics and Calc 2';
+    var exams = SUBJECTS.map(function (id) {
+      var s = S[id], total = subjectTotal(s), dn = doneCount(id + '/', total);
+      return '<section class="exam ' + (id === 'math' ? 'math-c' : 'phys-c') + '" aria-labelledby="ex-' + id + '">' +
+        '<h2 class="exam-name" id="ex-' + id + '"><a href="#/' + id + '">' + esc(s.examLabel) + '</a></h2>' +
+        '<p class="exam-when">' + esc(examWhen(s.exam)) + '</p>' +
+        '<div class="count" data-count="' + esc(s.exam) + '" role="timer" aria-live="off">' + countHTML(new Date(s.exam) - Date.now()) + '</div>' +
+        '<p class="exam-progress">' + dn + ' of ' + total + ' problems marked done</p></section>';
+    }).join('');
+    var links = SUBJECTS.map(function (id) {
+      var s = S[id];
+      var n = subjectTotal(s);
+      var desc = id === 'physics'
+        ? 'Rotation, torque, rolling, angular momentum, work and energy. ' + n + ' problems.'
+        : 'Integration through power series, with polar and parametric. ' + n + ' problems.';
+      return '<a class="subject-link ' + (id === 'math' ? 'math-c' : 'phys-c') + '" href="#/' + id + '"><h2>' + esc(s.name) + '</h2><p>' + esc(desc) + '</p></a>';
+    }).join('');
+    main.innerHTML =
+      '<div class="home-head"><h1>Two exams left.</h1>' +
+      '<p class="lede">Practice problems from the course, new ones in the same style, worked solutions, and a formula sheet for each. Pick a subject and start where you feel weakest.</p></div>' +
+      '<div class="exams">' + exams + '</div>' + rulerHTML() +
+      '<div class="subject-links">' + links + '</div>';
+    if (!timer) timer = setInterval(tick, 1000);
+  }
+
+  function subjectPage(id) {
+    var s = subj(id);
+    setSubject(id); setNav(id);
+    document.title = s.name + ' | Finals pad';
+    var toc = s.topics.map(function (t) {
+      var subs = t.subs.map(function (x) {
+        var dn = doneCount(id + '/' + t.id + '/' + x.id + '/', x.problems.length);
+        return '<li><a href="#/' + id + '/' + t.id + '/' + x.id + '">' + esc(x.name) + '</a><span class="cnt">' + dn + '/' + x.problems.length + '</span></li>';
+      }).join('');
+      return '<li><h3><a href="#/' + id + '/' + t.id + '">' + esc(t.name) + '</a></h3>' +
+        '<p class="blurb">' + esc(t.blurb || '') + '</p><ul class="subs">' + subs + '</ul></li>';
+    }).join('');
+    main.innerHTML = crumbs([['Home', '#/'], [s.name]]) +
+      '<div class="subject-head"><h1>' + esc(s.name) + '</h1><p class="muted ui">' + esc(examWhen(s.exam)) + '</p></div>' +
+      '<p class="lede">' + s.intro + '</p>' +
+      '<a class="concepts-link" href="#/' + id + '/concepts">Key concepts, models and formula sheet</a>' +
+      '<ol class="toc">' + toc + '</ol>' +
+      '<div class="note-box" style="margin-top:2rem">' + s.notOnExam + '</div>';
+  }
+
+  function problemHTML(p, key, n) {
+    var isDone = !!done[key];
+    var src = p.gen
+      ? '<span class="p-src gen">New practice' + (p.like ? ', like ' + esc(p.like) : '') + '</span>'
+      : '<span class="p-src">' + esc(p.src || 'From the course') + '</span>';
+    var choices = p.choices ? '<ol class="choices">' + p.choices.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ol>' : '';
+    var note = p.note ? '<p class="p-note">' + p.note + '</p>' : '';
+    var by = p.gen ? 'Worked solution' : (p.solBy === 'mine' ? 'Worked solution (written for this site, no official one given)' : 'Worked solution');
+    var id = 'p-' + key.replace(/[^a-z0-9]/gi, '-');
+    return '<article class="problem' + (isDone ? ' done' : '') + '" id="' + id + '" aria-label="Problem ' + n + '">' +
+      '<div class="p-meta">' + src +
+      '<label class="p-done"><input type="checkbox" data-done="' + esc(key) + '"' + (isDone ? ' checked' : '') + '> Done</label></div>' +
+      note + '<div class="p-q">' + p.q + choices + '</div>' +
+      '<div class="p-actions">' +
+      '<button class="btn" type="button" aria-expanded="false" aria-controls="' + id + '-a" data-toggle="' + id + '-a">Show answer</button>' +
+      '<button class="btn" type="button" aria-expanded="false" aria-controls="' + id + '-s" data-toggle="' + id + '-s">Show solution</button></div>' +
+      '<div class="p-ans" id="' + id + '-a" hidden><strong>Answer</strong>' + p.ans + '</div>' +
+      '<div class="p-sol" id="' + id + '-s" hidden><div class="by">' + by + '</div>' + p.sol + '</div>' +
+      '</article>';
+  }
+
+  function subPage(id, tid, sid) {
+    var s = subj(id), t = topicOf(s, tid);
+    if (!t) return notFound();
+    var x = subOf(t, sid);
+    if (!x) return notFound();
+    setSubject(id); setNav(id);
+    document.title = x.name + ' | ' + s.name + ' | Finals pad';
+    var course = x.problems.filter(function (p) { return !p.gen; });
+    var fresh = x.problems.filter(function (p) { return p.gen; });
+    var base = id + '/' + tid + '/' + sid + '/';
+    var idx = 0, n = 0;
+    function block(list) {
+      return list.map(function (p) {
+        var i = x.problems.indexOf(p);
+        n++;
+        return problemHTML(p, base + i, n);
+      }).join('');
+    }
+    var nav = '<ul class="sub-nav">' + t.subs.map(function (y) {
+      return '<li><a href="#/' + id + '/' + tid + '/' + y.id + '"' + (y.id === sid ? ' aria-current="page"' : '') + '>' + esc(y.name) + '</a></li>';
+    }).join('') + '</ul>';
+    // pager across all subtopics in the subject
+    var flat = [];
+    s.topics.forEach(function (tt) { tt.subs.forEach(function (yy) { flat.push([tt, yy]); }); });
+    for (var i = 0; i < flat.length; i++) if (flat[i][0] === t && flat[i][1] === x) idx = i;
+    var prev = flat[idx - 1], next = flat[idx + 1];
+    var pager = '<nav class="pager" aria-label="Next and previous">' +
+      (prev ? '<a href="#/' + id + '/' + prev[0].id + '/' + prev[1].id + '">Previous: ' + esc(prev[1].name) + '</a>' : '<span></span>') +
+      (next ? '<a href="#/' + id + '/' + next[0].id + '/' + next[1].id + '">Next: ' + esc(next[1].name) + '</a>' : '<a href="#/' + id + '/concepts">Next: formula sheet</a>') +
+      '</nav>';
+    main.innerHTML = crumbs([['Home', '#/'], [s.name, '#/' + id], [t.name, '#/' + id + '/' + tid], [x.name]]) +
+      '<h1>' + esc(x.name) + '</h1>' + nav +
+      (course.length ? '<h2 class="set-title">From your course</h2><p class="set-note">Problems from the exams, practice problems and problem sets, labeled with where each one came from.</p>' + block(course) : '') +
+      (fresh.length ? '<h2 class="set-title">New practice</h2><p class="set-note">Written in the same style as the course problems, with every answer checked.</p>' + block(fresh) : '') +
+      pager;
+  }
+
+  function topicPage(id, tid) {
+    var s = subj(id), t = topicOf(s, tid);
+    if (!t) return notFound();
+    setSubject(id); setNav(id);
+    document.title = t.name + ' | ' + s.name + ' | Finals pad';
+    var list = t.subs.map(function (x) {
+      var c = x.problems.filter(function (p) { return !p.gen; }).length;
+      var g = x.problems.length - c;
+      var dn = doneCount(id + '/' + tid + '/' + x.id + '/', x.problems.length);
+      return '<li><h3><a href="#/' + id + '/' + tid + '/' + x.id + '">' + esc(x.name) + '</a></h3>' +
+        '<p class="blurb">' + c + ' from the course, ' + g + ' new. ' + dn + ' done.</p></li>';
+    }).join('');
+    main.innerHTML = crumbs([['Home', '#/'], [s.name, '#/' + id], [t.name]]) +
+      '<div class="subject-head"><h1>' + esc(t.name) + '</h1></div>' +
+      '<p class="lede">' + esc(t.blurb || '') + '</p>' +
+      '<ol class="toc">' + list + '</ol>';
+  }
+
+  function conceptsPage(id) {
+    var s = subj(id), F = (S.formulas || {})[id] || { concepts: [], groups: [] };
+    setSubject(id); setNav(id);
+    document.title = 'Key concepts | ' + s.name + ' | Finals pad';
+    var concepts = F.concepts.map(function (c) {
+      return '<div class="concept"><h3>' + esc(c.title) + '</h3><p>' + c.body + '</p></div>';
+    }).join('');
+    var models = ((S.models || {})[id] || []);
+    var modelsHTML = models.map(function (m, i) {
+      return '<section class="model" aria-labelledby="m-' + i + '"><h3 id="m-' + i + '">' + esc(m.title) + '</h3>' +
+        '<p class="model-intro">' + m.intro + '</p><div class="model-slot" data-model="' + i + '"></div></section>';
+    }).join('');
+    var groups = F.groups.map(function (g) {
+      return '<section class="sheet-group"><h3>' + esc(g.title) + '</h3>' + g.items.map(function (it) {
+        return '<div class="formula"><div class="fname">' + esc(it.name) + '</div><div class="fbody">' +
+          '<div class="feq">\\[' + it.f + '\\]</div>' +
+          (it.what ? '<p class="fwhat">' + it.what + '</p>' : '') +
+          (it.when ? '<p class="fwhen"><span>Works when</span>' + it.when + '</p>' : '') +
+          '</div></div>';
+      }).join('') + '</section>';
+    }).join('');
+    main.innerHTML = crumbs([['Home', '#/'], [s.name, '#/' + id], ['Key concepts']]) +
+      '<div class="subject-head"><h1>Key concepts</h1><p class="muted ui">' + esc(s.name) + '</p></div>' +
+      '<p class="ui"><a href="#sheet">Skip to the formula sheet</a></p>' +
+      '<div class="concepts">' + concepts + '</div>' +
+      (models.length ? '<h2>Try it</h2><p class="prose muted">Drag the sliders and watch what changes. Each model shows the same formulas as the sheet below.</p>' + modelsHTML : '') +
+      '<h2 id="sheet" tabindex="-1">Formula sheet</h2><p class="prose muted">Every formula with what it means and when it works. Print this page for a one-sheet summary.</p>' +
+      groups;
+    var slots = main.querySelectorAll('.model-slot');
+    for (var i = 0; i < slots.length; i++) {
+      try { models[+slots[i].getAttribute('data-model')].mount(slots[i]); }
+      catch (e) { slots[i].innerHTML = '<p class="muted">This model could not start in your browser.</p>'; if (window.console) console.error(e); }
+    }
+  }
+
+  function aboutPage() {
+    setSubject(null); setNav('about');
+    document.title = 'About | Finals pad';
+    function sources(id) {
+      var set = {};
+      S[id].topics.forEach(function (t) { t.subs.forEach(function (x) { x.problems.forEach(function (p) { if (!p.gen && p.src) set[p.src.split(',')[0]] = 1; }); }); });
+      return Object.keys(set).sort().map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('');
+    }
+    main.innerHTML = crumbs([['Home', '#/'], ['About']]) +
+      '<div class="prose"><h1>About this pad</h1>' +
+      '<p>A study site for two finals. Each subtopic has problems from the course, labeled with where they came from, followed by new problems written in the same style. Every new problem has a worked solution, and the answers were checked with a computer algebra script.</p>' +
+      '<h2>How to use it</h2><p>Work each problem on paper before opening the answer. Use Show answer to check, and Show solution only if you were stuck or wrong. Tick Done when you have it; the ticks are saved in this browser only.</p>' +
+      '<h2>Physics sources</h2><ul>' + sources('physics') + '</ul><p>' + S.physics.notOnExam + '</p>' +
+      '<h2>Calc 2 sources</h2><ul>' + sources('math') + '</ul><p>' + S.math.notOnExam + '</p>' +
+      '<h2>A few things to know</h2><ul>' +
+      '<li>Some old exam scans were hard to read. Those problems carry a note saying how they were rebuilt.</li>' +
+      '<li>Figures from the originals are described in words.</li>' +
+      '<li>If something looks wrong, trust your notes and the lecturer over this site.</li></ul>' +
+      '<p><button class="btn" type="button" id="reset-done">Clear all Done ticks</button></p></div>';
+    document.getElementById('reset-done').addEventListener('click', function () {
+      if (this.getAttribute('data-armed')) { done = {}; saveDone(done); this.textContent = 'Cleared'; this.disabled = true; }
+      else { this.setAttribute('data-armed', '1'); this.textContent = 'Click again to clear every tick'; }
+    });
+  }
+
+  function notFound() {
+    setSubject(null); setNav('');
+    main.innerHTML = '<h1>Page not found</h1><p>That link does not match a topic. <a href="#/">Go to the start page</a>.</p>';
+  }
+
+  /* ---------- router ---------- */
+  function route() {
+    var h = (location.hash || '#/').replace(/^#\/?/, '');
+    if (h === 'main' || h === 'sheet') return; // in-page anchors
+    var parts = h.split('/').filter(Boolean);
+    if (!parts.length) home();
+    else if (parts[0] === 'about') aboutPage();
+    else if (SUBJECTS.indexOf(parts[0]) >= 0 && S[parts[0]]) {
+      if (parts.length === 1) subjectPage(parts[0]);
+      else if (parts[1] === 'concepts') conceptsPage(parts[0]);
+      else if (parts.length === 2) topicPage(parts[0], parts[1]);
+      else subPage(parts[0], parts[1], parts[2]);
+    } else notFound();
+    renderMath(main);
+    window.scrollTo(0, 0);
+    if (document.activeElement && document.activeElement !== document.body && !main.contains(document.activeElement)) main.focus({ preventScroll: true });
+    if (parts.length && !timer) { /* no countdown on other pages */ }
+  }
+
+  /* ---------- events ---------- */
+  main.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-toggle]');
+    if (b) {
+      var target = document.getElementById(b.getAttribute('data-toggle'));
+      var open = target.hidden;
+      target.hidden = !open;
+      b.setAttribute('aria-expanded', String(open));
+      var isAns = /-a$/.test(b.getAttribute('data-toggle'));
+      b.textContent = (open ? 'Hide ' : 'Show ') + (isAns ? 'answer' : 'solution');
+      return;
+    }
+    var a = e.target.closest('a[href="#sheet"]');
+    if (a) {
+      e.preventDefault();
+      var sh = document.getElementById('sheet');
+      if (sh) { sh.scrollIntoView(); sh.focus({ preventScroll: true }); }
+    }
+  });
+  main.addEventListener('change', function (e) {
+    var c = e.target.closest('[data-done]');
+    if (!c) return;
+    var key = c.getAttribute('data-done');
+    if (c.checked) done[key] = 1; else delete done[key];
+    saveDone(done);
+    var art = c.closest('.problem');
+    if (art) art.classList.toggle('done', c.checked);
+  });
+  document.querySelector('.skip').addEventListener('click', function (e) {
+    e.preventDefault(); main.focus();
+  });
+
+  var toggle = document.querySelector('.theme-toggle');
+  function syncToggle() {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    toggle.querySelector('.theme-toggle-label').textContent = dark ? 'Light' : 'Dark';
+    toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  toggle.addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('fp-theme', next); } catch (e) {}
+    syncToggle();
+    window.dispatchEvent(new Event('fp-theme'));
+  });
+  syncToggle();
+
+  window.addEventListener('hashchange', route);
+  if (window.renderMathInElement) route();
+  else window.addEventListener('load', route);
+})();

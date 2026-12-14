@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finals pad: Physics and Calc 2</title>
+<meta name="claude:search" content="A study site for a physics final on rotation and a Calc 2 final. Students pick a subject, open a topic and work practice problems with show-answer and worked-solution toggles, plus formula sheets and small interactive models. It looks like graph-paper notes with a big exam countdown.">
+<meta name="description" content="Practice problems, worked solutions, formula sheets and interactive models for the physics and Calc 2 finals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('fp-theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="#/">Finals pad</a>
+    <nav class="mainnav" aria-label="Subjects">
+      <a href="#/physics" data-nav="physics">Physics</a>
+      <a href="#/math" data-nav="math">Calc 2</a>
+      <a href="#/about" data-nav="about">About</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+      <span class="theme-toggle-label">Dark</span>
+    </button>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <noscript><p>This site needs JavaScript to show the problems and math.</p></noscript>
+</main>
+<footer class="foot">
+  <div class="wrap">Made for studying together. Work problems on paper first, then check.</div>
+</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="data/math.js"></script>
+<script defer src="data/physics.js"></script>
+<script defer src="data/formulas.js"></script>
+<script defer src="js/models-math.js"></script>
+<script defer src="js/models-physics.js"></script>
+<script defer src="js/app.js"></script>
+</body>
+</html>
