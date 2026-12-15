@@ -285,3 +285,16 @@ p { margin: 0 0 1em; }
 .p-fig img { display: block; max-width: 100%; height: auto; max-height: 420px; background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 4px; }
 .p-fig figcaption { font-family: var(--sans); font-size: .8rem; color: var(--graphite); margin-top: .3rem; }
 .p-svg svg { display:block; width:100%; max-width:420px; height:auto; color: var(--ink); }
+
+/* progress bars (course questions only) */
+.prog { margin: .35rem 0 .5rem; max-width: 32rem; font-family: var(--sans); }
+.prog-track { height: .55rem; background: var(--grid); border: 1px solid var(--rule); border-radius: 2px; overflow: hidden; }
+.prog-fill { height: 100%; background: var(--accent); transition: width .3s ease-out; }
+.prog-num { margin: .25rem 0 0; font-size: .85rem; color: var(--graphite); }
+.prog-num strong { color: var(--ink); font-weight: 700; margin-right: .3rem; }
+.overall { margin: 1rem 0 1.5rem; max-width: 40rem; }
+.prog-big { max-width: none; }
+.prog-big .prog-track { height: 1rem; }
+.prog-big .prog-num { font-size: .95rem; }
+.prog-how { margin: .3rem 0 0; font-family: var(--sans); font-size: .82rem; color: var(--graphite); }
+@media (prefers-reduced-motion: reduce) { .prog-fill { transition: none; } }

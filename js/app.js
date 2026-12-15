@@ -27,6 +27,27 @@
     for (var k in done) if (done[k] && k.indexOf(prefix) === 0) n++;
     return Math.min(n, total);
   }
+  /* progress: only problems from the course files count, not generated practice */
+  function courseStats(id, topics) {
+    var tot = 0, dn = 0;
+    topics.forEach(function (t) {
+      t.subs.forEach(function (x) {
+        x.problems.forEach(function (p, i) {
+          if (p.gen) return;
+          tot++;
+          if (done[id + '/' + t.id + '/' + x.id + '/' + i]) dn++;
+        });
+      });
+    });
+    return { done: dn, total: tot, pct: tot ? Math.round(100 * dn / tot) : 0 };
+  }
+  function barHTML(st, label, big) {
+    return '<div class="prog' + (big ? ' prog-big' : '') + '">' +
+      '<div class="prog-track" role="progressbar" aria-label="' + esc(label) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + st.pct + '">' +
+      '<div class="prog-fill" style="width:' + st.pct + '%"></div></div>' +
+      '<p class="prog-num"><strong>' + st.pct + '%</strong> ' + st.done + ' of ' + st.total + (big ? ' questions from your course files done' : ' done') + '</p></div>';
+  }
+
   /* formula lookup: a ref is 'group' or 'group/item' */
   function slug(t) {
     return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -205,10 +226,13 @@
         return '<li><a href="#/' + id + '/' + t.id + '/' + x.id + '">' + esc(x.name) + '</a><span class="cnt">' + dn + '/' + x.problems.length + '</span></li>';
       }).join('');
       return '<li><h3><a href="#/' + id + '/' + t.id + '">' + esc(t.name) + '</a></h3>' +
+        barHTML(courseStats(id, [t]), t.name + ' progress') +
         '<p class="blurb">' + esc(t.blurb || '') + '</p><ul class="subs">' + subs + '</ul></li>';
     }).join('');
     main.innerHTML = crumbs([['Home', '#/'], [s.name]]) +
       '<div class="subject-head"><h1>' + esc(s.name) + '</h1><p class="muted ui">' + esc(examWhen(s.exam)) + '</p></div>' +
+      '<section class="overall" aria-label="Overall progress">' + barHTML(courseStats(id, s.topics), s.name + ' overall progress', true) +
+      '<p class="prog-how">Tick Done on a question, or get a multiple choice one right, and it counts here. New practice questions don\'t count. Progress is saved in this browser only.</p></section>' +
       '<p class="lede">' + s.intro + '</p>' +
       '<a class="concepts-link" href="#/' + id + '/concepts">Key concepts, models and formula sheet</a>' +
       '<ol class="toc">' + toc + '</ol>' +
@@ -441,6 +465,7 @@
       ch.setAttribute('aria-pressed', 'true');
       if (pos === right) {
         ch.parentNode.classList.add('right'); ol.classList.add('solved');
+        setDone(art, true);
         mcPanel(fb, 'ok', 'Correct, it\'s ' + LETTERS[pos] + '.', art.id);
       } else {
         ch.parentNode.classList.add('wrong');
@@ -467,6 +492,7 @@
         if (pnl && !pnl.hidden && tgl) tgl.click();
       });
       fb3.hidden = true; fb3.className = 'mc-fb'; fb3.innerHTML = '';
+      setDone(art3, false);
       var first = ol3.querySelector('.ch'); if (first) first.focus();
       return;
     }
@@ -499,6 +525,14 @@
       if (sh) { sh.scrollIntoView(); sh.focus({ preventScroll: true }); }
     }
   });
+  function setDone(art, on) {
+    var box = art.querySelector('[data-done]');
+    if (!box || box.checked === on) return;
+    box.checked = on;
+    if (on) done[box.getAttribute('data-done')] = 1; else delete done[box.getAttribute('data-done')];
+    saveDone(done);
+    art.classList.toggle('done', on);
+  }
   main.addEventListener('change', function (e) {
     var c = e.target.closest('[data-done]');
     if (!c) return;
