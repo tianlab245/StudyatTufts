@@ -598,7 +598,7 @@ Give the values of the following integrals, if possible. If there is not enough 
   { id: 'arcfn', name: 'Arc length functions and Taylor', formulas: ['arc/arc-length-function', 'power/taylor-polynomial', 'power/know-these-series'], problems: [
     { src: PP + ', 1', note: "Part (c) uses Taylor's remainder theorem, which the topics list says you do not need to know.",
       q: R`Let \(f(x)=\frac23x^{\frac32}\) where \(x\ge0\).
-<ol type="a"><li>Give the formula for the arc length of \(f(x)\) from 0 to \(z\) and call this function \(s(z)\).</li><li>Find the third degree Taylor polynomial for \(s(z)\) centered at 0, and use the Taylor polynomial to estimate the arc length of \(f(x)\) from 0 to 1. Hint: if you remember FTC1 your job is easier.</li><li>Use Taylor's remainder theorem to give an upper bound for \(|R_3(1)|\).</li></ol>`,
+<ol type="a"><li>Give the formula for the arc length of \(f(x)\) from 0 to \(z\) and call this function \(s(z)\).</li><li>Find the third degree Taylor polynomial for \(s(z)\) centered at 0, and use the Taylor polynomial to estimate the arc length of \(f(x)\) from 0 to 1. Hint: if you remember FTC1 your job is easier.</li><li>Use Taylor’s remainder theorem to give an upper bound for \(|R_3(1)|\).</li></ol>`,
       ans: R`(a) \(s(z)=\int_0^z\sqrt{1+x}\,dx\) (b) \(p_3=z+\frac{z^2}4-\frac{z^3}{24}\), estimate \(\frac{29}{24}\approx1.208\) (c) \(|R_3(1)|\le\frac{1}{64}\approx0.0156\)`,
       sol: R`<p><b>(a)</b> \(f'=x^{1/2}\), so \(s(z)=\int_0^z\sqrt{1+(x^{1/2})^2}\,dx=\int_0^z\sqrt{1+x}\,dx\).</p>
 <p><b>(b)</b> By FTC 1, \(s'(z)=\sqrt{1+z}\). Then \(s''=\frac12(1+z)^{-1/2}\), \(s'''=-\frac14(1+z)^{-3/2}\). At 0: \(s=0\), \(s'=1\), \(s''=\frac12\), \(s'''=-\frac14\).</p>
@@ -615,7 +615,7 @@ Give the values of the following integrals, if possible. If there is not enough 
 <p>A bounded monotonic sequence converges (monotone convergence theorem). The curves approach the path along the bottom and up the right side, so the limit is 2.</p>` },
     { src: PP + ', 28', note: "Part (c) uses Taylor's remainder theorem, which the topics list says you do not need to know.",
       q: R`Given the parametric equation \(x(t)=\sin(t)e^t\), \(y(t)=\cos(t)e^t\):
-<ol type="a"><li>Give the formula for the arc length of the parametric equation from 0 to \(z\) where \(z>0\) in terms of an integral and call this function \(s(z)\).</li><li>Find the second degree Taylor polynomial for \(s(z)\) centered at 0, and use the Taylor polynomial to estimate the arc length of the parametric equation from 0 to 1. Hint: if you remember FTC1 your job is easier.</li><li>Use Taylor's remainder theorem to give an upper bound for \(|R_2(1)|\).</li></ol>`,
+<ol type="a"><li>Give the formula for the arc length of the parametric equation from 0 to \(z\) where \(z>0\) in terms of an integral and call this function \(s(z)\).</li><li>Find the second degree Taylor polynomial for \(s(z)\) centered at 0, and use the Taylor polynomial to estimate the arc length of the parametric equation from 0 to 1. Hint: if you remember FTC1 your job is easier.</li><li>Use Taylor’s remainder theorem to give an upper bound for \(|R_2(1)|\).</li></ol>`,
       ans: R`(a) \(s(z)=\int_0^z\sqrt2\,e^t\,dt\) \((=\sqrt2(e^z-1))\) (b) \(p_2=\sqrt2z+\frac{\sqrt2}{2}z^2\), estimate \(\frac{3\sqrt2}{2}\approx2.12\) (c) \(|R_2(1)|\le\frac{\sqrt2\,e}{6}\approx0.64\)`,
       sol: R`<p>\(x'=e^t(\sin t+\cos t)\), \(y'=e^t(\cos t-\sin t)\). Adding squares, the cross terms cancel:</p>
 \[x'^2+y'^2=e^{2t}\left[(\sin t+\cos t)^2+(\cos t-\sin t)^2\right]=2e^{2t}.\]
@@ -626,7 +626,7 @@ Give the values of the following integrals, if possible. If there is not enough 
 <p>Check: the real error is \(2.430-2.121\approx0.309\), which is under the bound.</p>` },
     { src: S23 + ', 6',
       q: R`Let \(s(x)=\displaystyle\int_0^x\sqrt{1+(e^x)^2}\,dx\).
-<ol type="a"><li>Write the degree 2 Taylor polynomial for \(s(x)\) centered at 0. Call this polynomial \(p(x)\).</li><li>Use your work from part (a) to approximate the arclength of \(e^x\) from 0 to \(\frac{1}{10}\). If you didn't do part (a), explain how you could use the polynomial from part (a) to estimate the arclength.</li></ol>`,
+<ol type="a"><li>Write the degree 2 Taylor polynomial for \(s(x)\) centered at 0. Call this polynomial \(p(x)\).</li><li>Use your work from part (a) to approximate the arclength of \(e^x\) from 0 to \(\frac{1}{10}\). If you didn’t do part (a), explain how you could use the polynomial from part (a) to estimate the arclength.</li></ol>`,
       ans: R`(a) \(p(x)=\sqrt2x+\frac{\sqrt2}{4}x^2\) (b) \(p\left(\frac1{10}\right)\approx0.14496\)`,
       sol: R`<p>The exam reuses \(x\) inside the integral; it means \(s(x)=\int_0^x\sqrt{1+(e^t)^2}\,dt\), the arc length of \(y=e^t\) from 0 to \(x\).</p>
 <p><b>(a)</b> FTC 1: \(s'(x)=\sqrt{1+e^{2x}}\), and \(s''(x)=\frac{e^{2x}}{\sqrt{1+e^{2x}}}\). At 0: \(s(0)=0\), \(s'(0)=\sqrt2\), \(s''(0)=\frac1{\sqrt2}=\frac{\sqrt2}2\).</p>
@@ -753,7 +753,7 @@ Give the values of the following integrals, if possible. If there is not enough 
       ans: R`The line \(2x+3y=2\), crossing the axes at \((1,0)\) and \(\left(0,\frac23\right)\)`,
       sol: R`<p>Multiply up: \(2r\cos\theta+3r\sin\theta=2\), so \(2x+3y=2\). A straight line through \((1,0)\) and \(\left(0,\frac23\right)\).</p>` },
     { src: F25 + ', 6', fig: [{"src":"img/math/f25-6.png","alt":"A blank Cartesian grid and a blank polar grid"}],
-      q: R`Sketch a plot of the polar curve \(r=1+\sin(2\theta)\), \(0\le\theta\le2\pi\), on the polar grid provided below. Your graph need not be beautiful, but should show the major features of the curve. A Cartesian grid is provided as well (use it for however you wish, or don't; it's up to you) but <b>make sure your final answer goes on the polar grid at the bottom of the page—this is what we will grade</b>.`,
+      q: R`Sketch a plot of the polar curve \(r=1+\sin(2\theta)\), \(0\le\theta\le2\pi\), on the polar grid provided below. Your graph need not be beautiful, but should show the major features of the curve. A Cartesian grid is provided as well (use it for however you wish, or don’t; it’s up to you) but <b>make sure your final answer goes on the polar grid at the bottom of the page—this is what we will grade</b>.`,
       ans: R`Two big lobes along \(y=x\) (reaching \(r=2\) at \(\theta=\frac\pi4,\frac{5\pi}4\)), two small dents that touch the origin at \(\theta=\frac{3\pi}4,\frac{7\pi}4\), and \(r=1\) on the axes`,
       sol: R`<p>\(\sin2\theta\) ranges from \(-1\) to 1, so \(r\) ranges from 0 to 2 and is never negative.</p>
 <ul><li>\(r=2\) when \(\sin2\theta=1\): \(\theta=\frac\pi4,\frac{5\pi}4\) (big lobes in quadrants I and III).</li>
@@ -959,7 +959,7 @@ Give the values of the following integrals, if possible. If there is not enough 
     { src: S22 + ', 8', formulas: ['power/taylor-polynomial', 'power/know-these-series'],
       q: R`Let \(f(x)=e^x\cos(x)\).
 <ol type="a"><li>Derive the degree 3 Taylor polynomial for \(f(x)\) centered at 0. Call this polynomial \(p(x)\).</li><li>Use \(p(x)\) to approximate \(e\cos(1)\).</li><li>Arrange the following 4 values in increasing order (from left to right) and explain why you think they are ordered this way. You should not do any calculations on this part.
-<ul><li>\(|p(1/2)-f(1/2)|\)</li><li>\(|p(1)-f(1)|\)</li><li>\(|p(0)-f(0)|\)</li><li>\(|p(-1/4)-f(1/4)|\)</li></ul></li><li><b>This is extra credit and only worth 3 points, so don't spend time on it unless you have time.</b> Compute \(\int_0^1p(x)\,dx\) and discuss how it relates to \(\int_0^1e^x\cos(x)\,dx\). Do you think it is faster to compute \(\int_0^1p(x)\,dx\) (including the time it takes to find \(p(x)\)) or to compute \(\int_0^1p(x)\,dx\) using integration by parts?</li></ol>`,
+<ul><li>\(|p(1/2)-f(1/2)|\)</li><li>\(|p(1)-f(1)|\)</li><li>\(|p(0)-f(0)|\)</li><li>\(|p(-1/4)-f(1/4)|\)</li></ul></li><li><b>This is extra credit and only worth 3 points, so don’t spend time on it unless you have time.</b> Compute \(\int_0^1p(x)\,dx\) and discuss how it relates to \(\int_0^1e^x\cos(x)\,dx\). Do you think it is faster to compute \(\int_0^1p(x)\,dx\) (including the time it takes to find \(p(x)\)) or to compute \(\int_0^1p(x)\,dx\) using integration by parts?</li></ol>`,
       ans: R`(a) \(p(x)=1+x-\frac{x^3}3\) (b) \(e\cos1\approx p(1)=\frac53\approx1.667\) (true value \(\approx1.469\)) (c) \(|p(0)-f(0)|\lt |p(-1/4)-f(-1/4)|\lt |p(1/2)-f(1/2)|\lt |p(1)-f(1)|\) (d) \(\frac{17}{12}\approx1.417\), close to \(\int_0^1e^x\cos x\,dx\approx1.378\)`,
       sol: R`<p><b>(a)</b> Multiply the series: \(\left(1+x+\frac{x^2}2+\frac{x^3}6\right)\left(1-\frac{x^2}2\right)\), keeping terms up to \(x^3\):</p>
 \[1+x+\left(\tfrac12-\tfrac12\right)x^2+\left(\tfrac16-\tfrac12\right)x^3=1+x-\frac{x^3}3.\]

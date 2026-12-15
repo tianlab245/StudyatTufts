@@ -426,7 +426,8 @@
     var sol = document.getElementById(pid + '-s');
     fb.innerHTML = '<p class="mc-head">' + head + '</p>' + (extra || '') +
       '<div class="mc-actions">' + (cls === 'no' ? '<button type="button" class="btn" data-reveal>Show the answer</button>' : '') +
-      (sol && cls !== 'no' ? '<button type="button" class="btn" data-open="' + pid + '-s"' + (sol.hidden ? '' : ' hidden') + '>Show solution</button>' : '') + '</div>';
+      (sol && cls !== 'no' ? '<button type="button" class="btn" data-open="' + pid + '-s"' + (sol.hidden ? '' : ' hidden') + '>Show solution</button>' : '') +
+      '<button type="button" class="btn btn-quiet" data-mc-reset>Reset answer</button></div>';
     fb.hidden = false;
     renderMath(fb);
   }
@@ -453,6 +454,20 @@
       var r2 = +ol2.getAttribute('data-correct');
       ol2.querySelectorAll('li')[r2].classList.add('right'); ol2.classList.add('solved');
       mcPanel(fb2, 'shown', 'The answer is ' + LETTERS[r2] + '.', art2.id);
+      return;
+    }
+    var rs = e.target.closest('[data-mc-reset]');
+    if (rs) {
+      var art3 = rs.closest('.problem'), ol3 = art3.querySelector('.choices.mc'), fb3 = rs.closest('.mc-fb');
+      ol3.classList.remove('solved');
+      ol3.querySelectorAll('li').forEach(function (li) { li.classList.remove('right', 'wrong'); });
+      ol3.querySelectorAll('.ch').forEach(function (c) { c.removeAttribute('aria-pressed'); });
+      ['-s', '-a'].forEach(function (k) {
+        var pnl = document.getElementById(art3.id + k), tgl = main.querySelector('[data-toggle="' + art3.id + k + '"]');
+        if (pnl && !pnl.hidden && tgl) tgl.click();
+      });
+      fb3.hidden = true; fb3.className = 'mc-fb'; fb3.innerHTML = '';
+      var first = ol3.querySelector('.ch'); if (first) first.focus();
       return;
     }
     var op = e.target.closest('[data-open]');
