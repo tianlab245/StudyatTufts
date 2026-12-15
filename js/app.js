@@ -221,6 +221,10 @@
       ? '<span class="p-src gen">New practice' + (p.like ? ', like ' + esc(p.like) : '') + '</span>'
       : '<span class="p-src">' + esc(p.src || 'From the course') + '</span>';
     var note = p.note ? '<p class="p-note">' + p.note + '</p>' : '';
+    var figs = (p.fig || []).map(function (f) {
+      return '<figure class="p-fig"><img src="' + esc(f.src) + '" alt="' + esc(f.alt || '') + '" loading="lazy">' +
+        (f.cap ? '<figcaption>' + f.cap + '</figcaption>' : '') + '</figure>';
+    }).join('');
     var by = p.gen ? 'Worked solution' : (p.solBy === 'mine' ? 'Worked solution (written for this site, no official one given)' : 'Worked solution');
     var id = 'p-' + key.replace(/[^a-z0-9]/gi, '-');
     var choices = '';
@@ -248,7 +252,7 @@
     return '<article class="problem' + (isDone ? ' done' : '') + '" id="' + id + '" aria-label="Problem ' + n + '">' +
       '<div class="p-meta">' + src +
       '<label class="p-done"><input type="checkbox" data-done="' + esc(key) + '"' + (isDone ? ' checked' : '') + '> Done</label></div>' +
-      note + '<div class="p-q">' + p.q + choices + '</div>' +
+      note + '<div class="p-q">' + p.q + figs + choices + '</div>' +
       '<div class="p-actions">' +
       '<button class="btn" type="button" aria-expanded="false" aria-controls="' + id + '-a" data-toggle="' + id + '-a">Show answer</button>' +
       '<button class="btn" type="button" aria-expanded="false" aria-controls="' + id + '-s" data-toggle="' + id + '-s">Show solution</button>' + fbtn + '</div>' +

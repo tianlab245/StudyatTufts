@@ -281,3 +281,7 @@ p { margin: 0 0 1em; }
   .problem { break-inside: avoid; border-color: #999; }
   .p-ans[hidden], .p-sol[hidden] { display: block !important; }
 }
+.p-fig { margin: .9rem 0; }
+.p-fig img { display: block; max-width: 100%; height: auto; max-height: 420px; background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 4px; }
+.p-fig figcaption { font-family: var(--sans); font-size: .8rem; color: var(--graphite); margin-top: .3rem; }
+.p-svg svg { display:block; width:100%; max-width:420px; height:auto; color: var(--ink); }
