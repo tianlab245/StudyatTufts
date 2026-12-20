@@ -298,3 +298,9 @@ p { margin: 0 0 1em; }
 .prog-big .prog-num { font-size: .95rem; }
 .prog-how { margin: .3rem 0 0; font-family: var(--sans); font-size: .82rem; color: var(--graphite); }
 @media (prefers-reduced-motion: reduce) { .prog-fill { transition: none; } }
+
+/* final exam multiple choice */
+.exam-head { margin-top: 1.5rem; }
+.ftab { border-collapse: collapse; margin: .8rem 0; font-family: var(--sans); font-size: .92rem; width: 100%; max-width: 40rem; }
+.ftab th, .ftab td { border: 1px solid var(--rule); padding: .4rem .6rem; text-align: left; vertical-align: top; }
+.ftab thead th { background: var(--surface); }

@@ -88,7 +88,7 @@
   var ANCHOR = /^(not enough|none of|all of|it depends|can't|can be any)/i;
   function mcOrder(p, key) {
     var idx = p.choices.map(function (_, j) { return j; });
-    if (!p.gen) return idx;
+    if (!p.gen || p.keepOrder) return idx;
     var free = [], fixed = [];
     idx.forEach(function (j) { (ANCHOR.test(p.choices[j].replace(/<[^>]+>/g, '').trim()) ? fixed : free).push(j); });
     var h = 2166136261;
@@ -235,6 +235,7 @@
       '<p class="prog-how">Tick Done on a question, or get a multiple choice one right, and it counts here. New practice questions don\'t count. Progress is saved in this browser only.</p></section>' +
       '<p class="lede">' + s.intro + '</p>' +
       '<a class="concepts-link" href="#/' + id + '/concepts">Key concepts, models and formula sheet</a>' +
+      (id === 'physics' && S.physicsFinal ? ' <a class="concepts-link" href="#/physics/final/1">Final exam multiple choice, 5 versions</a>' : '') +
       '<ol class="toc">' + toc + '</ol>' +
       '<div class="note-box" style="margin-top:2rem">' + s.notOnExam + '</div>';
   }
@@ -321,6 +322,31 @@
       (course.length ? '<h2 class="set-title">From your course</h2><p class="set-note">Problems from the exams, practice problems and problem sets, labeled with where each one came from.</p>' + block(course) : '') +
       (fresh.length ? '<h2 class="set-title">New practice</h2><p class="set-note">Written in the same style as the course problems, with every answer checked.</p>' + block(fresh) : '') +
       pager;
+  }
+
+  function finalPage(vid) {
+    var F = S.physicsFinal;
+    if (!F || !F.versions.length) return notFound();
+    var v = F.versions.filter(function (x) { return x.id === vid; })[0];
+    if (!v) return notFound();
+    setSubject('physics'); setNav('final');
+    document.title = 'Final multiple choice, ' + v.name + ' | Physics | Finals pad';
+    var nav = '<ul class="sub-nav">' + F.versions.map(function (y) {
+      return '<li><a href="#/physics/final/' + y.id + '"' + (y.id === v.id ? ' aria-current="page"' : '') + '>' + esc(y.name) + '</a></li>';
+    }).join('') + '</ul>';
+    var n = 0;
+    var probs = v.problems.map(function (p, i) { n++; return problemHTML(p, 'final/physics/v' + v.id + '/' + i, n, 'physics', null); }).join('');
+    var idx = F.versions.indexOf(v), next = F.versions[idx + 1], prev = F.versions[idx - 1];
+    var pager = '<nav class="pager" aria-label="Next and previous">' +
+      (prev ? '<a href="#/physics/final/' + prev.id + '">Previous: ' + esc(prev.name) + '</a>' : '<span></span>') +
+      (next ? '<a href="#/physics/final/' + next.id + '">Next: ' + esc(next.name) + '</a>' : '<a href="#/physics">Back to Physics</a>') + '</nav>';
+    main.innerHTML = crumbs([['Home', '#/'], [S.physics.name, '#/physics'], ['Final multiple choice']]) +
+      '<h1>Final exam multiple choice</h1>' +
+      '<p class="lede">Five practice versions in the format of Exam 3 and Practice exam 3: eight questions each, mixing earlier units with rotation. All are new questions, so they don\'t count toward your progress bars.</p>' +
+      nav +
+      '<div class="exam-head"><h2 class="set-title">' + esc(v.name) + ': multiple choice questions (5 each, 40 total)</h2>' +
+      '<p class="set-note">Just the answer counts for these; no partial credit. Use \\(g = 9.81\\) m/s<sup>2</sup> where you need a number.</p></div>' +
+      probs + pager;
   }
 
   function topicPage(id, tid) {
@@ -421,6 +447,7 @@
     else if (parts[0] === 'about') aboutPage();
     else if (SUBJECTS.indexOf(parts[0]) >= 0 && S[parts[0]]) {
       if (parts.length === 1) subjectPage(parts[0]);
+      else if (parts[0] === 'physics' && parts[1] === 'final') finalPage(parts[2] || '1');
       else if (parts[1] === 'concepts') conceptsPage(parts[0], parts[2], parts[3]);
       else if (parts.length === 2) topicPage(parts[0], parts[1]);
       else subPage(parts[0], parts[1], parts[2]);
