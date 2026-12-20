@@ -235,7 +235,7 @@
       '<p class="prog-how">Tick Done on a question, or get a multiple choice one right, and it counts here. New practice questions don\'t count. Progress is saved in this browser only.</p></section>' +
       '<p class="lede">' + s.intro + '</p>' +
       '<a class="concepts-link" href="#/' + id + '/concepts">Key concepts, models and formula sheet</a>' +
-      (id === 'physics' && S.physicsFinal ? ' <a class="concepts-link" href="#/physics/final/1">Final exam multiple choice, 5 versions</a>' : '') +
+      (id === 'physics' && S.physicsFinal ? ' <a class="concepts-link" href="#/physics/final/1">Final exam multiple choice, 8 versions</a>' : '') +
       '<ol class="toc">' + toc + '</ol>' +
       '<div class="note-box" style="margin-top:2rem">' + s.notOnExam + '</div>';
   }
@@ -342,7 +342,7 @@
       (next ? '<a href="#/physics/final/' + next.id + '">Next: ' + esc(next.name) + '</a>' : '<a href="#/physics">Back to Physics</a>') + '</nav>';
     main.innerHTML = crumbs([['Home', '#/'], [S.physics.name, '#/physics'], ['Final multiple choice']]) +
       '<h1>Final exam multiple choice</h1>' +
-      '<p class="lede">Five practice versions in the format of Exam 3 and Practice exam 3: eight questions each, mixing earlier units with rotation. All are new questions, so they don\'t count toward your progress bars.</p>' +
+      '<p class="lede">Eight practice versions in the format of Exam 3 and Practice exam 3: eight questions each, mixing earlier units with rotation. Versions 6 to 8 are harder, closer to the MV² Exam 2 level, with more center of mass. All are new questions, so they don\'t count toward your progress bars.</p>' +
       nav +
       '<div class="exam-head"><h2 class="set-title">' + esc(v.name) + ': multiple choice questions (5 each, 40 total)</h2>' +
       '<p class="set-note">Just the answer counts for these; no partial credit. Use \\(g = 9.81\\) m/s<sup>2</sup> where you need a number.</p></div>' +

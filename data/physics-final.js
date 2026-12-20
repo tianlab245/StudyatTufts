@@ -814,6 +814,505 @@ STUDY.physicsFinal = {
      ]
     }
    ]
+  },
+  {
+   "id": "6",
+   "name": "Version 6 (harder)",
+   "problems": [
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "MV² exam 2, Q2",
+     "q": "<p>A 60 kg person stands at one end of a 30 kg boat that is 6 m long, floating at rest on still water. The person walks to the other end of the boat and stops. Neglect friction between the boat and the water. How far does the boat move?</p><figure class=\"p-fig p-svg\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 200\" role=\"img\" aria-label=\"A 60 kilogram person standing at the left end of a 30 kilogram boat 6 meters long floating on still water\" style=\"width:100%;max-width:420px;height:auto\" font-family=\"sans-serif\" font-size=\"14\"><defs><marker id=\"ah-fv6q1\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs><path d=\"M10,150 Q60,144 110,150 T210,150 T310,150 T410,150\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M60,110 L340,110 L320,155 L80,155 z\" fill=\"currentColor\" fill-opacity=\"0.15\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"80.0\" cy=\"48.0\" r=\"9.0\" fill=\"currentColor\" fill-opacity=\"0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"80.0\" y1=\"57.0\" x2=\"80.0\" y2=\"85.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"80.0\" y1=\"65.0\" x2=\"67.0\" y2=\"78.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"80.0\" y1=\"65.0\" x2=\"93.0\" y2=\"78.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"80.0\" y1=\"85.0\" x2=\"71.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"80.0\" y1=\"85.0\" x2=\"89.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"96.0\" y=\"50.0\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"13\">60 kg</text><text x=\"200.0\" y=\"138.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\">boat: 30 kg, 6 m long</text><line x1=\"60.0\" y1=\"175.0\" x2=\"60.0\" y2=\"185.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"340.0\" y1=\"175.0\" x2=\"340.0\" y2=\"185.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"180.0\" y1=\"180.0\" x2=\"60.0\" y2=\"180.0\" stroke=\"currentColor\" stroke-width=\"1\" marker-end=\"url(#ah-fv6q1)\"/><line x1=\"220.0\" y1=\"180.0\" x2=\"340.0\" y2=\"180.0\" stroke=\"currentColor\" stroke-width=\"1\" marker-end=\"url(#ah-fv6q1)\"/><text x=\"200.0\" y=\"184.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">6 m</text></svg></figure>",
+     "choices": [
+      "2 m",
+      "3 m",
+      "4 m",
+      "6 m",
+      "12 m"
+     ],
+     "correct": 2,
+     "ans": "4 m",
+     "sol": "<p>There is no horizontal outside force, so the center of mass of person plus boat stays put.</p><p>The person moves 6 m relative to the boat. If the boat moves a distance \\(d\\) backward, the person moves \\(6-d\\) forward relative to the water. Center of mass fixed: \\(60(6-d)=30d\\), so \\(360=90d\\) and \\(d=4\\) m.</p><p>The person only moves 2 m relative to the water. The lighter boat moves farther, twice as far as the person, because it has half the mass.</p>",
+     "formulas": [
+      "work/center-of-mass",
+      "work/momentum-conservation"
+     ]
+    },
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "MV² exam 2, Q2",
+     "q": "<p>A shell is fired from level ground. If nothing happened to it, it would land a distance \\(R\\) from the launch point. Instead, at the top of its path it explodes into two pieces of equal mass. Right after the explosion one piece is at rest, and it falls straight down. Neglect air resistance. How far from the launch point does the other piece land?</p><figure class=\"p-fig p-svg\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 255\" role=\"img\" aria-label=\"The dashed path a shell would follow from launch to a landing point a distance R away, with the shell exploding at the top of the path\" style=\"width:100%;max-width:420px;height:auto\" font-family=\"sans-serif\" font-size=\"14\"><defs><marker id=\"ah-fv6q2\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs><line x1=\"20.0\" y1=\"200.0\" x2=\"380.0\" y2=\"200.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"20.0\" y1=\"200.0\" x2=\"12.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"32.0\" y1=\"200.0\" x2=\"24.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"44.0\" y1=\"200.0\" x2=\"36.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"56.0\" y1=\"200.0\" x2=\"48.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"68.0\" y1=\"200.0\" x2=\"60.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"80.0\" y1=\"200.0\" x2=\"72.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"92.0\" y1=\"200.0\" x2=\"84.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"104.0\" y1=\"200.0\" x2=\"96.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"116.0\" y1=\"200.0\" x2=\"108.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"128.0\" y1=\"200.0\" x2=\"120.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"140.0\" y1=\"200.0\" x2=\"132.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"152.0\" y1=\"200.0\" x2=\"144.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"164.0\" y1=\"200.0\" x2=\"156.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"176.0\" y1=\"200.0\" x2=\"168.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"188.0\" y1=\"200.0\" x2=\"180.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"200.0\" y1=\"200.0\" x2=\"192.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"212.0\" y1=\"200.0\" x2=\"204.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"224.0\" y1=\"200.0\" x2=\"216.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"236.0\" y1=\"200.0\" x2=\"228.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"248.0\" y1=\"200.0\" x2=\"240.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"260.0\" y1=\"200.0\" x2=\"252.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"272.0\" y1=\"200.0\" x2=\"264.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"284.0\" y1=\"200.0\" x2=\"276.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"296.0\" y1=\"200.0\" x2=\"288.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"308.0\" y1=\"200.0\" x2=\"300.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"320.0\" y1=\"200.0\" x2=\"312.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"332.0\" y1=\"200.0\" x2=\"324.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"344.0\" y1=\"200.0\" x2=\"336.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"356.0\" y1=\"200.0\" x2=\"348.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"368.0\" y1=\"200.0\" x2=\"360.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M30,198 Q190,-78 350,198\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-dasharray=\"5 5\"/><line x1=\"197.0\" y1=\"60.0\" x2=\"206.0\" y2=\"60.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"194.9\" y1=\"64.9\" x2=\"201.3\" y2=\"71.3\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"190.0\" y1=\"67.0\" x2=\"190.0\" y2=\"76.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"185.1\" y1=\"64.9\" x2=\"178.7\" y2=\"71.3\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"183.0\" y1=\"60.0\" x2=\"174.0\" y2=\"60.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"185.1\" y1=\"55.1\" x2=\"178.7\" y2=\"48.7\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"190.0\" y1=\"53.0\" x2=\"190.0\" y2=\"44.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"194.9\" y1=\"55.1\" x2=\"201.3\" y2=\"48.7\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"212.0\" y=\"50.0\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"12\">explodes here</text><text x=\"30.0\" y=\"218.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">launch</text><line x1=\"30.0\" y1=\"232.0\" x2=\"30.0\" y2=\"242.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"350.0\" y1=\"232.0\" x2=\"350.0\" y2=\"242.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"170.0\" y1=\"237.0\" x2=\"30.0\" y2=\"237.0\" stroke=\"currentColor\" stroke-width=\"1\" marker-end=\"url(#ah-fv6q2)\"/><line x1=\"210.0\" y1=\"237.0\" x2=\"350.0\" y2=\"237.0\" stroke=\"currentColor\" stroke-width=\"1\" marker-end=\"url(#ah-fv6q2)\"/><text x=\"190.0\" y=\"241.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\" font-style=\"italic\">R</text><text x=\"350.0\" y=\"218.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"11\">would have landed</text></svg></figure>",
+     "choices": [
+      "\\(3R/4\\)",
+      "\\(R\\)",
+      "\\(5R/4\\)",
+      "\\(3R/2\\)",
+      "\\(2R\\)"
+     ],
+     "correct": 3,
+     "ans": "\\(3R/2\\)",
+     "sol": "<p>The explosion forces are internal, so the center of mass keeps following the original path and lands at \\(R\\) (both pieces fall from the same height, so they land at the same time).</p><p>The top of the path is halfway, so the piece that falls straight down lands at \\(R/2\\). Two equal masses have their center of mass halfway between them: \\(\\tfrac12(R/2+x)=R\\), so \\(x=3R/2\\).</p>",
+     "formulas": [
+      "work/center-of-mass",
+      "forces/projectiles"
+     ]
+    },
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "MV² exam 2, Q7",
+     "q": "<p>A train is moving toward you at a constant 5 m/s. Standing on the ground, you throw a bouncy ball at 15 m/s straight at the front of the train. The ball bounces elastically, and the train is so massive that its velocity doesn't change. Treat all motion as horizontal. What is the velocity of the ball after the bounce, as measured by you?</p>",
+     "choices": [
+      "5 m/s away from you",
+      "10 m/s toward you",
+      "15 m/s toward you",
+      "20 m/s toward you",
+      "25 m/s toward you"
+     ],
+     "correct": 4,
+     "ans": "25 m/s toward you",
+     "sol": "<p>Work in the train's frame. Relative to the train the ball approaches at \\(15+5=20\\) m/s. An elastic bounce off something far more massive sends it back at the same relative speed: 20 m/s away from the train, toward you.</p><p>Back in your frame, add the train's velocity toward you: \\(20+5=25\\) m/s toward you. The ball gains speed because the train was moving into it, like a bat hitting a pitch.</p>",
+     "formulas": [
+      "work/momentum-conservation",
+      "forces/velocity-change"
+     ]
+    },
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "MV² exam 2, Q4",
+     "q": "<p>From the top of a cliff you throw two identical stones with the same speed: stone 1 straight up, stone 2 straight down. Neglect air resistance. From the moment each leaves your hand until it reaches the bottom, how do the changes in momentum (\\(|\\Delta\\vec p|\\)) and in kinetic energy (\\(\\Delta K\\)) compare?</p>",
+     "choices": [
+      "\\(|\\Delta\\vec p_1|\\gt|\\Delta\\vec p_2|\\) and \\(\\Delta K_1=\\Delta K_2\\)",
+      "\\(|\\Delta\\vec p_1|=|\\Delta\\vec p_2|\\) and \\(\\Delta K_1=\\Delta K_2\\)",
+      "\\(|\\Delta\\vec p_1|\\lt|\\Delta\\vec p_2|\\) and \\(\\Delta K_1=\\Delta K_2\\)",
+      "\\(|\\Delta\\vec p_1|=|\\Delta\\vec p_2|\\) and \\(\\Delta K_1\\gt\\Delta K_2\\)",
+      "\\(|\\Delta\\vec p_1|\\gt|\\Delta\\vec p_2|\\) and \\(\\Delta K_1\\gt\\Delta K_2\\)"
+     ],
+     "correct": 0,
+     "ans": "\\(|\\Delta\\vec p_1|\\gt|\\Delta\\vec p_2|\\) and \\(\\Delta K_1=\\Delta K_2\\)",
+     "sol": "<p><b>Energy:</b> gravity does work \\(mgh\\) on each stone, since each ends up the same height \\(h\\) below where it started. So \\(\\Delta K_1=\\Delta K_2\\). (They land with the same speed.)</p><p><b>Momentum:</b> the impulse is \\(mg\\,\\Delta t\\). Stone 1 goes up first and is in the air longer, so it gets more impulse: \\(|\\Delta\\vec p_1|\\gt|\\Delta\\vec p_2|\\). Check: stone 1 goes from \\(v\\) up to \\(v_f\\) down, a change of \\(m(v+v_f)\\); stone 2 goes from \\(v\\) down to \\(v_f\\) down, only \\(m(v_f-v)\\).</p>",
+     "formulas": [
+      "work/impulse",
+      "work/work-energy-theorem"
+     ]
+    },
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "MV² exam 2, Q2",
+     "q": "<p>A uniform square plate is 12 cm on a side. Its top right quarter (a 6 cm by 6 cm square) is cut out, as shown. Using axes through the center O of the original square, where is the center of mass of the remaining L-shaped piece?</p><figure class=\"p-fig p-svg\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 275\" role=\"img\" aria-label=\"A uniform square plate 12 centimeters on a side with its top right quarter cut out, and x and y axes through the center O of the original square\" style=\"width:100%;max-width:360px;height:auto\" font-family=\"sans-serif\" font-size=\"14\"><defs><marker id=\"ah-fv6q5\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs><path d=\"M60,30 L160,30 L160,130 L260,130 L260,230 L60,230 z\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M160,30 L260,30 L260,130\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"210.0\" y=\"84.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">cut out</text><line x1=\"40.0\" y1=\"130.0\" x2=\"290.0\" y2=\"130.0\" stroke=\"currentColor\" stroke-width=\"1\" marker-end=\"url(#ah-fv6q5)\"/><line x1=\"160.0\" y1=\"250.0\" x2=\"160.0\" y2=\"5.0\" stroke=\"currentColor\" stroke-width=\"1\" marker-end=\"url(#ah-fv6q5)\"/><text x=\"292.0\" y=\"146.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\" font-style=\"italic\">x</text><text x=\"170.0\" y=\"18.0\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"13\" font-style=\"italic\">y</text><circle cx=\"160.0\" cy=\"130.0\" r=\"3.0\" fill=\"currentColor\"/><text x=\"154.0\" y=\"124.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"12\">O</text><line x1=\"60.0\" y1=\"244.0\" x2=\"260.0\" y2=\"244.0\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"160.0\" y=\"260.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">12 cm</text></svg></figure>",
+     "choices": [
+      "\\((0,\\,0)\\)",
+      "\\((-1\\text{ cm},\\,-1\\text{ cm})\\)",
+      "\\((-1.5\\text{ cm},\\,-1.5\\text{ cm})\\)",
+      "\\((-2\\text{ cm},\\,-2\\text{ cm})\\)",
+      "\\((-3\\text{ cm},\\,-3\\text{ cm})\\)"
+     ],
+     "correct": 1,
+     "ans": "\\((-1\\text{ cm},\\,-1\\text{ cm})\\)",
+     "sol": "<p>Think of the full square (center of mass at O) as the L-shape plus the cut-out piece. The cut-out piece has \\(\\tfrac14\\) of the mass, centered at \\((3,3)\\) cm. The L-shape has \\(\\tfrac34\\) of the mass, at an unknown \\((x,y)\\).</p><p>\\(\\tfrac34x+\\tfrac14(3)=0\\), so \\(x=-1\\) cm, and the same for \\(y\\). The center of mass shifts away from the hole, along the diagonal.</p><p>Another way: the three remaining quarters are centered at \\((-3,3)\\), \\((-3,-3)\\) and \\((3,-3)\\); their average is \\((-1,-1)\\).</p>",
+     "formulas": [
+      "work/center-of-mass"
+     ]
+    },
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "Practice exam 3, Q8",
+     "q": "<p>A yo-yo is a uniform solid disk of mass \\(m\\), with its string wound around its rim. You hold the end of its string still, and the yo-yo falls, unwinding the string, which stays vertical. What is the tension in the string while it falls?</p>",
+     "choices": [
+      "0",
+      "\\(mg/3\\)",
+      "\\(mg/2\\)",
+      "\\(2mg/3\\)",
+      "\\(mg\\)"
+     ],
+     "correct": 1,
+     "ans": "\\(mg/3\\)",
+     "sol": "<p>Center of mass: \\(mg-T=ma\\). Rotation about the center: \\(TR=I\\alpha=\\tfrac12mR^2\\cdot\\dfrac aR\\), so \\(T=\\tfrac12ma\\).</p><p>Then \\(mg=\\tfrac32ma\\), so \\(a=\\tfrac23g\\) and \\(T=\\tfrac12m\\cdot\\tfrac23g=\\tfrac13mg\\).</p><p>The tension can't be \\(mg\\) (then it wouldn't fall) or 0 (then it wouldn't spin).</p>",
+     "formulas": [
+      "torque/newton-for-rotation",
+      "torque/newton-for-the-center-of-mass",
+      "inertia/common-shapes"
+     ]
+    },
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "Spring 2025 exam 3, Q7",
+     "q": "<p>A uniform rod of mass \\(m\\) and length \\(L\\) is hinged at one end, held horizontal, and released from rest, as shown. The hinge has no friction. Right at the instant of release, what is the acceleration of the free end of the rod? (For a rod about one end, \\(I=\\tfrac13mL^2\\).)</p><figure class=\"p-fig p-svg\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 195\" role=\"img\" aria-label=\"A uniform rod hinged at a wall at its left end, held horizontal and then released\" style=\"width:100%;max-width:420px;height:auto\" font-family=\"sans-serif\" font-size=\"14\"><defs><marker id=\"ah-fv6q7\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs><line x1=\"40.0\" y1=\"40.0\" x2=\"40.0\" y2=\"160.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"40.0\" y1=\"40.0\" x2=\"32.0\" y2=\"48.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"40.0\" y1=\"52.0\" x2=\"32.0\" y2=\"60.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"40.0\" y1=\"64.0\" x2=\"32.0\" y2=\"72.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"40.0\" y1=\"76.0\" x2=\"32.0\" y2=\"84.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"40.0\" y1=\"88.0\" x2=\"32.0\" y2=\"96.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"40.0\" y1=\"100.0\" x2=\"32.0\" y2=\"108.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"40.0\" y1=\"112.0\" x2=\"32.0\" y2=\"120.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"40.0\" y1=\"124.0\" x2=\"32.0\" y2=\"132.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"40.0\" y1=\"136.0\" x2=\"32.0\" y2=\"144.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"40.0\" y1=\"148.0\" x2=\"32.0\" y2=\"156.0\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"44.0\" cy=\"100.0\" r=\"5.0\" fill=\"currentColor\"/><rect x=\"44.0\" y=\"94.0\" width=\"280.0\" height=\"12.0\" fill=\"currentColor\" fill-opacity=\"0.15\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"184.0\" y=\"84.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\">uniform rod, mass m, length L</text><text x=\"44.0\" y=\"182.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">hinge</text><text x=\"324.0\" y=\"130.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">free end</text><path d=\"M300,120 A260,260 0 0 1 270,170\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-dasharray=\"4 4\" marker-end=\"url(#ah-fv6q7)\"/></svg></figure>",
+     "choices": [
+      "\\(g/2\\)",
+      "\\(3g/4\\)",
+      "\\(g\\)",
+      "\\(3g/2\\)",
+      "\\(2g\\)"
+     ],
+     "correct": 3,
+     "ans": "\\(3g/2\\)",
+     "sol": "<p>Torque about the hinge from gravity, which acts at the center of mass, \\(L/2\\) away: \\(\\tau=mg\\tfrac L2\\).</p><p>\\(\\alpha=\\dfrac{\\tau}{I}=\\dfrac{mgL/2}{mL^2/3}=\\dfrac{3g}{2L}\\). The free end is at distance \\(L\\), so \\(a=\\alpha L=\\tfrac32g\\).</p><p>The center of mass accelerates at \\(\\alpha\\tfrac L2=\\tfrac34g\\), less than \\(g\\) because the hinge pushes up. The far end beats free fall: a coin resting there would be left behind.</p>",
+     "formulas": [
+      "torque/newton-for-rotation",
+      "inertia/rod"
+     ]
+    },
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "Practice exam 3, Q5",
+     "q": "<p>A small puck of mass \\(m\\) on a frictionless table is tied to a string that runs down through a small hole in the table. The puck moves in a circle of radius \\(r\\) at speed \\(v\\). From below, you slowly pull the string until the radius is \\(r/2\\). What is the puck's new speed, and how much work did you do?</p>",
+     "choices": [
+      "\\(v\\); no work",
+      "\\(2v\\); no work",
+      "\\(2v\\); work \\(\\tfrac32mv^2\\)",
+      "\\(2v\\); work \\(mv^2\\)",
+      "\\(4v\\); work \\(\\tfrac{15}2mv^2\\)"
+     ],
+     "correct": 2,
+     "ans": "\\(2v\\); work \\(\\tfrac32mv^2\\)",
+     "sol": "<p>The string pulls straight toward the hole, so it exerts no torque about the hole: angular momentum \\(mvr\\) stays the same. Halving \\(r\\) doubles \\(v\\).</p><p>Kinetic energy goes from \\(\\tfrac12mv^2\\) to \\(\\tfrac12m(2v)^2=2mv^2\\). The only thing doing work is your pull, so \\(W=2mv^2-\\tfrac12mv^2=\\tfrac32mv^2\\).</p>",
+     "formulas": [
+      "angmom/conservation",
+      "work/work-energy-theorem"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "name": "Version 7 (harder)",
+   "problems": [
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "MV² exam 2, Q2",
+     "q": "<p>Two skaters stand at rest on smooth ice, 12 m apart, each holding one end of a light rope. Ana has mass 50 kg and Ben has mass 70 kg. Ana pulls the rope in hand over hand until they meet. Neglect friction with the ice. How far from Ana's starting point do they meet?</p>",
+     "choices": [
+      "4 m",
+      "5 m",
+      "6 m",
+      "7 m",
+      "12 m"
+     ],
+     "correct": 3,
+     "ans": "7 m",
+     "sol": "<p>No horizontal outside force acts, so the center of mass stays where it started, and that is where they meet. It doesn't matter who pulls.</p><p>Measured from Ana: \\(x_{cm}=\\dfrac{50(0)+70(12)}{50+70}=\\dfrac{840}{120}=7\\) m.</p><p>So Ana moves 7 m and Ben moves 5 m. The lighter skater moves farther.</p>",
+     "formulas": [
+      "work/center-of-mass",
+      "work/momentum-conservation"
+     ]
+    },
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "MV² exam 2, Q6",
+     "q": "<p>Two blocks sit at rest on frictionless ice, not touching: a 1 kg block and a 3 kg block. You push only the 1 kg block with a steady horizontal force of 4 N. What is the acceleration of the center of mass of the two-block system?</p>",
+     "choices": [
+      "0",
+      "1 m/s<sup>2</sup>",
+      "1.33 m/s<sup>2</sup>",
+      "2 m/s<sup>2</sup>",
+      "4 m/s<sup>2</sup>"
+     ],
+     "correct": 1,
+     "ans": "1 m/s<sup>2</sup>",
+     "sol": "<p>The center of mass of a system moves as if the total outside force acted on the total mass: \\(a_{cm}=\\dfrac{F_\\text{ext}}{M}=\\dfrac{4}{1+3}=1\\) m/s<sup>2</sup>.</p><p>Check: the 1 kg block accelerates at 4 m/s<sup>2</sup> and the 3 kg block at 0, and \\(\\dfrac{(1)(4)+(3)(0)}{4}=1\\) m/s<sup>2</sup>. It doesn't matter which block you push.</p>",
+     "formulas": [
+      "work/center-of-mass",
+      "forces/second-law"
+     ]
+    },
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "MV² exam 2, Q5",
+     "q": "<p>A 3 kg mass and a 1 kg mass hang on either side of a light, frictionless pulley. A light spring scale is part of the string above the 3 kg mass, as shown. The masses are released and start moving. What does the scale read while they move? Use \\(g=9.81\\) m/s<sup>2</sup>.</p><figure class=\"p-fig p-svg\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 235\" role=\"img\" aria-label=\"Two masses, 3 kilograms and 1 kilogram, hanging on either side of a pulley, with a spring scale in the string above the 3 kilogram mass\" style=\"width:100%;max-width:300px;height:auto\" font-family=\"sans-serif\" font-size=\"14\"><defs><marker id=\"ah-fv7q3\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs><line x1=\"130.0\" y1=\"20.0\" x2=\"230.0\" y2=\"20.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"130.0\" y1=\"20.0\" x2=\"138.0\" y2=\"12.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"142.0\" y1=\"20.0\" x2=\"150.0\" y2=\"12.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"154.0\" y1=\"20.0\" x2=\"162.0\" y2=\"12.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"166.0\" y1=\"20.0\" x2=\"174.0\" y2=\"12.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"178.0\" y1=\"20.0\" x2=\"186.0\" y2=\"12.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"190.0\" y1=\"20.0\" x2=\"198.0\" y2=\"12.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"202.0\" y1=\"20.0\" x2=\"210.0\" y2=\"12.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"214.0\" y1=\"20.0\" x2=\"222.0\" y2=\"12.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"226.0\" y1=\"20.0\" x2=\"234.0\" y2=\"12.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"180.0\" y1=\"20.0\" x2=\"180.0\" y2=\"60.0\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"180.0\" cy=\"70.0\" r=\"22.0\" fill=\"currentColor\" fill-opacity=\"0.15\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"180.0\" cy=\"70.0\" r=\"3.0\" fill=\"currentColor\"/><line x1=\"158.0\" y1=\"70.0\" x2=\"158.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"146.0\" y=\"110.0\" width=\"24.0\" height=\"40.0\" fill=\"currentColor\" fill-opacity=\"0.05\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"142.0\" y=\"134.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"11\">scale</text><line x1=\"150.0\" y1=\"114.0\" x2=\"166.0\" y2=\"114.0\" stroke=\"currentColor\" stroke-width=\"0.8\"/><line x1=\"150.0\" y1=\"120.0\" x2=\"166.0\" y2=\"120.0\" stroke=\"currentColor\" stroke-width=\"0.8\"/><line x1=\"150.0\" y1=\"126.0\" x2=\"166.0\" y2=\"126.0\" stroke=\"currentColor\" stroke-width=\"0.8\"/><line x1=\"150.0\" y1=\"132.0\" x2=\"166.0\" y2=\"132.0\" stroke=\"currentColor\" stroke-width=\"0.8\"/><line x1=\"150.0\" y1=\"138.0\" x2=\"166.0\" y2=\"138.0\" stroke=\"currentColor\" stroke-width=\"0.8\"/><line x1=\"150.0\" y1=\"144.0\" x2=\"166.0\" y2=\"144.0\" stroke=\"currentColor\" stroke-width=\"0.8\"/><line x1=\"158.0\" y1=\"150.0\" x2=\"158.0\" y2=\"175.0\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"134.0\" y=\"175.0\" width=\"48.0\" height=\"48.0\" fill=\"currentColor\" fill-opacity=\"0.3\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"158.0\" y=\"204.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\">3 kg</text><line x1=\"202.0\" y1=\"70.0\" x2=\"202.0\" y2=\"120.0\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"186.0\" y=\"120.0\" width=\"32.0\" height=\"32.0\" fill=\"currentColor\" fill-opacity=\"0.3\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"202.0\" y=\"141.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">1 kg</text></svg></figure>",
+     "choices": [
+      "9.81 N",
+      "14.7 N",
+      "19.6 N",
+      "29.4 N",
+      "39.2 N"
+     ],
+     "correct": 1,
+     "ans": "About 14.7 N",
+     "sol": "<p>The scale reads the tension. The whole system accelerates at \\(a=\\dfrac{(3-1)g}{3+1}=\\dfrac g2\\).</p><p>For the 1 kg mass, which speeds up going up: \\(T-mg=ma\\), so \\(T=1(g+g/2)=1.5g\\approx14.7\\) N. (Check with the 3 kg mass: \\(3g-T=3(g/2)\\) gives \\(T=1.5g\\) too.)</p><p>The tension is between the two weights, 9.81 N and 29.4 N. It would be 29.4 N only if the 1 kg side were held still.</p>",
+     "formulas": [
+      "forces/second-law"
+     ]
+    },
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "MV² exam 2, Q8",
+     "q": "<p>You lift a 60 kg crate slowly and steadily with the block and tackle shown, in which four rope segments hold up the moving pulleys. Neglect the mass of the pulleys and rope and any friction. You pull 2 m of rope through your hands. How much work do you do? Use \\(g=9.81\\) m/s<sup>2</sup>.</p><figure class=\"p-fig p-svg\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 225\" role=\"img\" aria-label=\"A block and tackle: four rope segments run between a fixed pulley block on the ceiling and a moving pulley block holding a 60 kilogram crate, with the free end of the rope pulled down\" style=\"width:100%;max-width:320px;height:auto\" font-family=\"sans-serif\" font-size=\"14\"><defs><marker id=\"ah-fv7q4\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs><line x1=\"100.0\" y1=\"18.0\" x2=\"260.0\" y2=\"18.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"100.0\" y1=\"18.0\" x2=\"108.0\" y2=\"10.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"112.0\" y1=\"18.0\" x2=\"120.0\" y2=\"10.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"124.0\" y1=\"18.0\" x2=\"132.0\" y2=\"10.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"136.0\" y1=\"18.0\" x2=\"144.0\" y2=\"10.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"148.0\" y1=\"18.0\" x2=\"156.0\" y2=\"10.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"160.0\" y1=\"18.0\" x2=\"168.0\" y2=\"10.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"172.0\" y1=\"18.0\" x2=\"180.0\" y2=\"10.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"184.0\" y1=\"18.0\" x2=\"192.0\" y2=\"10.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"196.0\" y1=\"18.0\" x2=\"204.0\" y2=\"10.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"208.0\" y1=\"18.0\" x2=\"216.0\" y2=\"10.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"220.0\" y1=\"18.0\" x2=\"228.0\" y2=\"10.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"232.0\" y1=\"18.0\" x2=\"240.0\" y2=\"10.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"244.0\" y1=\"18.0\" x2=\"252.0\" y2=\"10.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"256.0\" y1=\"18.0\" x2=\"264.0\" y2=\"10.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"180.0\" y1=\"18.0\" x2=\"180.0\" y2=\"32.0\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"125.0\" y=\"32.0\" width=\"110.0\" height=\"24.0\" fill=\"currentColor\" fill-opacity=\"0.25\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"180.0\" y=\"48.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"11\">fixed pulleys</text><rect x=\"125.0\" y=\"130.0\" width=\"110.0\" height=\"24.0\" fill=\"currentColor\" fill-opacity=\"0.25\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"180.0\" y=\"146.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"11\">moving pulleys</text><line x1=\"150.0\" y1=\"56.0\" x2=\"150.0\" y2=\"130.0\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"170.0\" y1=\"56.0\" x2=\"170.0\" y2=\"130.0\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"190.0\" y1=\"56.0\" x2=\"190.0\" y2=\"130.0\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"210.0\" y1=\"56.0\" x2=\"210.0\" y2=\"130.0\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"180.0\" y1=\"154.0\" x2=\"180.0\" y2=\"170.0\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"150.0\" y=\"170.0\" width=\"60.0\" height=\"44.0\" fill=\"currentColor\" fill-opacity=\"0.35\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"180.0\" y=\"197.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\">60 kg</text><path d=\"M235,44 Q255,44 258,80 L258,150\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"272.0\" y1=\"110.0\" x2=\"272.0\" y2=\"150.0\" stroke=\"currentColor\" stroke-width=\"1.8\" marker-end=\"url(#ah-fv7q4)\"/><text x=\"280.0\" y=\"135.0\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"12\">you pull</text><text x=\"118.0\" y=\"95.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"12\">4 rope segments</text></svg></figure>",
+     "choices": [
+      "74 J",
+      "147 J",
+      "294 J",
+      "589 J",
+      "1177 J"
+     ],
+     "correct": 2,
+     "ans": "About 294 J",
+     "sol": "<p>One way: four segments hold up the crate, so each carries \\(mg/4\\), and the rope tension (your pull) is \\(mg/4=147\\) N. Work \\(=(147)(2)\\approx294\\) J.</p><p>Other way: pulling 2 m of rope shortens each of the 4 segments by 0.5 m, so the crate rises 0.5 m. Work = gain in potential energy \\(=mgh=(60)(9.81)(0.5)\\approx294\\) J.</p><p>The pulleys cut the force by 4 but make you pull 4 times as far: same work. 1177 J would be lifting the crate 2 m.</p>",
+     "formulas": [
+      "work/work",
+      "work/potential-energies"
+     ]
+    },
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "MV² exam 2, Q10",
+     "q": "<p>A 10 g bullet moving at 400 m/s hits a 1.99 kg wooden block hanging at rest from long strings and stays inside it. How high does the block (with the bullet) swing above its starting point? Use \\(g=9.81\\) m/s<sup>2</sup>.</p>",
+     "choices": [
+      "0.10 m",
+      "0.20 m",
+      "0.41 m",
+      "0.82 m",
+      "2.0 m"
+     ],
+     "correct": 1,
+     "ans": "About 0.20 m",
+     "sol": "<p><b>Collision</b> (momentum conserved, energy not): \\((0.01)(400)=(2.00)V\\), so \\(V=2\\) m/s.</p><p><b>Swing</b> (energy conserved): \\(\\tfrac12V^2=gh\\), so \\(h=\\dfrac{4}{2(9.81)}\\approx0.20\\) m.</p><p>Using energy conservation through the collision itself would wildly overestimate the height; most of the bullet's kinetic energy goes into heat and damage.</p>",
+     "formulas": [
+      "work/momentum-conservation",
+      "work/potential-energies"
+     ]
+    },
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "Practice exam 3, Q2",
+     "q": "<p>A uniform ladder leans against a smooth (frictionless) wall, with its foot on a rough floor. A person starts climbing the ladder, as shown, and it doesn't slip. As the person climbs higher, what happens to the friction force from the floor on the ladder?</p><figure class=\"p-fig p-svg\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 245\" role=\"img\" aria-label=\"A uniform ladder leaning against a smooth wall on a rough floor, with a person partway up and climbing\" style=\"width:100%;max-width:340px;height:auto\" font-family=\"sans-serif\" font-size=\"14\"><defs><marker id=\"ah-fv7q6\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs><line x1=\"20.0\" y1=\"210.0\" x2=\"330.0\" y2=\"210.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"20.0\" y1=\"210.0\" x2=\"12.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"32.0\" y1=\"210.0\" x2=\"24.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"44.0\" y1=\"210.0\" x2=\"36.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"56.0\" y1=\"210.0\" x2=\"48.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"68.0\" y1=\"210.0\" x2=\"60.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"80.0\" y1=\"210.0\" x2=\"72.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"92.0\" y1=\"210.0\" x2=\"84.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"104.0\" y1=\"210.0\" x2=\"96.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"116.0\" y1=\"210.0\" x2=\"108.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"128.0\" y1=\"210.0\" x2=\"120.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"140.0\" y1=\"210.0\" x2=\"132.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"152.0\" y1=\"210.0\" x2=\"144.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"164.0\" y1=\"210.0\" x2=\"156.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"176.0\" y1=\"210.0\" x2=\"168.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"188.0\" y1=\"210.0\" x2=\"180.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"200.0\" y1=\"210.0\" x2=\"192.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"212.0\" y1=\"210.0\" x2=\"204.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"224.0\" y1=\"210.0\" x2=\"216.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"236.0\" y1=\"210.0\" x2=\"228.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"248.0\" y1=\"210.0\" x2=\"240.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"260.0\" y1=\"210.0\" x2=\"252.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"272.0\" y1=\"210.0\" x2=\"264.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"284.0\" y1=\"210.0\" x2=\"276.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"296.0\" y1=\"210.0\" x2=\"288.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"308.0\" y1=\"210.0\" x2=\"300.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"320.0\" y1=\"210.0\" x2=\"312.0\" y2=\"218.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"300.0\" y1=\"20.0\" x2=\"300.0\" y2=\"210.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"300.0\" y1=\"20.0\" x2=\"308.0\" y2=\"28.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"300.0\" y1=\"32.0\" x2=\"308.0\" y2=\"40.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"300.0\" y1=\"44.0\" x2=\"308.0\" y2=\"52.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"300.0\" y1=\"56.0\" x2=\"308.0\" y2=\"64.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"300.0\" y1=\"68.0\" x2=\"308.0\" y2=\"76.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"300.0\" y1=\"80.0\" x2=\"308.0\" y2=\"88.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"300.0\" y1=\"92.0\" x2=\"308.0\" y2=\"100.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"300.0\" y1=\"104.0\" x2=\"308.0\" y2=\"112.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"300.0\" y1=\"116.0\" x2=\"308.0\" y2=\"124.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"300.0\" y1=\"128.0\" x2=\"308.0\" y2=\"136.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"300.0\" y1=\"140.0\" x2=\"308.0\" y2=\"148.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"300.0\" y1=\"152.0\" x2=\"308.0\" y2=\"160.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"300.0\" y1=\"164.0\" x2=\"308.0\" y2=\"172.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"300.0\" y1=\"176.0\" x2=\"308.0\" y2=\"184.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"300.0\" y1=\"188.0\" x2=\"308.0\" y2=\"196.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"300.0\" y1=\"200.0\" x2=\"308.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"80.0\" y1=\"210.0\" x2=\"300.0\" y2=\"40.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"6\"/><circle cx=\"151.0\" cy=\"104.5\" r=\"8.0\" fill=\"currentColor\" fill-opacity=\"0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"151.0\" y1=\"112.5\" x2=\"155.0\" y2=\"138.5\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"153.0\" y1=\"120.5\" x2=\"167.0\" y2=\"126.5\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"155.0\" y1=\"138.5\" x2=\"147.0\" y2=\"152.5\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"155.0\" y1=\"138.5\" x2=\"163.0\" y2=\"150.5\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"150.0\" y=\"230.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">rough floor</text><text x=\"296.0\" y=\"232.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"12\">smooth wall</text><line x1=\"179.0\" y1=\"114.5\" x2=\"217.0\" y2=\"84.5\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-dasharray=\"3 3\" marker-end=\"url(#ah-fv7q6)\"/><text x=\"221.0\" y=\"86.5\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"12\">climbing</text></svg></figure>",
+     "choices": [
+      "It increases.",
+      "It decreases.",
+      "It stays the same.",
+      "It is zero, because the ladder doesn't slip.",
+      "It increases, then decreases once the person passes the middle."
+     ],
+     "correct": 0,
+     "ans": "It increases.",
+     "sol": "<p>The only horizontal forces are the wall's push \\(N_w\\) (away from the wall) and friction \\(f\\) at the floor (toward the wall), so \\(f=N_w\\).</p><p>Take torques about the foot of the ladder. The weights of the ladder and the person try to rotate it down toward the floor; only \\(N_w\\), acting at the top, balances them. As the person climbs, their weight acts farther (horizontally) from the foot, so \\(N_w\\) must grow, and so must \\(f\\). That is why ladders tend to slip when you are near the top.</p>",
+     "formulas": [
+      "torque/static-equilibrium",
+      "torque/friction-limits"
+     ]
+    },
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "Practice exam 3, Q6",
+     "q": "<p>Two identical disks lie flat on frictionless ice, as shown from above. You pull each with the same force \\(F\\) for the same short time. In case I you pull at the center; in case II you pull on a string wound around the rim. Compare the accelerations of the disks' centers and the kinetic energies they end up with.</p><figure class=\"p-fig p-svg\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 220\" role=\"img\" aria-label=\"Top view of two identical disks on frictionless ice: in case I a force F pulls at the center, in case II the same force pulls on a string wound around the rim\" style=\"width:100%;max-width:420px;height:auto\" font-family=\"sans-serif\" font-size=\"14\"><defs><marker id=\"ah-fv7q7\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs><circle cx=\"100.0\" cy=\"110.0\" r=\"55.0\" fill=\"currentColor\" fill-opacity=\"0.15\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"100.0\" cy=\"110.0\" r=\"3.0\" fill=\"currentColor\"/><line x1=\"100.0\" y1=\"110.0\" x2=\"190.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"2.2\" marker-end=\"url(#ah-fv7q7)\"/><text x=\"180.0\" y=\"100.0\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\" font-style=\"italic\">F</text><text x=\"100.0\" y=\"187.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">pulled at the center</text><text x=\"100.0\" y=\"207.0\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">I</text><circle cx=\"300.0\" cy=\"110.0\" r=\"55.0\" fill=\"currentColor\" fill-opacity=\"0.15\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"300.0\" cy=\"110.0\" r=\"3.0\" fill=\"currentColor\"/><line x1=\"300.0\" y1=\"55.0\" x2=\"370.0\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"370.0\" y1=\"55.0\" x2=\"395.0\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"2.2\" marker-end=\"url(#ah-fv7q7)\"/><text x=\"380.0\" y=\"45.0\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\" font-style=\"italic\">F</text><text x=\"300.0\" y=\"187.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">string wound around rim</text><text x=\"300.0\" y=\"207.0\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\">II</text><text x=\"200.0\" y=\"22.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">top view, both on frictionless ice</text></svg></figure>",
+     "choices": [
+      "Disk II's center accelerates less, and both end with the same kinetic energy.",
+      "Disk II's center accelerates more, and it ends with more kinetic energy.",
+      "The centers accelerate equally, and both end with the same kinetic energy.",
+      "Disk II's center accelerates less, and it ends with less kinetic energy.",
+      "The centers accelerate equally, but disk II ends with more kinetic energy."
+     ],
+     "correct": 4,
+     "ans": "Equal center accelerations, but disk II ends with more kinetic energy.",
+     "sol": "<p>The center of mass moves as if the net outside force acted there: \\(a_{cm}=F/M\\) in both cases, no matter where the force is applied. So the centers move identically.</p><p>Disk II also spins, so it has extra rotational kinetic energy on top of the same translational kinetic energy. That energy comes from extra work: the string end moves farther than the center, because the rope also unwinds, so the force acts over a longer distance.</p>",
+     "formulas": [
+      "torque/newton-for-the-center-of-mass",
+      "rotenergy/rotational-kinetic-energy"
+     ]
+    },
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "Spring 2025 exam 3, Q8",
+     "q": "<p>Seen from above, a uniform rod of mass 2 kg and length 1 m lies on a frictionless table, pivoted at its center. A 1 kg lump of clay slides at 6 m/s perpendicular to the rod, hits one end, and sticks. What is the angular speed just afterward? (A rod about its center: \\(I=\\tfrac1{12}ML^2\\).)</p><figure class=\"p-fig p-svg\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" role=\"img\" aria-label=\"Top view of a 2 kilogram, 1 meter rod pivoted at its center, with a 1 kilogram lump of clay moving at 6 meters per second perpendicular to the rod toward one end\" style=\"width:100%;max-width:340px;height:auto\" font-family=\"sans-serif\" font-size=\"14\"><defs><marker id=\"ah-fv7q8\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs><rect x=\"172.0\" y=\"20.0\" width=\"16.0\" height=\"200.0\" fill=\"currentColor\" fill-opacity=\"0.15\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"180.0\" cy=\"120.0\" r=\"5.0\" fill=\"currentColor\"/><text x=\"194.0\" y=\"125.0\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"12\">pivot</text><circle cx=\"60.0\" cy=\"28.0\" r=\"8.0\" fill=\"currentColor\"/><line x1=\"70.0\" y1=\"28.0\" x2=\"160.0\" y2=\"28.0\" stroke=\"currentColor\" stroke-width=\"2\" marker-end=\"url(#ah-fv7q8)\"/><text x=\"110.0\" y=\"16.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\">6 m/s</text><text x=\"60.0\" y=\"50.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">1 kg clay</text><text x=\"196.0\" y=\"210.0\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"12\">rod: 2 kg, 1 m long</text><text x=\"330.0\" y=\"20.0\" text-anchor=\"end\" fill=\"currentColor\" font-size=\"12\">top view</text></svg></figure>",
+     "choices": [
+      "3 rad/s",
+      "6 rad/s",
+      "7.2 rad/s",
+      "12 rad/s",
+      "18 rad/s"
+     ],
+     "correct": 2,
+     "ans": "7.2 rad/s",
+     "sol": "<p>The pivot can push, but it exerts no torque about itself, so angular momentum about the pivot is conserved (linear momentum is not).</p><p>Before: \\(L=mvr=(1)(6)(0.5)=3\\) kg·m<sup>2</sup>/s.</p><p>After: \\(I=\\tfrac1{12}(2)(1)^2+(1)(0.5)^2=\\tfrac16+\\tfrac14=\\tfrac5{12}\\) kg·m<sup>2</sup>, so \\(\\omega=\\dfrac{3}{5/12}=7.2\\) rad/s.</p><p>12 rad/s forgets the clay's own moment of inertia; 18 rad/s forgets the rod's.</p>",
+     "formulas": [
+      "angmom/conservation",
+      "inertia/rod",
+      "inertia/point-masses"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "name": "Version 8 (harder)",
+   "problems": [
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "MV² exam 2, Q6",
+     "q": "<p>A 40 kg child runs at 4 m/s and jumps onto a 10 kg sled that is at rest on smooth ice. What is the horizontal velocity of the center of mass of the child-plus-sled system just <b>before</b> the child lands on the sled, and just <b>after</b>?</p>",
+     "choices": [
+      "3.2 m/s before, and 3.2 m/s after",
+      "0 before, and 3.2 m/s after",
+      "4 m/s before, and 3.2 m/s after",
+      "4 m/s before, and 4 m/s after",
+      "2 m/s before, and 3.2 m/s after"
+     ],
+     "correct": 0,
+     "ans": "3.2 m/s before and after.",
+     "sol": "<p>No horizontal outside force acts on child plus sled, so the center of mass moves at constant velocity the whole time.</p><p>\\(v_{cm}=\\dfrac{(40)(4)+(10)(0)}{50}=3.2\\) m/s before. Afterward they move together at \\(\\dfrac{160}{50}=3.2\\) m/s, the same.</p><p>The collision changes the individual speeds and loses kinetic energy, but it can't change the center of mass velocity.</p>",
+     "formulas": [
+      "work/center-of-mass",
+      "work/momentum-conservation"
+     ]
+    },
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "Spring 2025 exam 3, Q7",
+     "q": "<p>A uniform plank 6 m long with mass 30 kg lies on a flat roof, with 4 m on the roof and 2 m sticking out past the edge, as shown. A 20 kg cat walks out along the plank past the edge. How far past the edge can the cat go before the plank starts to tip?</p><figure class=\"p-fig p-svg\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 260\" role=\"img\" aria-label=\"A uniform 6 meter, 30 kilogram plank lying on a flat roof with 4 meters on the roof and 2 meters sticking out past the edge, and a 20 kilogram cat walking out on the overhang\" style=\"width:100%;max-width:420px;height:auto\" font-family=\"sans-serif\" font-size=\"14\"><defs><marker id=\"ah-fv8q2\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs><rect x=\"20.0\" y=\"110.0\" width=\"220.0\" height=\"110.0\" fill=\"currentColor\" fill-opacity=\"0.12\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"130.0\" y=\"170.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">roof</text><rect x=\"40.0\" y=\"98.0\" width=\"300.0\" height=\"12.0\" fill=\"currentColor\" fill-opacity=\"0.15\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"140.0\" y=\"90.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">uniform plank: 30 kg, 6 m</text><line x1=\"40.0\" y1=\"240.0\" x2=\"40.0\" y2=\"250.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"240.0\" y1=\"240.0\" x2=\"240.0\" y2=\"250.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"340.0\" y1=\"240.0\" x2=\"340.0\" y2=\"250.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"130.0\" y1=\"245.0\" x2=\"40.0\" y2=\"245.0\" stroke=\"currentColor\" stroke-width=\"1\" marker-end=\"url(#ah-fv8q2)\"/><line x1=\"150.0\" y1=\"245.0\" x2=\"240.0\" y2=\"245.0\" stroke=\"currentColor\" stroke-width=\"1\" marker-end=\"url(#ah-fv8q2)\"/><text x=\"140.0\" y=\"240.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">4 m</text><line x1=\"280.0\" y1=\"245.0\" x2=\"240.0\" y2=\"245.0\" stroke=\"currentColor\" stroke-width=\"1\" marker-end=\"url(#ah-fv8q2)\"/><line x1=\"300.0\" y1=\"245.0\" x2=\"340.0\" y2=\"245.0\" stroke=\"currentColor\" stroke-width=\"1\" marker-end=\"url(#ah-fv8q2)\"/><text x=\"290.0\" y=\"240.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">2 m</text><line x1=\"240.0\" y1=\"110.0\" x2=\"240.0\" y2=\"240.0\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><path d=\"M270,98 q6,-14 18,-10 q10,4 6,10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"296.0\" cy=\"84.0\" r=\"5.0\" fill=\"currentColor\" fill-opacity=\"0\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"290.0\" y=\"70.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"12\">20 kg cat</text></svg></figure>",
+     "choices": [
+      "0.5 m",
+      "1 m",
+      "1.5 m",
+      "2 m, right to the end, where it just starts to tip",
+      "It can reach the end without the plank tipping."
+     ],
+     "correct": 2,
+     "ans": "1.5 m",
+     "sol": "<p>At the moment it starts to tip, the roof pushes only at the edge, so take torques about the edge.</p><p>The plank's center of mass is at its middle, 3 m from either end, which is 1 m back from the edge (on the roof side). Tipping starts when the cat's torque equals the plank's: \\((20)x=(30)(1)\\), so \\(x=1.5\\) m.</p><p>Another way to see it: the plank tips once the combined center of mass of plank plus cat moves past the edge.</p>",
+     "formulas": [
+      "torque/static-equilibrium",
+      "work/center-of-mass"
+     ]
+    },
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "MV² exam 2, Q3",
+     "q": "<p>A projectile is launched from level ground with kinetic energy \\(K\\). It stays in the air for a time \\(t\\) and lands a distance \\(d\\) away. If it is launched at the same angle with kinetic energy \\(4K\\), how do its time in the air and its range change? Neglect air resistance.</p>",
+     "choices": [
+      "Range \\(2d\\), time \\(t\\)",
+      "Range \\(4d\\), time \\(t\\)",
+      "Range \\(2d\\), time \\(2t\\)",
+      "Range \\(4d\\), time \\(2t\\)",
+      "Range \\(16d\\), time \\(4t\\)"
+     ],
+     "correct": 3,
+     "ans": "Range \\(4d\\), time \\(2t\\)",
+     "sol": "<p>Four times the kinetic energy means twice the speed (\\(K\\propto v^2\\)), so both the vertical and horizontal parts of the velocity double.</p><p>Time in the air depends on the vertical part: \\(t=2v_y/g\\), so it doubles. Range is horizontal speed times time: twice as fast for twice as long, so \\(4d\\).</p>",
+     "formulas": [
+      "forces/projectiles",
+      "work/k-and-p"
+     ]
+    },
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "MV² exam 2, Q7",
+     "q": "<p>A 1 kg cart moving at 3 m/s catches up with a 2 kg cart moving at 1 m/s in the same direction on a frictionless track. They collide <b>elastically</b>. What are their velocities afterward (forward is the original direction of motion)?</p>",
+     "choices": [
+      "1 kg: 1 m/s; 2 kg: 2 m/s",
+      "1 kg: 1 m/s; 2 kg: 3 m/s",
+      "Both: 5/3 m/s",
+      "1 kg: −1/3 m/s; 2 kg: 8/3 m/s",
+      "1 kg: 1/3 m/s; 2 kg: 7/3 m/s"
+     ],
+     "correct": 4,
+     "ans": "1 kg: 1/3 m/s forward; 2 kg: 7/3 m/s forward",
+     "sol": "<p>Before: \\(p=(1)(3)+(2)(1)=5\\) kg·m/s and \\(K=\\tfrac12(1)(9)+\\tfrac12(2)(1)=5.5\\) J. An elastic collision keeps both.</p><ul><li><b>1/3 and 7/3:</b> \\(p=\\tfrac13+\\tfrac{14}3=5\\); \\(K=\\tfrac1{18}+\\tfrac{49}9=5.5\\) J. Both conserved.</li><li>1 and 2: \\(p=5\\), but \\(K=4.5\\) J, so energy was lost.</li><li>1 and 3: \\(p=7\\). Momentum not conserved.</li><li>Both 5/3: a sticky collision, \\(K\\approx4.2\\) J.</li><li>−1/3 and 8/3: \\(p=5\\), but \\(K\\approx7.2\\) J, more than before.</li></ul><p>Shortcut: in an elastic collision the relative speed is the same before and after (here 2 m/s), and \\(\\tfrac73-\\tfrac13=2\\).</p>",
+     "formulas": [
+      "work/momentum-conservation",
+      "work/k-and-p"
+     ]
+    },
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "MV² exam 2, Q9",
+     "q": "<p>You drag a box across a rough floor at constant speed with a rope. Compared with pulling horizontally, what happens to the size of the force you need if you tilt the rope a little upward?</p>",
+     "choices": [
+      "It is always larger, because only part of your pull is horizontal.",
+      "For a small tilt it is smaller, because the upward part of your pull reduces the normal force and so the friction.",
+      "It is the same, because the friction coefficient doesn't change.",
+      "It is smaller at every angle, all the way up to vertical.",
+      "It is zero, because the box moves at constant speed."
+     ],
+     "correct": 1,
+     "ans": "For a small tilt it is smaller, because tilting the rope reduces the normal force and so the friction.",
+     "sol": "<p>At constant speed: horizontally \\(F\\cos\\theta=\\mu N\\), vertically \\(N=mg-F\\sin\\theta\\). So \\(F=\\dfrac{\\mu mg}{\\cos\\theta+\\mu\\sin\\theta}\\).</p><p>For a small tilt, \\(\\cos\\theta+\\mu\\sin\\theta\\) is bigger than 1, so \\(F\\) is smaller than \\(\\mu mg\\). Lifting a little takes some weight off the floor, which cuts the friction by more than you lose from not pulling straight. At steep angles it grows again: at 90° you need \\(F=mg\\), which is more than \\(\\mu mg\\) whenever \\(\\mu\\lt1\\).</p>",
+     "formulas": [
+      "forces/friction",
+      "forces/second-law"
+     ]
+    },
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "Practice exam 3, Q6",
+     "q": "<p>A yo-yo rests on a table, as shown. You pull the string horizontally to the right with a gentle force; the string leaves from the <b>bottom</b> of the axle. The yo-yo rolls without slipping. What does it do?</p><figure class=\"p-fig p-svg\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 235\" role=\"img\" aria-label=\"Side view of a yo-yo resting on a table, outer radius R and axle radius r, with the string leaving the bottom of the axle and pulled horizontally to the right\" style=\"width:100%;max-width:420px;height:auto\" font-family=\"sans-serif\" font-size=\"14\"><defs><marker id=\"ah-fv8q6\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs><line x1=\"20.0\" y1=\"200.0\" x2=\"360.0\" y2=\"200.0\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"20.0\" y1=\"200.0\" x2=\"12.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"32.0\" y1=\"200.0\" x2=\"24.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"44.0\" y1=\"200.0\" x2=\"36.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"56.0\" y1=\"200.0\" x2=\"48.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"68.0\" y1=\"200.0\" x2=\"60.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"80.0\" y1=\"200.0\" x2=\"72.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"92.0\" y1=\"200.0\" x2=\"84.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"104.0\" y1=\"200.0\" x2=\"96.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"116.0\" y1=\"200.0\" x2=\"108.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"128.0\" y1=\"200.0\" x2=\"120.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"140.0\" y1=\"200.0\" x2=\"132.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"152.0\" y1=\"200.0\" x2=\"144.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"164.0\" y1=\"200.0\" x2=\"156.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"176.0\" y1=\"200.0\" x2=\"168.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"188.0\" y1=\"200.0\" x2=\"180.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"200.0\" y1=\"200.0\" x2=\"192.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"212.0\" y1=\"200.0\" x2=\"204.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"224.0\" y1=\"200.0\" x2=\"216.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"236.0\" y1=\"200.0\" x2=\"228.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"248.0\" y1=\"200.0\" x2=\"240.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"260.0\" y1=\"200.0\" x2=\"252.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"272.0\" y1=\"200.0\" x2=\"264.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"284.0\" y1=\"200.0\" x2=\"276.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"296.0\" y1=\"200.0\" x2=\"288.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"308.0\" y1=\"200.0\" x2=\"300.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"320.0\" y1=\"200.0\" x2=\"312.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"332.0\" y1=\"200.0\" x2=\"324.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"344.0\" y1=\"200.0\" x2=\"336.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"356.0\" y1=\"200.0\" x2=\"348.0\" y2=\"208.0\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"150.0\" cy=\"130.0\" r=\"70.0\" fill=\"currentColor\" fill-opacity=\"0.12\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"150.0\" cy=\"130.0\" r=\"30.0\" fill=\"currentColor\" fill-opacity=\"0.3\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"150.0\" cy=\"130.0\" r=\"3.0\" fill=\"currentColor\"/><line x1=\"150.0\" y1=\"160.0\" x2=\"330.0\" y2=\"160.0\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"330.0\" y1=\"160.0\" x2=\"350.0\" y2=\"160.0\" stroke=\"currentColor\" stroke-width=\"2.2\" marker-end=\"url(#ah-fv8q6)\"/><text x=\"340.0\" y=\"150.0\" text-anchor=\"middle\" fill=\"currentColor\" font-weight=\"bold\" font-style=\"italic\">F</text><line x1=\"150.0\" y1=\"130.0\" x2=\"100.3\" y2=\"80.3\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"120.0\" y=\"96.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"13\" font-style=\"italic\">R</text><line x1=\"150.0\" y1=\"130.0\" x2=\"171.3\" y2=\"108.7\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"172.0\" y=\"108.0\" text-anchor=\"start\" fill=\"currentColor\" font-size=\"13\" font-style=\"italic\">r</text><text x=\"190.0\" y=\"226.0\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"11\">string leaves the bottom of the axle</text></svg></figure>",
+     "choices": [
+      "It rolls to the left, and the string unwinds.",
+      "It rolls to the right, and the string winds up.",
+      "It spins in place without moving.",
+      "It slides to the right without turning.",
+      "It rolls to the right, and the string unwinds."
+     ],
+     "correct": 1,
+     "ans": "It rolls to the right, toward your pull, and the string winds up.",
+     "sol": "<p>Take torques about the point where the yo-yo touches the table (friction acts there, so it makes no torque about that point). Your pull is horizontal at a height \\(R-r\\) above that point, so it turns the yo-yo clockwise about the contact point: it rolls to the right.</p><p>Rolling to the right, the center moves at \\(\\omega R\\), but the bottom of the axle, where the string leaves, moves at only \\(\\omega(R-r)\\). The yo-yo moves faster than the string end, so it catches up and the string winds up.</p>",
+     "formulas": [
+      "torque/torque",
+      "rotkin/rolling-without-slipping"
+     ]
+    },
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "Spring 2025 exam 3, Q5",
+     "q": "<p>A uniform rod of length \\(L\\) hangs straight down from a frictionless hinge at its top end. You give it a sharp push so that its bottom end starts moving with speed \\(v\\). What is the smallest \\(v\\) that lets the rod swing all the way up to horizontal? (For a rod about one end, \\(I=\\tfrac13mL^2\\).)</p>",
+     "choices": [
+      "\\(\\sqrt{gL}\\)",
+      "\\(\\sqrt{2gL}\\)",
+      "\\(\\sqrt{3gL}\\)",
+      "\\(2\\sqrt{gL}\\)",
+      "\\(\\sqrt{6gL}\\)"
+     ],
+     "correct": 2,
+     "ans": "\\(\\sqrt{3gL}\\)",
+     "sol": "<p>To reach horizontal, the center of mass must rise by \\(L/2\\), so the rod needs potential energy \\(mg\\tfrac L2\\).</p><p>Its kinetic energy is rotational: \\(\\tfrac12\\cdot\\tfrac13mL^2\\omega^2=mg\\tfrac L2\\), so \\(\\omega^2=\\dfrac{3g}{L}\\).</p><p>The bottom end moves at \\(v=\\omega L=\\sqrt{3gL}\\). \\(\\sqrt{gL}\\) treats the rod as a point mass rising \\(L/2\\); \\(\\sqrt{2gL}\\) treats it as a point mass rising \\(L\\).</p>",
+     "formulas": [
+      "rotenergy/rotational-kinetic-energy",
+      "inertia/rod",
+      "work/center-of-mass"
+     ]
+    },
+    {
+     "gen": true,
+     "keepOrder": true,
+     "like": "Spring 2025 exam 3, Q8",
+     "q": "<p>A merry-go-round with moment of inertia 300 kg·m<sup>2</sup> and radius 2 m spins at 1 rad/s with negligible friction. A 25 kg child (treat as a point) stands at its edge. The child jumps off in such a way that, just after jumping, they are at rest relative to the ground. What is the merry-go-round's angular speed afterward?</p>",
+     "choices": [
+      "0.75 rad/s",
+      "1 rad/s",
+      "1.33 rad/s",
+      "2 rad/s",
+      "4 rad/s"
+     ],
+     "correct": 2,
+     "ans": "About 1.33 rad/s",
+     "sol": "<p>Angular momentum of the merry-go-round plus child is conserved. Before: \\(I=300+(25)(2)^2=400\\) kg·m<sup>2</sup>, so \\(L=400(1)=400\\) kg·m<sup>2</sup>/s.</p><p>After: the child is at rest, so they carry no angular momentum. The merry-go-round alone has \\(L=400\\): \\(\\omega=400/300\\approx1.33\\) rad/s.</p><p>To end up at rest, the child pushed backward on the merry-go-round, which speeds it up. If the child just stepped off without pushing, it would keep turning at 1 rad/s.</p>",
+     "formulas": [
+      "angmom/conservation",
+      "inertia/point-masses"
+     ]
+    }
+   ]
   }
  ]
 };
