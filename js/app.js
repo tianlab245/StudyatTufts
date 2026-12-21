@@ -236,6 +236,7 @@
       '<p class="lede">' + s.intro + '</p>' +
       '<a class="concepts-link" href="#/' + id + '/concepts">Key concepts, models and formula sheet</a>' +
       (id === 'physics' && S.physicsFinal ? ' <a class="concepts-link" href="#/physics/final/1">Final exam multiple choice, 8 versions</a>' : '') +
+      (id === 'math' && S.mathExams ? ' <a class="concepts-link" href="#/math/exams">Practice finals, ' + S.mathExams.length + ' full exams</a>' : '') +
       '<ol class="toc">' + toc + '</ol>' +
       '<div class="note-box" style="margin-top:2rem">' + s.notOnExam + '</div>';
   }
@@ -349,6 +350,123 @@
       probs + pager;
   }
 
+  /* ---------- Calc 2 practice exams ---------- */
+  var examTick = null;
+  function examEndKey(id) { return 'fp-exam-end-' + id; }
+  function fmtLeft(ms) {
+    if (ms <= 0) return '0:00:00';
+    var s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
+    return h + ':' + (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x;
+  }
+  function examClock() {
+    var el = document.getElementById('ex-clock');
+    if (!el) { clearInterval(examTick); examTick = null; return; }
+    var id = el.getAttribute('data-exam'), end = 0;
+    try { end = +sessionStorage.getItem(examEndKey(id)) || 0; } catch (e) {}
+    var startBtn = document.getElementById('ex-start'), stopBtn = document.getElementById('ex-stop');
+    if (!end) { el.textContent = '2:00:00'; el.className = 'ex-clock'; startBtn.hidden = false; stopBtn.hidden = true; return; }
+    var left = end - Date.now();
+    startBtn.hidden = true; stopBtn.hidden = false;
+    el.textContent = left > 0 ? fmtLeft(left) : 'Time is up';
+    el.className = 'ex-clock' + (left <= 0 ? ' over' : left < 10 * 60000 ? ' low' : '');
+  }
+  function examListPage() {
+    var X = S.mathExams || [];
+    setSubject('math'); setNav('exams');
+    document.title = 'Practice finals | Calc 2 | Finals pad';
+    var cards = X.map(function (e) {
+      var topics = e.qs.map(function (q) { return q.n; }).length;
+      return '<li><a class="ex-card" href="#/math/exams/' + e.id + '"><span class="ex-card-t">' + esc(e.title) + '</span>' +
+        '<span class="ex-card-m">' + e.total + ' points (+' + e.bonus.pts + ' bonus), 2 hours, ' + topics + ' questions</span></a></li>';
+    }).join('');
+    main.innerHTML = crumbs([['Home', '#/'], [S.math.name, '#/math'], ['Practice finals']]) +
+      '<h1>Calc 2 practice finals</h1>' +
+      '<p class="lede">Three full practice finals in the format of the Fall 2025 final: five multiple choice parts, then free response, 80 points in 2 hours. Most of each exam is on the heavy-emphasis topics from the lecturer\'s notes: improper integrals, volumes, arc length, work and mass, parametric equations and polar curves.</p>' +
+      '<p class="set-note">Print it or work on paper, start the timer, and only open the answers when you are done. No calculator, one sheet of notes.</p>' +
+      '<ul class="ex-cards">' + cards + '</ul>';
+  }
+  function examPage(eid) {
+    var X = S.mathExams || [], e = X.filter(function (x) { return x.id === eid; })[0];
+    if (!e) return notFound();
+    setSubject('math'); setNav('exams');
+    document.title = e.title + ' | Calc 2 | Finals pad';
+    var pre = 'ex-' + e.id;
+    function toggles(id) {
+      return '<div class="p-actions">' +
+        '<button class="btn" type="button" aria-expanded="false" aria-controls="' + id + '-a" data-toggle="' + id + '-a">Show answer</button>' +
+        '<button class="btn" type="button" aria-expanded="false" aria-controls="' + id + '-s" data-toggle="' + id + '-s">Show solution</button></div>';
+    }
+    function ansBlocks(id, o) {
+      return '<div class="p-ans" id="' + id + '-a" hidden><strong>Answer</strong>' + o.ans + '</div>' +
+        '<div class="p-sol" id="' + id + '-s" hidden><div class="by">Worked solution</div>' + (o.solfig || '') + o.sol + '</div>';
+    }
+    var body = e.qs.map(function (q) {
+      var head = '<p class="ex-q-head"><span class="ex-n">' + q.n + '.</span> <span class="ex-pts">(' + q.pts + ' points' + (q.ptsnote ? ', ' + esc(q.ptsnote) : '') + ')</span> ' + q.head + '</p>';
+      var fig = q.fig || '';
+      if (q.mc) {
+        var parts = q.mc.map(function (m, i) {
+          var name = pre + '-mc' + i;
+          return '<fieldset class="ex-mc" id="' + name + '"><legend><span class="ex-pl">(' + 'abcde'[i] + ')</span> ' + m.q + '</legend>' +
+            m.choices.map(function (c, j) {
+              return '<label class="ex-bub"><input type="radio" name="' + name + '" value="' + j + '"><span>' + c + '</span></label>';
+            }).join('') + '<div class="ex-why" hidden></div></fieldset>';
+        }).join('');
+        return '<section class="ex-q" id="' + pre + '-q' + q.n + '">' + head + parts +
+          '<div class="ex-mc-bar"><button class="btn" type="button" data-exmc="' + e.id + '">Check multiple choice</button>' +
+          '<button class="btn btn-quiet" type="button" data-exmc-clear="' + e.id + '">Clear answers</button>' +
+          '<p class="ex-score" id="' + pre + '-score" role="status" aria-live="polite"></p></div></section>';
+      }
+      if (q.parts) {
+        return '<section class="ex-q" id="' + pre + '-q' + q.n + '">' + head + fig + q.parts.map(function (p, i) {
+          var id = pre + '-q' + q.n + '-' + i;
+          return '<div class="ex-part"><p><span class="ex-pl">' + p.label + '</span>' + (p.pts ? ' <span class="ex-pts">(' + p.pts + ' points)</span>' : '') + ' ' + p.q + '</p>' + toggles(id) + ansBlocks(id, p) + '</div>';
+        }).join('') + '</section>';
+      }
+      var id1 = pre + '-q' + q.n;
+      return '<section class="ex-q" id="' + id1 + '">' + head + fig + toggles(id1 + 'x') + ansBlocks(id1 + 'x', q) + '</section>';
+    }).join('');
+    var b = e.bonus, bid = pre + '-bonus';
+    var bonus = '<section class="ex-q ex-bonus"><p class="ex-q-head"><span class="ex-n">Bonus</span> <span class="ex-pts">(' + b.pts + ' points)</span> ' + b.q + '</p>' + toggles(bid) + ansBlocks(bid, b) + '</section>';
+    var others = X.filter(function (x) { return x !== e; }).map(function (x) { return '<a href="#/math/exams/' + x.id + '">' + esc(x.title) + '</a>'; }).join(' ');
+    main.innerHTML = crumbs([['Home', '#/'], [S.math.name, '#/math'], ['Practice finals', '#/math/exams'], [e.title]]) +
+      '<div class="ex-bar"><span class="ex-bar-t">' + esc(e.title) + '</span><span class="ex-clock" id="ex-clock" data-exam="' + e.id + '" role="timer" aria-live="off">2:00:00</span>' +
+      '<button class="btn" type="button" id="ex-start">Start 2-hour timer</button><button class="btn btn-quiet" type="button" id="ex-stop" hidden>Stop timer</button></div>' +
+      '<article class="exam-paper">' +
+      '<header class="ex-head"><p class="ex-course">Calculus II</p><h1>' + esc(e.title) + '</h1><p class="ex-name">Name ______________________________</p></header>' +
+      '<div class="ex-instr"><p><b>Instructions:</b> No books, calculators, or help from any person or device, except one sheet of notes. Show all work for full credit, unless the question says otherwise. If you think you need a calculator, you have probably made a mistake or are simplifying more than you need to.</p>' +
+      '<p>This exam is out of ' + e.total + ' points (' + (e.total + b.pts) + ' with the bonus), and you have 120 minutes.</p></div>' +
+      body + bonus + '</article>' +
+      '<p class="set-note">Other practice finals: ' + others + '</p>';
+    document.getElementById('ex-start').addEventListener('click', function () {
+      try { sessionStorage.setItem(examEndKey(e.id), String(Date.now() + e.minutes * 60000)); } catch (er) {}
+      examClock(); if (!examTick) examTick = setInterval(examClock, 1000);
+    });
+    document.getElementById('ex-stop').addEventListener('click', function () {
+      try { sessionStorage.removeItem(examEndKey(e.id)); } catch (er) {}
+      examClock();
+    });
+    examClock(); if (!examTick) examTick = setInterval(examClock, 1000);
+  }
+  function examCheckMC(eid, clear) {
+    var e = (S.mathExams || []).filter(function (x) { return x.id === eid; })[0];
+    if (!e) return;
+    var q = e.qs.filter(function (x) { return x.mc; })[0], pre = 'ex-' + e.id, got = 0, each = q.pts / q.mc.length;
+    q.mc.forEach(function (m, i) {
+      var fs = document.getElementById(pre + '-mc' + i), why = fs.querySelector('.ex-why');
+      var picked = fs.querySelector('input:checked');
+      fs.querySelectorAll('.ex-bub').forEach(function (l, j) { l.classList.remove('right', 'wrong'); if (!clear && j === m.correct) l.classList.add('right'); });
+      if (clear) { fs.querySelectorAll('input').forEach(function (x) { x.checked = false; }); why.hidden = true; why.innerHTML = ''; fs.className = 'ex-mc'; return; }
+      var ok = picked && +picked.value === m.correct;
+      if (ok) got += each;
+      if (picked && !ok) picked.parentNode.classList.add('wrong');
+      fs.className = 'ex-mc ' + (ok ? 'ok' : 'no');
+      why.innerHTML = '<p><b>' + (ok ? 'Correct.' : picked ? 'Not quite. The answer is ' + 'ABCDE'[m.correct] + '.' : 'No answer picked. The answer is ' + 'ABCDE'[m.correct] + '.') + '</b> ' + m.why + '</p>';
+      why.hidden = false; renderMath(why);
+    });
+    var sc = document.getElementById(pre + '-score');
+    sc.textContent = clear ? '' : 'You got ' + got + ' of ' + q.pts + ' points on the multiple choice.';
+  }
+
   function topicPage(id, tid) {
     var s = subj(id), t = topicOf(s, tid);
     if (!t) return notFound();
@@ -448,6 +566,7 @@
     else if (SUBJECTS.indexOf(parts[0]) >= 0 && S[parts[0]]) {
       if (parts.length === 1) subjectPage(parts[0]);
       else if (parts[0] === 'physics' && parts[1] === 'final') finalPage(parts[2] || '1');
+      else if (parts[0] === 'math' && parts[1] === 'exams') { if (parts[2]) examPage(parts[2]); else examListPage(); }
       else if (parts[1] === 'concepts') conceptsPage(parts[0], parts[2], parts[3]);
       else if (parts.length === 2) topicPage(parts[0], parts[1]);
       else subPage(parts[0], parts[1], parts[2]);
@@ -508,6 +627,10 @@
       mcPanel(fb2, 'shown', 'The answer is ' + LETTERS[r2] + '.', art2.id);
       return;
     }
+    var xm = e.target.closest('[data-exmc]');
+    if (xm) { examCheckMC(xm.getAttribute('data-exmc'), false); return; }
+    var xc = e.target.closest('[data-exmc-clear]');
+    if (xc) { examCheckMC(xc.getAttribute('data-exmc-clear'), true); return; }
     var rs = e.target.closest('[data-mc-reset]');
     if (rs) {
       var art3 = rs.closest('.problem'), ol3 = art3.querySelector('.choices.mc'), fb3 = rs.closest('.mc-fb');
